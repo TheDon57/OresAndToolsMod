@@ -14,7 +14,7 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
@@ -55,7 +55,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.MOLTEN_SAND.get());
 
         /* CHESTS */
-        blockModels.createChest(ModBlocks.ENDERITE_CHEST.get(), ModBlocks.ENDERITE_CHEST.get(), ResourceLocation.withDefaultNamespace("enderite"), false);
+        blockModels.createChest(ModBlocks.ENDERITE_CHEST.get(), ModBlocks.ENDERITE_CHEST.get(), Identifier.withDefaultNamespace("enderite"), false);
 
 
         /* ITEMS */

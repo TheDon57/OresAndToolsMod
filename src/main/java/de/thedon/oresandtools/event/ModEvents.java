@@ -21,8 +21,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.AbstractSkeleton;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -117,7 +117,7 @@ public class ModEvents {
                 };
 
                 List<ItemStack> armorItems = Arrays.stream(equipmentSlots)
-                        .map(slot -> player.getInventory().getItem(slot.getIndex(36)))
+                        .map(player::getItemBySlot)
                         .toList();
 
                 if (armorItems.size() == 4 && !Config.disableSetBonuses) {

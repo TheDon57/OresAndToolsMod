@@ -5,15 +5,15 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
 
 public class EnderiteChestScreen extends AbstractContainerScreen<EnderiteChestMenu> {
-    private static final ResourceLocation CONTAINER_BACKGROUND_6x9 = ResourceLocation.withDefaultNamespace("textures/gui/container/generic_54.png");
-    private static final ResourceLocation CONTAINER_BACKGROUND_9x12 = ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "textures/gui/container/generic_108.png");
+    private static final Identifier CONTAINER_BACKGROUND_6x9 = Identifier.withDefaultNamespace("textures/gui/container/generic_54.png");
+    private static final Identifier CONTAINER_BACKGROUND_9x12 = Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "textures/gui/container/generic_108.png");
 
-    private final ResourceLocation background;
+    private final Identifier background;
     private final int containerRows;
 
     public static EnderiteChestScreen screen6x9(EnderiteChestMenu menu, Inventory playerInventory, Component title) {
@@ -24,7 +24,7 @@ public class EnderiteChestScreen extends AbstractContainerScreen<EnderiteChestMe
         return new EnderiteChestScreen(menu, playerInventory, title, CONTAINER_BACKGROUND_9x12);
     }
 
-    public EnderiteChestScreen(EnderiteChestMenu menu, Inventory playerInventory, Component title, ResourceLocation background) {
+    public EnderiteChestScreen(EnderiteChestMenu menu, Inventory playerInventory, Component title, Identifier background) {
         super(menu, playerInventory, title);
         int i = 222;
         int j = 114;

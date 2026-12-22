@@ -4,7 +4,7 @@ import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -51,7 +51,7 @@ public class ModCreativeModeTabs {
             }).build());
     public static Supplier<CreativeModeTab> TOOLS_TAB = CREATIVE_MODE_TABS.register("oat_tools_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + OresAndToolsMod.MOD_ID + ".oat_tools_tab"))
-            .withTabsBefore(ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_main_tab"))
+            .withTabsBefore(Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_main_tab"))
             .icon(() -> new ItemStack(ModItems.ENDERITE_PICKAXE.get()))
             .displayItems((itemDisplayParameters, output) -> {
                 output.accept(ModItems.STEEL_SHOVEL);
@@ -94,8 +94,8 @@ public class ModCreativeModeTabs {
             }).build());
     public static Supplier<CreativeModeTab> COMBAT_TAB = CREATIVE_MODE_TABS.register("oat_combat_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + OresAndToolsMod.MOD_ID + ".oat_combat_tab"))
-            .withTabsBefore(ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_main_tab"),
-                            ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_tools_tab"))
+            .withTabsBefore(Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_main_tab"),
+                            Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_tools_tab"))
             .icon(() -> new ItemStack(ModItems.MOLTEN_SWORD.get()))
             .displayItems((itemDisplayParameters, output) -> {
                 output.accept(ModItems.STEEL_SWORD);

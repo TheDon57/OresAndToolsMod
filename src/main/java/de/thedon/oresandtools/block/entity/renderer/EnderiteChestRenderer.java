@@ -5,15 +5,16 @@ import com.mojang.math.Axis;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.custom.EnderiteChestBlock;
 import de.thedon.oresandtools.block.entity.EnderiteChestBlockEntity;
-import net.minecraft.client.model.ChestModel;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.model.object.chest.ChestModel;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BrightnessCombiner;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -99,7 +100,7 @@ public class EnderiteChestRenderer implements BlockEntityRenderer<EnderiteChestB
             case RIGHT -> material = CHEST_LOCATION_RIGHT;
             default -> throw new MatchException(null, null);
         }
-        RenderType rendertype = material.renderType(RenderType::entityCutout);
+        RenderType rendertype = material.renderType(RenderTypes::entityCutout);
         TextureAtlasSprite textureatlassprite = this.materials.get(material);
         if (renderState.type != ChestType.SINGLE) {
             if (renderState.type == ChestType.LEFT) {

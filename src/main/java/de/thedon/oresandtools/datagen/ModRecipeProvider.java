@@ -9,7 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -64,7 +64,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("DOD")
                 .pattern("ODO")
                 .unlockedBy(getHasMaterials(ModItems.HARDENED_DIAMOND.get()), has(ModTags.Items.HARDENED_DIAMOND_MATERIALS))
-                .save(output, ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.HARDENED_DIAMOND.get()) + "_shaped")));
+                .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.HARDENED_DIAMOND.get()) + "_shaped")));
         shaped(RecipeCategory.MISC, ModItems.IMPROVISED_REACTOR.get())
                 .define('C', ItemTags.COALS)
                 .define('U', ModItems.URANIUM_INGOT.get())
@@ -96,7 +96,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("ICI")
                 .pattern("III")
                 .unlockedBy(getHasMaterials(ModItems.STEEL_CHUNK.get()), has(ModTags.Items.STEEL_CHUNK_MATERIALS))
-                .save(output, ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.STEEL_CHUNK.get()) + "_2")));
+                .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.STEEL_CHUNK.get()) + "_2")));
         shaped(RecipeCategory.COMBAT, ModItems.ENDERITE_BOW.get())
                 .define('V', ModItems.ENDERITE_INGOT.get())
                 .define('S', Items.STRING)
@@ -112,7 +112,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("VSV")
                 .pattern("VVV")
                 .unlockedBy(getHasMaterials(ModItems.ENDERITE_INGOT.get()), has(ModTags.Items.ENDERITE_INGOT_MATERIALS))
-                .save(output, ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.ENDERITE_INGOT.get()) + "_2")));
+                .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.ENDERITE_INGOT.get()) + "_2")));
         shaped(RecipeCategory.MISC, ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get(), 2)
                 .define('T', ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get())
                 .define('E', Blocks.END_STONE)
@@ -295,7 +295,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(packed)
                 .group(unpackedGroup)
                 .unlockedBy(getHasName(packed), has(packed))
-                .save(recipeOutput, ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, unpackedName)));
+                .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, unpackedName)));
         shaped(packedCategory, packed)
                 .define('#', unpacked)
                 .pattern("###")
@@ -303,7 +303,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("###")
                 .group(packedGroup)
                 .unlockedBy(getHasName(unpacked), has(unpacked))
-                .save(recipeOutput, ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, packedName)));
+                .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, packedName)));
     }
 
     @ParametersAreNonnullByDefault
@@ -325,7 +325,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     Ingredient.of(itemlike), pCategory, pResult, pExperience, pCookingTime, pCookingSerializer, pFactory)
                     .group(pGroup)
                     .unlockedBy(getHasName(itemlike), has(itemlike))
-                    .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike))));
+                    .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike))));
         }
     }
 

@@ -12,7 +12,7 @@ import de.thedon.oresandtools.render.ObsidianShieldSpecialRenderer;
 import de.thedon.oresandtools.screen.ModMenuTypes;
 import de.thedon.oresandtools.screen.custom.BackpackScreen;
 import de.thedon.oresandtools.screen.custom.EnderiteChestScreen;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -89,7 +89,7 @@ public class OresAndToolsMod {
 
         @SubscribeEvent
         public static void registerSpecialRenderers(RegisterSpecialModelRendererEvent event) {
-            event.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "obsidian_shield_special"),
+            event.register(Identifier.fromNamespaceAndPath(MOD_ID, "obsidian_shield_special"),
                     ObsidianShieldSpecialRenderer.Unbaked.MAP_CODEC);
         }
     }

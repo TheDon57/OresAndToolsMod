@@ -1,7 +1,7 @@
 package de.thedon.oresandtools.util;
 
 import de.thedon.oresandtools.OresAndToolsMod;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -35,7 +35,7 @@ public class ModTags {
         public static final TagKey<Block> INCORRECT_FOR_OBSIDIAN_TOOL = createTag("incorrect_for_obsidian_tool");
 
         private static TagKey<Block> createTag(String name) {
-            return BlockTags.create(ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, name));
+            return BlockTags.create(Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, name));
         }
     }
 
@@ -63,7 +63,7 @@ public class ModTags {
         public static final TagKey<Item> MOLTEN_ARMOR_SET = createTag("molten_armor_set");
 
         private static TagKey<Item> createTag(String name) {
-            return ItemTags.create(ResourceLocation.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, name));
+            return ItemTags.create(Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, name));
         }
     }
 }

@@ -22,7 +22,7 @@ public class ModGlobalLootModifierProvider  extends GlobalLootModifierProvider {
     protected void start() {
         this.add("enderite_upgrade_from_end_city_treasure",
                 new ItemLootModifier(new LootItemCondition[] {
-                        new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.location()).build(),
+                        new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.identifier()).build(),
                         LootItemRandomChanceCondition.randomChance(0.5f).build()
                 }, ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get()));
     }
