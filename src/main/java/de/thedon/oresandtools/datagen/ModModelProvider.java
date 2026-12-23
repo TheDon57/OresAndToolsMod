@@ -47,14 +47,6 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.URANIUM_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
 
-        /* MOLTEN BLOCKS */
-        blockModels.createTrivialCube(ModBlocks.MOLTEN_COPPER_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.MOLTEN_IRON_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.MOLTEN_GOLD_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.MOLTEN_URANIUM_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.MOLTEN_STONE.get());
-        blockModels.createTrivialCube(ModBlocks.MOLTEN_SAND.get());
-
         /* CHESTS */
         blockModels.createChest(ModBlocks.ENDERITE_CHEST.get(), ModBlocks.ENDERITE_CHEST.get(), Identifier.withDefaultNamespace("enderite"), false);
 

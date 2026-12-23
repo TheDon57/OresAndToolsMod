@@ -11,7 +11,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
@@ -45,13 +44,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.DEEPSLATE_XP_ORE.get(), (pBlock) -> createSingleItemTableWithSilkTouch(pBlock, Items.COBBLED_DEEPSLATE));
         add(ModBlocks.URANIUM_ORE.get(), (pBlock) -> createOreDrop(pBlock, ModItems.RAW_URANIUM.get()));
         add(ModBlocks.DEEPSLATE_URANIUM_ORE.get(), (pBlock) -> createOreDrop(pBlock, ModItems.RAW_URANIUM.get()));
-        /* MOLTEN BLOCKS */
-        add(ModBlocks.MOLTEN_COPPER_ORE.get(), (pBlock) -> createOreDrop(Blocks.COPPER_ORE, Items.COPPER_INGOT));
-        add(ModBlocks.MOLTEN_IRON_ORE.get(), (pBlock) -> createOreDrop(Blocks.IRON_ORE, Items.IRON_INGOT));
-        add(ModBlocks.MOLTEN_GOLD_ORE.get(), (pBlock) -> createOreDrop(Blocks.GOLD_ORE, Items.GOLD_INGOT));
-        add(ModBlocks.MOLTEN_URANIUM_ORE.get(), (pBlock) -> createOreDrop(ModBlocks.URANIUM_ORE.get(), ModItems.URANIUM_INGOT.get()));
-        add(ModBlocks.MOLTEN_STONE.get(), (pBlock) -> createOreDrop(Blocks.STONE, Items.STONE));
-        add(ModBlocks.MOLTEN_SAND.get(), (pBlock) -> createOreDrop(Blocks.GLASS, Items.GLASS));
     }
 
     @Override

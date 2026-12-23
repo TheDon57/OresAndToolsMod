@@ -129,12 +129,6 @@
   "block.oresandtools.xp_ore" : "Experience Ore",
   "block.oresandtools.deepslate_uranium_ore" : "Deepslate Uranium Ore",
   "block.oresandtools.uranium_ore" : "Uranium Ore",
-  "block.oresandtools.molten_copper_ore" : "Molten Copper Ore",
-  "block.oresandtools.molten_iron_ore" : "Molten Iron Ore",
-  "block.oresandtools.molten_gold_ore" : "Molten Gold Ore",
-  "block.oresandtools.molten_uranium_ore" : "Molten Uranium Ore",
-  "block.oresandtools.molten_stone" : "Molten Stone",
-  "block.oresandtools.molten_sand" : "Molten Sand",
 
   "container.oresandtools.large_enderite_chest" : "Large Enderite Chest",
 
@@ -143,11 +137,13 @@
   "itemGroup.oresandtools.oat_combat_tab": "OAT Combat",
 
   "tooltip.oresandtools.hold_shift": "Hold SHIFT for more info",
+  "tooltip.oresandtools.auto_smelt": "Auto-smelt: mined blocks drop their furnace result.",
+  "tooltip.oresandtools.auto_smelt_off": "Sneak or use Silk Touch to turn it off.",
   "tooltip.oresandtools.hardened_diamond": "It would be ridiculous to throw it in lava, or? OR?",
   "tooltip.oresandtools.uranium_ingot": "Fun fact: Radiation is not very healthy to humans. So better avoid holding this ingot in your hands!",
   "tooltip.oresandtools.dragons_apple": "Feel like a dragon and be immune to fire for a short time.",
-  "tooltip.oresandtools.molten_shovel": "Lights up undead when hitting them and melts sand to glass when harvested.",
-  "tooltip.oresandtools.molten_pickaxe": "Lights up undead when hitting them and melts stone and metal ores when harvested.",
+  "tooltip.oresandtools.molten_shovel": "Lights up undead when hitting them.",
+  "tooltip.oresandtools.molten_pickaxe": "Lights up undead when hitting them.",
   "tooltip.oresandtools.molten_axe": "Lights up undead when hitting them.",
   "tooltip.oresandtools.molten_hoe": "Lights up undead when hitting them.",
   "tooltip.oresandtools.molten_sword": "Lights up undead when hitting them.",

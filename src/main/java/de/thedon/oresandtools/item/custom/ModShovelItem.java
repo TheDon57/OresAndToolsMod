@@ -1,7 +1,5 @@
 package de.thedon.oresandtools.item.custom;
 
-import de.thedon.oresandtools.OresAndToolsMod;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -37,11 +35,7 @@ public class ModShovelItem extends ShovelItem {
     @ParametersAreNonnullByDefault
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag) {
         if (withTooltip) {
-            if (Minecraft.getInstance().hasShiftDown()) {
-                tooltipAdder.accept(Component.translatable("tooltip." + this.getDescriptionId().substring(5)));
-            } else {
-                tooltipAdder.accept(Component.translatable("tooltip." + OresAndToolsMod.MOD_ID + ".hold_shift"));
-            }
+            ModItem.appendModTooltip(this, stack, tooltipAdder);
         }
         super.appendHoverText(stack, context, tooltipDisplay, tooltipAdder, flag);
     }

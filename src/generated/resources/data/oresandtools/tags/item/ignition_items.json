@@ -1,11 +1,6 @@
 {
   "values": [
     "oresandtools:molten_ingot",
-    "oresandtools:molten_axe",
-    "oresandtools:molten_hoe",
-    "oresandtools:molten_pickaxe",
-    "oresandtools:molten_shovel",
-    "oresandtools:molten_sword",
-    "oresandtools:molten_hammer"
+    "#oresandtools:smelting_tools"
   ]
 }

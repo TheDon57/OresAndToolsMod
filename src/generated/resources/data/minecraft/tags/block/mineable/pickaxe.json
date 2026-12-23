@@ -12,11 +12,6 @@
     "oresandtools:xp_ore",
     "oresandtools:deepslate_xp_ore",
     "oresandtools:uranium_ore",
-    "oresandtools:deepslate_uranium_ore",
-    "oresandtools:molten_copper_ore",
-    "oresandtools:molten_iron_ore",
-    "oresandtools:molten_gold_ore",
-    "oresandtools:molten_uranium_ore",
-    "oresandtools:molten_stone"
+    "oresandtools:deepslate_uranium_ore"
   ]
 }

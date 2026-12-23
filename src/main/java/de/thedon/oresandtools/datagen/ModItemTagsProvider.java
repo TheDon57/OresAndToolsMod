@@ -67,14 +67,17 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(ModTags.Items.ENDERITE_CHEST_MATERIALS)
                 .remove(Items.CHEST);
 
-        tag(ModTags.Items.IGNITION_ITEMS)
-                .add(ModItems.MOLTEN_INGOT.get())
+        tag(ModTags.Items.SMELTING_TOOLS)
                 .add(ModItems.MOLTEN_AXE.get())
                 .add(ModItems.MOLTEN_HOE.get())
                 .add(ModItems.MOLTEN_PICKAXE.get())
                 .add(ModItems.MOLTEN_SHOVEL.get())
                 .add(ModItems.MOLTEN_SWORD.get())
                 .add(ModItems.MOLTEN_HAMMER.get());
+
+        tag(ModTags.Items.IGNITION_ITEMS)
+                .add(ModItems.MOLTEN_INGOT.get())
+                .addTag(ModTags.Items.SMELTING_TOOLS);
 
         tag(ModTags.Items.MOLTEN_ARMOR_SET)
                 .add(ModItems.MOLTEN_HELMET.get())

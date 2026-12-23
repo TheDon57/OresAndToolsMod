@@ -43,14 +43,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> URANIUM_ORE = registerBlock("uranium_ore", properties -> new Block(properties.strength(3f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.STONE).sound(SoundType.STONE)));
     public static final DeferredBlock<Block> DEEPSLATE_URANIUM_ORE = registerBlock("deepslate_uranium_ore", properties -> new Block(properties.strength(4.5f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)));
 
-    /* MOLTEN BLOCKS */
-    public static final DeferredBlock<Block> MOLTEN_COPPER_ORE = registerBlock("molten_copper_ore", properties -> new Block(properties.strength(3f, 3f).requiresCorrectToolForDrops().noTerrainParticles().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> MOLTEN_IRON_ORE = registerBlock("molten_iron_ore", properties -> new Block(properties.strength(3f, 3f).requiresCorrectToolForDrops().noTerrainParticles().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> MOLTEN_GOLD_ORE = registerBlock("molten_gold_ore", properties -> new Block(properties.strength(3f, 3f).requiresCorrectToolForDrops().noTerrainParticles().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> MOLTEN_URANIUM_ORE = registerBlock("molten_uranium_ore", properties -> new Block(properties.strength(3f, 3f).requiresCorrectToolForDrops().noTerrainParticles().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> MOLTEN_STONE = registerBlock("molten_stone", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().noTerrainParticles().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> MOLTEN_SAND = registerBlock("molten_sand", properties -> new Block(properties.strength(0.5f, 0.5f).noTerrainParticles().sound(SoundType.SAND)));
-
 
     @SuppressWarnings("SameParameterValue")
     private static ToIntFunction<BlockState> getLightValueLit(int lightValue) {

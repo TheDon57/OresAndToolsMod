@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.Block;
 
 public class ModTags {
     public static class Blocks {
-        public static final TagKey<Block> MELTABLE_TO_STONE = createTag("meltable_stones");
         public static final TagKey<Block> ENDERITE_ORES = createTag("enderite_ores");
         public static final TagKey<Block> OBSIDIAN_ORES = createTag("obsidian_ores");
         public static final TagKey<Block> XP_ORES = createTag("xp_ores");
@@ -59,6 +58,7 @@ public class ModTags {
         public static final TagKey<Item> ENDERITE_TOOL_MATERIALS = createTag("enderite_tool_materials");
 
         public static final TagKey<Item> IGNITION_ITEMS = createTag("ignition_items");
+        public static final TagKey<Item> SMELTING_TOOLS = createTag("smelting_tools");
         public static final TagKey<Item> ENDERITE_ARMOR_SET = createTag("enderite_armor_set");
         public static final TagKey<Item> MOLTEN_ARMOR_SET = createTag("molten_armor_set");
 

@@ -33,19 +33,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.XP_ORE.get())
                 .add(ModBlocks.DEEPSLATE_XP_ORE.get())
                 .add(ModBlocks.URANIUM_ORE.get())
-                .add(ModBlocks.DEEPSLATE_URANIUM_ORE.get())
-                .add(ModBlocks.MOLTEN_COPPER_ORE.get())
-                .add(ModBlocks.MOLTEN_IRON_ORE.get())
-                .add(ModBlocks.MOLTEN_GOLD_ORE.get())
-                .add(ModBlocks.MOLTEN_URANIUM_ORE.get())
-                .add(ModBlocks.MOLTEN_STONE.get());
+                .add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
 
-        tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(ModBlocks.MOLTEN_SAND.get());
-
-        tag(ModTags.Blocks.MELTABLE_TO_STONE)
-                .add(Blocks.STONE)
-                .add(Blocks.COBBLESTONE);
+        tag(BlockTags.MINEABLE_WITH_SHOVEL);
 
         tag(ModTags.Blocks.ENDERITE_ORES)
                 .add(ModBlocks.ENDERITE_ORE.get())
@@ -76,14 +66,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.STEEL_BLOCK.get())
                 .add(ModBlocks.URANIUM_ORE.get())
-                .add(ModBlocks.MOLTEN_URANIUM_ORE.get())
                 .add(ModBlocks.DEEPSLATE_URANIUM_ORE.get())
                 .add(ModBlocks.DEEPSLATE_XP_ORE.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL)
-                .add(ModBlocks.XP_ORE.get())
-                .add(ModBlocks.MOLTEN_IRON_ORE.get())
-                .add(ModBlocks.MOLTEN_GOLD_ORE.get());
+                .add(ModBlocks.XP_ORE.get());
 
         tag(ModTags.Blocks.NEEDS_STEEL_TOOL)
                 .addTag(BlockTags.NEEDS_IRON_TOOL);
