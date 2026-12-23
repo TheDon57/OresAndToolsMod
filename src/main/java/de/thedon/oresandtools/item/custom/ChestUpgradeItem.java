@@ -14,26 +14,20 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 public class ChestUpgradeItem extends Item {
     private static final Block UPGRADE_TARGET = ModBlocks.ENDERITE_CHEST.get();
-    private static final List<Block> UPGRADABLES = List.of(
-            Blocks.CHEST,
-            Blocks.COPPER_CHEST,
-            Blocks.WAXED_COPPER_CHEST,
-            Blocks.OXIDIZED_COPPER_CHEST,
-            Blocks.EXPOSED_COPPER_CHEST,
-            Blocks.WEATHERED_COPPER_CHEST,
-            Blocks.WAXED_EXPOSED_COPPER_CHEST,
-            Blocks.WAXED_OXIDIZED_COPPER_CHEST,
-            Blocks.WAXED_WEATHERED_COPPER_CHEST
-    );
+    private static final List<Block> UPGRADABLES = Stream.concat(
+            Stream.of(Blocks.CHEST),
+            Blocks.COPPER_CHEST.asList().stream()
+    ).toList();
 
     public ChestUpgradeItem(Properties properties) {
         super(properties);
@@ -71,7 +65,7 @@ public class ChestUpgradeItem extends Item {
                 .setValue(EnderiteChestBlock.WATERLOGGED, currentState.getValue(EnderiteChestBlock.WATERLOGGED));
 
         NonNullList<ItemStack> items = null;
-        var optionalChest = level.getBlockEntity(pos, BlockEntityType.CHEST);
+        var optionalChest = level.getBlockEntity(pos, BlockEntityTypes.CHEST);
         if (optionalChest.isPresent()) {
             ChestBlockEntity chestBlockEntity = optionalChest.get();
             items = NonNullList.withSize(chestBlockEntity.getContainerSize(), ItemStack.EMPTY);
