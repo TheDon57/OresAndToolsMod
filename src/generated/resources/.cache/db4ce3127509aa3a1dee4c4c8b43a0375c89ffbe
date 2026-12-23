@@ -1,4 +1,4 @@
-// 1.21.11	2026-12-22T23:24:30.04121347	Tags for minecraft:item mod id oresandtools
+// 1.21.11	2026-12-23T01:42:17.708055378	Tags for minecraft:item mod id oresandtools
 1e004c9bd326f1d597eeac8605f88236697650cd data/minecraft/tags/item/axes.json
 fe0de7a73a155f6727209ce3b4443d588da6933b data/minecraft/tags/item/beacon_payment_items.json
 27b666e754f3f83d65d641bed60a2b643db4e1f8 data/minecraft/tags/item/chest_armor.json
@@ -13,7 +13,8 @@ a0db52a159e9680a0adcb521a29de88e7699d18f data/minecraft/tags/item/pickaxes.json
 6f336f15936d7586d0d9872e816543d3c163d2c4 data/oresandtools/tags/item/dragon_apple_materials.json
 8c4f379d97e2cd8c7f9297bf4fab7e60083ecb0d data/oresandtools/tags/item/emerald_tool_materials.json
 22a8ac2af5baa129e22c26107f473f4f9d5eed5c data/oresandtools/tags/item/enderite_armor_set.json
-eaade3be86eabc27851a87801b4e642ac1aa8c09 data/oresandtools/tags/item/enderite_chest_materials.json
+fb7b0977b75c623ccec257485950cfe5ac5ec32f data/oresandtools/tags/item/enderite_chest_materials.json
+b077321915cf731c7e978ee31296bd70b115753d data/oresandtools/tags/item/enderite_chest_upgrade_materials.json
 47a889342b4e4e1fa7b23ccaaa0983074f0295f5 data/oresandtools/tags/item/enderite_ingot_materials.json
 7aee82a87607d5ba4f50d0b8ff5dd83e2cde6f70 data/oresandtools/tags/item/enderite_leather_materials.json
 5f1e5ed2a538363f17777d45d64e399caac11a5d data/oresandtools/tags/item/enderite_tool_materials.json

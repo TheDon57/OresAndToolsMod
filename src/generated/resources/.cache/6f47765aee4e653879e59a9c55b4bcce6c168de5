@@ -1,4 +1,4 @@
-// 1.21.11	2026-12-22T23:24:30.038373434	Ores and Tools Mod Recipes
+// 1.21.11	2026-12-23T01:42:17.704577231	Ores and Tools Mod Recipes
 00d2763c53c9151f66a085350ac7404bd322face data/minecraft/advancement/recipes/building_blocks/crying_obsidian.json
 3628df750bc6fcafa737ddeaeba906ef9c7f3eb9 data/minecraft/advancement/recipes/combat/enderite_boots_smithing.json
 eab7d33d1e52678ed72f2cdb69d515de896c0b38 data/minecraft/advancement/recipes/combat/enderite_chestplate_smithing.json
@@ -88,7 +88,7 @@ ef317f9c151366ed7f29c1003feab483268e34dc data/oresandtools/advancement/recipes/c
 a3fc1df0f6f46f9bfe8e8b83433803eee28b6141 data/oresandtools/advancement/recipes/combat/steel_sword.json
 a8de92ba6cab974467ce70362e056b1bce566a7e data/oresandtools/advancement/recipes/food/dragons_apple.json
 cadf7478ffc9bd324369f6ef2a16e2c289da97e5 data/oresandtools/advancement/recipes/misc/enderite_chest.json
-0a65168697dab5d3cc2d6f067525e0ad6f08a8b2 data/oresandtools/advancement/recipes/misc/enderite_chest_upgrade.json
+46e9fc40b368cd80987f4807fec2ee4f90476ee4 data/oresandtools/advancement/recipes/misc/enderite_chest_upgrade.json
 1947d3dcb9e542b612d5a40bec29d88b30c6e05c data/oresandtools/advancement/recipes/misc/enderite_ingot.json
 6797dbf11d6141bbae1aafb7a85a12049e56173b data/oresandtools/advancement/recipes/misc/enderite_ingot_2.json
 00f5d6a08d2cc0bc74a875948a79f80478781fa3 data/oresandtools/advancement/recipes/misc/enderite_leather.json

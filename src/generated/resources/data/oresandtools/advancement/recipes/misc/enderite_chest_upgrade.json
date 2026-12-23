@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#oresandtools:enderite_chest_materials"
+            "items": "#oresandtools:enderite_chest_upgrade_materials"
           }
         ]
       },
