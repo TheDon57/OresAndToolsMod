@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.screen.custom;
 
+import de.thedon.oresandtools.item.custom.BackpackItem;
+import net.minecraft.world.inventory.ClickType;
 import de.thedon.oresandtools.item.ModItems;
 import de.thedon.oresandtools.item.inventory.BackpackContainer;
 import de.thedon.oresandtools.screen.ModMenuTypes;
@@ -31,19 +33,19 @@ public class BackpackMenu extends AbstractContainerMenu {
 
         for(int j = 0; j < ROWS; ++j) {
             for(int k = 0; k < 9; ++k) {
-                this.addSlot(new Slot(this.inventory, k + j * 9, 8 + k * 18, 18 + j * 18));
+                this.addSlot(new BackpackSlot(this.inventory, k + j * 9, 8 + k * 18, 18 + j * 18));
             }
         }
 
         //this.addStandardInventorySlots(playerInventory, 8, 103 + i);
         for(int l = 0; l < 3; ++l) {
             for(int j1 = 0; j1 < 9; ++j1) {
-                this.addSlot(new Slot(playerInventory, j1 + l * 9 + 9, 8 + j1 * 18, 103 + l * 18 + i));
+                this.addSlot(new PlayerSlot(playerInventory, j1 + l * 9 + 9, 8 + j1 * 18, 103 + l * 18 + i));
             }
         }
 
         for(int i1 = 0; i1 < 9; ++i1) {
-            this.addSlot(new Slot(playerInventory, i1, 8 + i1 * 18, 161 + i));
+            this.addSlot(new PlayerSlot(playerInventory, i1, 8 + i1 * 18, 161 + i));
         }
     }
 
@@ -80,8 +82,57 @@ public class BackpackMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void clicked(int slotIndex, int buttonNum, @NotNull ClickType clickType, @NotNull Player player) {
+        // Hotbar and offhand swap keys would move a backpack without touching its slot
+        boolean isSwapKey = buttonNum >= 0 && buttonNum < Inventory.getSelectionSize() || buttonNum == Inventory.SLOT_OFFHAND;
+        if (clickType == ClickType.SWAP && isSwapKey && isBackpack(player.getInventory().getItem(buttonNum))) {
+            return;
+        }
+        super.clicked(slotIndex, buttonNum, clickType, player);
+    }
+
+    @Override
     public boolean stillValid(@NotNull Player player) {
-        return true;
+        // The client only holds a placeholder stack, so only the server can check this
+        if (player.level().isClientSide()) {
+            return true;
+        }
+
+        Inventory playerInventory = player.getInventory();
+        for (int i = 0; i < playerInventory.getContainerSize(); i++) {
+            if (playerInventory.getItem(i) == this.inventory.getStack()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isBackpack(ItemStack stack) {
+        return stack.getItem() instanceof BackpackItem;
+    }
+
+    /** Slot inside the backpack: like a shulker box, it takes no shulker boxes or other backpacks. */
+    private static class BackpackSlot extends Slot {
+        private BackpackSlot(Container container, int slot, int x, int y) {
+            super(container, slot, x, y);
+        }
+
+        @Override
+        public boolean mayPlace(@NotNull ItemStack stack) {
+            return stack.canFitInsideContainerItems();
+        }
+    }
+
+    /** Slot of the player inventory: moving the open backpack would allow item duplication. */
+    private static class PlayerSlot extends Slot {
+        private PlayerSlot(Container container, int slot, int x, int y) {
+            super(container, slot, x, y);
+        }
+
+        @Override
+        public boolean mayPickup(@NotNull Player player) {
+            return !isBackpack(this.getItem());
+        }
     }
 
     public int getRowCount() {
