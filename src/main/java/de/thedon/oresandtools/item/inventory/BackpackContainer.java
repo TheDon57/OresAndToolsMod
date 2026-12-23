@@ -38,6 +38,10 @@ public class BackpackContainer implements Container, MenuProvider, Nameable {
         this.name = stack.get(DataComponents.CUSTOM_NAME);
     }
 
+    public ItemStack getStack() {
+        return this.stack;
+    }
+
     @Override
     @ParametersAreNonnullByDefault
     public @Nullable AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
