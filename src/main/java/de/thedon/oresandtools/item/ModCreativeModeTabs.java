@@ -114,7 +114,6 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.EMERALD_HAMMER);
                 output.accept(ModItems.MOLTEN_HAMMER);
                 output.accept(ModItems.HARDENED_DIAMOND_HAMMER);
-                output.accept(ModItems.ENDERITE_HAMMER);
                 output.accept(ModItems.OBSIDIAN_HAMMER);
                 output.accept(ModItems.ENDERITE_HAMMER);
                 output.accept(ModItems.WOODEN_HAMMER);
