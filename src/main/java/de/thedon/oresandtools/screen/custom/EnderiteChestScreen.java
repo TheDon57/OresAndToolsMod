@@ -1,7 +1,7 @@
 package de.thedon.oresandtools.screen.custom;
 
 import de.thedon.oresandtools.OresAndToolsMod;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -25,49 +25,32 @@ public class EnderiteChestScreen extends AbstractContainerScreen<EnderiteChestMe
     }
 
     public EnderiteChestScreen(EnderiteChestMenu menu, Inventory playerInventory, Component title, Identifier background) {
-        super(menu, playerInventory, title);
-        int i = 222;
-        int j = 114;
+        super(menu, playerInventory, title,
+                background == CONTAINER_BACKGROUND_6x9 ? DEFAULT_IMAGE_WIDTH : 230,
+                (background == CONTAINER_BACKGROUND_6x9 ? 114 : 94) + menu.getRowCount() * 18);
         this.background = background;
         this.containerRows = menu.getRowCount();
-        if (this.background == CONTAINER_BACKGROUND_6x9) {
-            this.imageHeight = 114 + this.containerRows * 18;
-        } else {
-            this.imageWidth = 230;
-            this.imageHeight = 94 + this.containerRows * 18;
-        }
         this.inventoryLabelY = this.imageHeight - 94;
     }
 
     @Override
-    protected void init() {
-        super.init();
-    }
-
-    @Override
-    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
-        this.renderTooltip(guiGraphics, mouseX, mouseY);
-    }
-
-    @Override
-    protected void renderLabels(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (this.background == CONTAINER_BACKGROUND_6x9) {
-            super.renderLabels(guiGraphics, mouseX, mouseY);
+            super.extractLabels(graphics, mouseX, mouseY);
         }
     }
 
     @Override
-    protected void renderBg(@NotNull GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTick);
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
         if (this.background == CONTAINER_BACKGROUND_6x9) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j, 0, 0, this.imageWidth, this.containerRows * 18 + 17, 256, 256);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j + this.containerRows * 18 + 17, 0, 126, this.imageWidth, 96, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j, 0, 0, this.imageWidth, this.containerRows * 18 + 17, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j + this.containerRows * 18 + 17, 0, 126, this.imageWidth, 96, 256, 256);
         } else {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j, 0, 0, this.imageWidth, this.containerRows * 18 + 7, 256, 256);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j + this.containerRows * 18 + 7, 0, 170, this.imageWidth, 86, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j, 0, 0, this.imageWidth, this.containerRows * 18 + 7, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, this.background, i, j + this.containerRows * 18 + 7, 0, 170, this.imageWidth, 86, 256, 256);
         }
     }
 }

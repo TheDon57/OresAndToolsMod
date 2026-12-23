@@ -21,7 +21,7 @@ public class ModShieldItem extends ShieldItem {
                 .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
                 .repairable(repairItems)
                 .equippableUnswappable(EquipmentSlot.OFFHAND)
-                .component(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(
+                .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(
                         1.0F,
                         0.9F,
                         List.of(new BlocksAttacks.DamageReduction(
@@ -33,7 +33,7 @@ public class ModShieldItem extends ShieldItem {
                                 6.0F,
                                 1.0F,
                                 0.6F),
-                        Optional.of(DamageTypeTags.BYPASSES_SHIELD),
+                        Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
                         Optional.of(SoundEvents.SHIELD_BLOCK),
                         Optional.of(SoundEvents.SHIELD_BREAK)))
                 .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK));

@@ -6,7 +6,6 @@
   "group": "obsidian",
   "ingredient": "oresandtools:obsidian_ore",
   "result": {
-    "count": 1,
     "id": "minecraft:obsidian"
   }
 }

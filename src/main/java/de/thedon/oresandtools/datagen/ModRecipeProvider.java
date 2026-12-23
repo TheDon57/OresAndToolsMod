@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.datagen;
 
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.item.ModItems;
@@ -308,21 +310,22 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @ParametersAreNonnullByDefault
     protected void oreSmelting(RecipeOutput recipeOutput, List<ItemLike> ingredients, RecipeCategory category, ItemLike result, float experience, int cookingTime, String group) {
-        oreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new, ingredients, category,
+        oreCooking(recipeOutput, SmeltingRecipe::new, ingredients, category,
                 result, experience, cookingTime, group, "_from_smelting");
     }
 
     @ParametersAreNonnullByDefault
     protected void oreBlasting(RecipeOutput recipeOutput, List<ItemLike> ingredients, RecipeCategory category, ItemLike result, float experience, int cookingTime, String group) {
-        oreCooking(recipeOutput, RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new, ingredients, category,
+        oreCooking(recipeOutput, BlastingRecipe::new, ingredients, category,
                 result, experience, cookingTime, group, "_from_blasting");
     }
 
-    protected <T extends AbstractCookingRecipe> void oreCooking(RecipeOutput pRecipeOutput, RecipeSerializer<T> pCookingSerializer, AbstractCookingRecipe.Factory<T> pFactory,
+    protected <T extends AbstractCookingRecipe> void oreCooking(RecipeOutput pRecipeOutput, AbstractCookingRecipe.Factory<T> pFactory,
                                                                 @NotNull List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTime, String pGroup, String pRecipeName) {
+        CookingBookCategory bookCategory = pResult.asItem() instanceof BlockItem ? CookingBookCategory.BLOCKS : CookingBookCategory.MISC;
         for(ItemLike itemlike : pIngredients) {
             SimpleCookingRecipeBuilder.generic(
-                    Ingredient.of(itemlike), pCategory, pResult, pExperience, pCookingTime, pCookingSerializer, pFactory)
+                    Ingredient.of(itemlike), pCategory, bookCategory, pResult, pExperience, pCookingTime, pFactory)
                     .group(pGroup)
                     .unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike))));

@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.datagen;
 
+import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.item.ModItems;
@@ -170,6 +171,7 @@ public class ModModelProvider extends ModelProvider {
     public void generateShield(ItemModelGenerators itemModels, Item shieldItem) {
         ItemModel.Unbaked itemmodel$unbaked = ItemModelUtils.specialModel(ModelLocationUtils.getModelLocation(shieldItem), new ObsidianShieldSpecialRenderer.Unbaked());
         ItemModel.Unbaked itemmodel$unbaked1 = ItemModelUtils.specialModel(ModelLocationUtils.getModelLocation(shieldItem, "_blocking"), new ObsidianShieldSpecialRenderer.Unbaked());
-        itemModels.generateBooleanDispatch(shieldItem, ItemModelUtils.isUsingItem(), itemmodel$unbaked1, itemmodel$unbaked);
+        itemModels.itemModelOutput.accept(shieldItem, ItemModelUtils.conditional(ShieldSpecialRenderer.DEFAULT_TRANSFORMATION,
+                ItemModelUtils.isUsingItem(), itemmodel$unbaked1, itemmodel$unbaked));
     }
 }

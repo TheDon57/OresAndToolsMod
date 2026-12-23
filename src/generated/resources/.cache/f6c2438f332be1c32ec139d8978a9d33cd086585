@@ -1,4 +1,4 @@
-// 1.21.11	2026-12-22T23:24:30.042479467	Model Definitions - oresandtools
+// 26.1.2	2026-12-23T00:09:25.689691748	Model Definitions - oresandtools
 c9763e858a372ba10842b80a920665ee9daf8f99 assets/oresandtools/blockstates/deepslate_enderite_ore.json
 3021f8edf385f5d045943c39845f4313f92e8a19 assets/oresandtools/blockstates/deepslate_obsidian_ore.json
 2f22ddc4a167dcf628f8a6e83f31bf419f1b1fbf assets/oresandtools/blockstates/deepslate_uranium_ore.json
@@ -101,7 +101,7 @@ f24d19afe5769633bfff70097e5300bb066d7a52 assets/oresandtools/items/obsidian_hoe.
 4c15a5ce2320a95795b13569b43549065215174d assets/oresandtools/items/obsidian_ore.json
 709c31fba1bd7d68ab4d1d1ad189c76a3b654a68 assets/oresandtools/items/obsidian_pickaxe.json
 ddecba6f5febb2ceae6c8b56b175879b51f6c3dd assets/oresandtools/items/obsidian_shard.json
-8f6b9e0c67624bcbbcc61e54c8d44a11794651da assets/oresandtools/items/obsidian_shield.json
+7a32c5a75c1070730528ecd191a8726e2bd02a52 assets/oresandtools/items/obsidian_shield.json
 55273c4c2a9e23c6f9b717b83d97842fc7c6617f assets/oresandtools/items/obsidian_shovel.json
 4cd5bc565f5cc27b1a36039641566dea13482eee assets/oresandtools/items/obsidian_sword.json
 20d22d5adfa3a19bebe06415825486fcb945f5f1 assets/oresandtools/items/raw_uranium.json

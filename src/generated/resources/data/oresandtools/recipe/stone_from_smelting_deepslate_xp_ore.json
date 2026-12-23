@@ -6,7 +6,6 @@
   "group": "xp",
   "ingredient": "oresandtools:deepslate_xp_ore",
   "result": {
-    "count": 1,
     "id": "minecraft:stone"
   }
 }

@@ -6,7 +6,6 @@
   "group": "uranium_ingot",
   "ingredient": "oresandtools:deepslate_uranium_ore",
   "result": {
-    "count": 1,
     "id": "oresandtools:uranium_ingot"
   }
 }

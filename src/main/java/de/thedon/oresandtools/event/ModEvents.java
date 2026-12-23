@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.event;
 
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
@@ -42,7 +43,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -54,7 +54,7 @@ public class ModEvents {
         private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
 
         @SubscribeEvent
-        public static void onHammerUsage(BlockEvent.BreakEvent event) {
+        public static void onHammerUsage(BreakBlockEvent event) {
             Player player = event.getPlayer();
             ItemStack mainHandItem = player.getMainHandItem();
 
@@ -149,9 +149,9 @@ public class ModEvents {
         }
     
         @SubscribeEvent
-        public static void onBlockBreakByHotDiaTool(BlockEvent.BreakEvent event) {
+        public static void onBlockBreakByHotDiaTool(BreakBlockEvent event) {
             Player player = event.getPlayer();
-            if (!player.isCreative() && !player.isSpectator()) {
+            if (!player.level().isClientSide() && !player.isCreative() && !player.isSpectator()) {
                 if (player.getMainHandItem().is(ModTags.Items.IGNITION_ITEMS)) {
                     ItemEnchantments enchantments = player.getMainHandItem().getTagEnchantments();
                     HolderLookup<Enchantment> holderLookup = event.getLevel().holderLookup(Registries.ENCHANTMENT);

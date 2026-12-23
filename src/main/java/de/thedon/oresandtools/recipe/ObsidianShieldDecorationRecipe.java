@@ -1,11 +1,12 @@
 package de.thedon.oresandtools.recipe;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import de.thedon.oresandtools.item.ModItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -14,9 +15,9 @@ import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.jetbrains.annotations.NotNull;
 
 public class ObsidianShieldDecorationRecipe extends CustomRecipe {
-    public ObsidianShieldDecorationRecipe(CraftingBookCategory category) {
-        super(category);
-    }
+    public static final ObsidianShieldDecorationRecipe INSTANCE = new ObsidianShieldDecorationRecipe();
+    public static final MapCodec<ObsidianShieldDecorationRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, ObsidianShieldDecorationRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
     public boolean matches(CraftingInput input, @NotNull Level level) {
         if (input.ingredientCount() != 2) {
@@ -57,7 +58,7 @@ public class ObsidianShieldDecorationRecipe extends CustomRecipe {
         }
     }
 
-    public @NotNull ItemStack assemble(CraftingInput input, HolderLookup.@NotNull Provider provider) {
+    public @NotNull ItemStack assemble(CraftingInput input) {
         ItemStack itemstack = ItemStack.EMPTY;
         ItemStack itemstack1 = ItemStack.EMPTY;
 

@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.datagen;
 
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.item.ModItems;
 import de.thedon.oresandtools.loot.ItemLootModifier;
@@ -24,6 +25,6 @@ public class ModGlobalLootModifierProvider  extends GlobalLootModifierProvider {
                 new ItemLootModifier(new LootItemCondition[] {
                         new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.identifier()).build(),
                         LootItemRandomChanceCondition.randomChance(0.5f).build()
-                }, ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get()));
+                }, IGlobalLootModifier.DEFAULT_PRIORITY, ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get()));
     }
 }

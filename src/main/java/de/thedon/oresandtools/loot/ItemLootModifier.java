@@ -18,8 +18,8 @@ public class ItemLootModifier extends LootModifier {
     public static final MapCodec<ItemLootModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> LootModifier.codecStart(inst).and(BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(e -> e.item)).apply(inst, ItemLootModifier::new));
     private final Item item;
 
-    public ItemLootModifier(LootItemCondition[] conditionsIn, Item item) {
-        super(conditionsIn);
+    public ItemLootModifier(LootItemCondition[] conditionsIn, int priority, Item item) {
+        super(conditionsIn, priority);
         this.item = item;
     }
 
