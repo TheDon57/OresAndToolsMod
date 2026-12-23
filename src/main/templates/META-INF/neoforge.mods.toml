@@ -34,8 +34,11 @@ displayName="${mod_name}" #mandatory
 # A URL for the "homepage" for this mod, displayed in the mod UI
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
-# A file name (in the root of the mod JAR) containing a logo for display
-logoFile="oresandtools.png" #optional
+# A file name (in the root of the mod JAR) containing a banner for display
+bannerFile="oresandtools.png" #optional
+
+# A square icon displayed next to the mod in the mod list
+iconFile="${mod_id}:textures/item/hardened_diamond.png" #optional
 
 # A text field displayed in the mod UI
 #credits="" #optional
