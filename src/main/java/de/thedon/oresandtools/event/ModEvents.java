@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.event;
 
+import net.neoforged.bus.api.EventPriority;
 import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
@@ -53,7 +54,8 @@ public class ModEvents {
     public static class NeoForgeEvents {
         private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
 
-        @SubscribeEvent
+        // Runs before the smelting handler: the targeted face can only be found while the center block still exists
+        @SubscribeEvent(priority = EventPriority.HIGH)
         public static void onHammerUsage(BlockEvent.BreakEvent event) {
             Player player = event.getPlayer();
             ItemStack mainHandItem = player.getMainHandItem();
@@ -65,7 +67,7 @@ public class ModEvents {
                 }
 
                 for(BlockPos pos : HammerItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
-                    if(pos == initialBlockPos || !hammer.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos))) {
+                    if(pos.equals(initialBlockPos) || !hammer.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos))) {
                         continue;
                     }
 

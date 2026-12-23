@@ -73,7 +73,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.MOLTEN_HOE.get())
                 .add(ModItems.MOLTEN_PICKAXE.get())
                 .add(ModItems.MOLTEN_SHOVEL.get())
-                .add(ModItems.MOLTEN_SWORD.get());
+                .add(ModItems.MOLTEN_SWORD.get())
+                .add(ModItems.MOLTEN_HAMMER.get());
 
         tag(ModTags.Items.MOLTEN_ARMOR_SET)
                 .add(ModItems.MOLTEN_HELMET.get())
