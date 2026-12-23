@@ -14,11 +14,11 @@ import de.thedon.oresandtools.util.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.TriState;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.*;
@@ -194,13 +194,63 @@ public class ModEvents {
         }
 
 
-        private static final ArrayList<ItemEntity> DROPPED_INGOTS = new ArrayList<>();
-    
+        /* Netherite ingots thrown into lava heat up to molten ingots. The progress is saved on the item entity. */
+        private static final String HEATABLE_KEY = OresAndToolsMod.MOD_ID + ":heatable";
+        private static final String HEAT_KEY = OresAndToolsMod.MOD_ID + ":heat";
+        private static final int TICKS_PER_HEATING_STAGE = 75;
+
         @SubscribeEvent
         public static void onItemToss(ItemTossEvent event) {
             ItemEntity itemEntity = event.getEntity();
-            if (itemEntity.getItem().getItem() == Items.NETHERITE_INGOT) {
-                DROPPED_INGOTS.add(itemEntity);
+            if (itemEntity.getItem().is(Items.NETHERITE_INGOT)) {
+                itemEntity.getPersistentData().putBoolean(HEATABLE_KEY, true);
+            }
+        }
+
+        // Post, because an item entity only knows it is in lava after its first tick
+        @SubscribeEvent
+        public static void onItemEntityTick(EntityTickEvent.Post event) {
+            if (!(event.getEntity() instanceof ItemEntity ingot) || ingot.level().isClientSide() || ingot.isRemoved()) {
+                return;
+            }
+
+            List<Item> stages = List.of(Items.NETHERITE_INGOT, ModItems.HEATING_INGOT_1.get(), ModItems.HEATING_INGOT_2.get(),
+                    ModItems.HEATING_INGOT_3.get(), ModItems.MOLTEN_INGOT.get());
+            ItemStack stack = ingot.getItem();
+            int stage = stages.indexOf(stack.getItem());
+            CompoundTag data = ingot.getPersistentData();
+
+            // Not an ingot, already molten, or a netherite ingot which wasn't thrown by a player
+            if (stage < 0 || stage == stages.size() - 1 || (stage == 0 && !data.getBooleanOr(HEATABLE_KEY, false))) {
+                return;
+            }
+
+            if (!ingot.isInLava()) {
+                if (stage > 0 || data.contains(HEAT_KEY)) {
+                    // Cooled down
+                    data.remove(HEAT_KEY);
+                    data.putBoolean(HEATABLE_KEY, true);
+                    ingot.setItem(stack.transmuteCopy(Items.NETHERITE_INGOT));
+                    ingot.setDefaultPickUpDelay();
+                }
+                return;
+            }
+
+            int heat = data.getIntOr(HEAT_KEY, stage * TICKS_PER_HEATING_STAGE) + 1;
+            int newStage = Math.min(heat / TICKS_PER_HEATING_STAGE, stages.size() - 1);
+
+            if (newStage == stages.size() - 1) {
+                data.remove(HEAT_KEY);
+                data.remove(HEATABLE_KEY);
+                ingot.setNoPickUpDelay();
+            } else {
+                data.putInt(HEAT_KEY, heat);
+                // Also prevents merging, so every stack keeps its own progress
+                ingot.setNeverPickUp();
+            }
+
+            if (newStage != stage) {
+                ingot.setItem(stack.transmuteCopy(stages.get(newStage)));
             }
         }
 
@@ -220,48 +270,12 @@ public class ModEvents {
         }
     
         @SubscribeEvent
-        public static void onPreLevelTick(LevelTickEvent.Pre event) {
-            for (ItemEntity ingot : DROPPED_INGOTS) {
-                int count = ingot.getItem().getCount();
-                if (ingot.isInLava()) {
-                    if (ingot.getAge() >= 300) {
-                        ingot.setItem(new ItemStack(ModItems.MOLTEN_INGOT.get(), count));
-                    }
-                    else if (ingot.getAge() >= 225) {
-                        ingot.setItem(new ItemStack(ModItems.HEATING_INGOT_3.get(), count));
-                    }
-                    else if (ingot.getAge() >= 150) {
-                        ingot.setItem(new ItemStack(ModItems.HEATING_INGOT_2.get(), count));
-                    }
-                    else if (ingot.getAge() >= 75) {
-                        ingot.setItem(new ItemStack(ModItems.HEATING_INGOT_1.get(), count));
-                    }
-                } else {
-                    if (ingot.getAge() >= 6000) {
-                        ingot.remove(Entity.RemovalReason.DISCARDED);
-                    }
-                    else if (!ingot.isInLava() && ingot.getItem().getItem() != ModItems.MOLTEN_INGOT.get()) {
-                        ingot.setItem(new ItemStack(Items.NETHERITE_INGOT, count));
-                    }
-                }
-            }
-        }
-    
-        @SubscribeEvent
         public static void onPreItemEntityPickup(ItemEntityPickupEvent.Pre event) {
             Item item = event.getItemEntity().getItem().getItem();
             if (item == ModItems.HEATING_INGOT_1.get() ||
                 item == ModItems.HEATING_INGOT_2.get() ||
                 item == ModItems.HEATING_INGOT_3.get()) {
                 event.setCanPickup(TriState.FALSE);
-            }
-        }
-
-        @SubscribeEvent
-        public static void onPostItemEntityPickup(ItemEntityPickupEvent.Post event) {
-            Item item = event.getOriginalStack().getItem();
-            if (item == ModItems.MOLTEN_INGOT.get() || item == Items.NETHERITE_INGOT) {
-                DROPPED_INGOTS.remove(event.getItemEntity());
             }
         }
     }
