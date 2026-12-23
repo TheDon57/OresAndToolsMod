@@ -2,9 +2,7 @@ package de.thedon.oresandtools.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
@@ -15,8 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.RedStoneOreBlock;
@@ -79,9 +75,8 @@ public class XpOreBlock extends RedStoneOreBlock {
     @Override
     @ParametersAreNonnullByDefault
     public int getExpDrop(BlockState state, LevelAccessor level, BlockPos pos, @Nullable BlockEntity blockEntity, @Nullable Entity breaker, ItemStack tool) {
-        HolderLookup<Enchantment> holderLookup = level.holderLookup(Registries.ENCHANTMENT);
-        boolean hasSilkTouch = tool.getTagEnchantments().keySet().contains(holderLookup.getOrThrow(Enchantments.SILK_TOUCH));
-        return hasSilkTouch ? xpRange.sample(level.getRandom()) : 0;
+        // Silk Touch needs no check here: the enchantment itself removes block experience
+        return xpRange.sample(level.getRandom());
     }
 
     @Override
