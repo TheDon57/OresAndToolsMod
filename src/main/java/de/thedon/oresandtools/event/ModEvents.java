@@ -15,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.TriState;
 import net.minecraft.world.damagesource.DamageSource;
@@ -73,17 +74,23 @@ public class ModEvents {
 
         @SubscribeEvent
         public static void onLivingShieldBlocked(LivingShieldBlockEvent event) {
-            if (event.getEntity() instanceof Player player) {
-                ItemStack useItem = player.getUseItem();
-                if (player.isBlocking() && (useItem.getItem() == ModItems.OBSIDIAN_SHIELD.get())) {
-                    DamageSource source = event.getDamageSource();
-                    if (source.is(DamageTypes.ARROW) || source.is(DamageTypes.EXPLOSION) || source.is(DamageTypes.MAGIC)) {
-                        useItem.setDamageValue((int)event.getBlockedDamage());
-                    }
-                }
+            ItemStack shield = event.getEntity().getItemBlockingWith();
+            if (shield == null || !shield.is(ModItems.OBSIDIAN_SHIELD.get())) {
+                return;
+            }
+
+            DamageSource source = event.getDamageSource();
+            // Magic normally goes through shields. The blocked damage is 0 if it doesn't come from the front.
+            if ((source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC)) && event.getBlockedDamage() > 0) {
+                event.setBlocked(true);
+            }
+
+            // Obsidian is blast resistant: blocking an explosion doesn't wear the shield down
+            if (source.is(DamageTypeTags.IS_EXPLOSION)) {
+                event.setShieldDamage(0);
             }
         }
-    
+
         private static int ticksBeforeNextDamageByUran = Config.uraniumDamageTickrate;
         @SubscribeEvent
         public static void onPostPlayerTick(PlayerTickEvent.Post event) {

@@ -22,7 +22,7 @@ public class ModShieldItem extends ShieldItem {
                 .repairable(repairItems)
                 .equippableUnswappable(EquipmentSlot.OFFHAND)
                 .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(
-                        1.0F,
+                        0.5F,
                         0.9F,
                         List.of(new BlocksAttacks.DamageReduction(
                                 100.0F,
@@ -30,9 +30,9 @@ public class ModShieldItem extends ShieldItem {
                                 0.0F,
                                 1.0F)),
                         new BlocksAttacks.ItemDamageFunction(
-                                6.0F,
+                                3.0F,
                                 1.0F,
-                                0.6F),
+                                1.0F),
                         Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
                         Optional.of(SoundEvents.SHIELD_BLOCK),
                         Optional.of(SoundEvents.SHIELD_BREAK)))
