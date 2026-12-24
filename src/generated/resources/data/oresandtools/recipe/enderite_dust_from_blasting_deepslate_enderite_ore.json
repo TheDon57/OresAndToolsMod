@@ -1,6 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "cookingtime": 90,
+  "cookingtime": 180,
   "experience": 2.0,
   "group": "enderite_dust",
   "ingredient": "oresandtools:deepslate_enderite_ore",

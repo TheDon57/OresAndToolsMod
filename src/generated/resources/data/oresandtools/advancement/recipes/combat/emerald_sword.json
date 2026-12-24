@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:emerald_sword"
+        "recipes": "oresandtools:emerald_sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

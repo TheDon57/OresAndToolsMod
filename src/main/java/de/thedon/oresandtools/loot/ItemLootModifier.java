@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.loot;
 
+import net.minecraft.core.Holder;
+import java.util.Optional;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -18,19 +20,14 @@ public class ItemLootModifier extends LootModifier {
     public static final MapCodec<ItemLootModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> LootModifier.codecStart(inst).and(BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(e -> e.item)).apply(inst, ItemLootModifier::new));
     private final Item item;
 
-    public ItemLootModifier(LootItemCondition[] conditionsIn, int priority, Item item) {
-        super(conditionsIn, priority);
+    public ItemLootModifier(Optional<Holder<LootItemCondition>> condition, int priority, Item item) {
+        super(condition, priority);
         this.item = item;
     }
 
     @Override
     @ParametersAreNonnullByDefault
     protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext lootContext) {
-        for (LootItemCondition condition : this.conditions) {
-            if(!condition.test(lootContext)) {
-                return generatedLoot;
-            }
-        }
         generatedLoot.add(new ItemStack(this.item));
         return generatedLoot;
     }

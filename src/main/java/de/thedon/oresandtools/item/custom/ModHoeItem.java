@@ -1,10 +1,8 @@
 package de.thedon.oresandtools.item.custom;
 
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ToolMaterial;
 
-public class ModHoeItem extends HoeItem implements TooltipItem {
-    private final boolean withTooltip;
+public class ModHoeItem extends ModItem {
 
     public ModHoeItem(ToolMaterial material, Properties properties) {
         this(material, properties, false);
@@ -19,12 +17,6 @@ public class ModHoeItem extends HoeItem implements TooltipItem {
     }
 
     public ModHoeItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties, boolean withToolTip) {
-        super(material, attackDamage, attackSpeed, properties);
-        this.withTooltip = withToolTip;
-    }
-
-    @Override
-    public boolean hasModTooltip() {
-        return withTooltip;
+        super(properties.hoe(material, attackDamage, attackSpeed), withToolTip);
     }
 }

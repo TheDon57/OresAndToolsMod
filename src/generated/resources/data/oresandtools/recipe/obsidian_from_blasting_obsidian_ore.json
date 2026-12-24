@@ -1,7 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "blocks",
-  "cookingtime": 300,
+  "cookingtime": 600,
   "experience": 3.0,
   "group": "obsidian",
   "ingredient": "oresandtools:obsidian_ore",

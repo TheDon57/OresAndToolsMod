@@ -1,10 +1,8 @@
 package de.thedon.oresandtools.item.custom;
 
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 
-public class ModShovelItem extends ShovelItem implements TooltipItem {
-    private final boolean withTooltip;
+public class ModShovelItem extends ModItem {
 
     public ModShovelItem(ToolMaterial material, Properties properties) {
         this(material, properties, false);
@@ -19,12 +17,6 @@ public class ModShovelItem extends ShovelItem implements TooltipItem {
     }
 
     public ModShovelItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties, boolean withToolTip) {
-        super(material, attackDamage, attackSpeed, properties);
-        this.withTooltip = withToolTip;
-    }
-
-    @Override
-    public boolean hasModTooltip() {
-        return withTooltip;
+        super(properties.shovel(material, attackDamage, attackSpeed), withToolTip);
     }
 }

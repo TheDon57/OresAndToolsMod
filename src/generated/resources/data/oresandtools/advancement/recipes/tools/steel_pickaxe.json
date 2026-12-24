@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_pickaxe"
+        "recipes": "oresandtools:steel_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

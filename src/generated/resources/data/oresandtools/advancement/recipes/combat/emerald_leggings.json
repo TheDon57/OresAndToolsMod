@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:emerald_leggings"
+        "recipes": "oresandtools:emerald_leggings"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

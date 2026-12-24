@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:obsidian_hoe"
+        "recipes": "oresandtools:obsidian_hoe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

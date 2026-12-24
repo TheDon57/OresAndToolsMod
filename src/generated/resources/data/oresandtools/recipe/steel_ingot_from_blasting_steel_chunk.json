@@ -1,6 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "cookingtime": 150,
+  "cookingtime": 300,
   "experience": 1.5,
   "group": "steel_ingot",
   "ingredient": "oresandtools:steel_chunk",

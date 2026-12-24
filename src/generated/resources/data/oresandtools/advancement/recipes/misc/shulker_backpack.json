@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:shulker_backpack"
+        "recipes": "oresandtools:shulker_backpack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

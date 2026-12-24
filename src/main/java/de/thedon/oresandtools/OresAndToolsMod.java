@@ -1,5 +1,6 @@
 package de.thedon.oresandtools;
 
+import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.item.custom.ModTooltips;
 import net.neoforged.neoforge.common.tooltip.TooltipLocation;
 import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
@@ -48,13 +49,15 @@ public class OresAndToolsMod {
         ModBlocks.register(modEventBus);
 
         ModLootModifiers.register(modEventBus);
+        ModFuels.register(modEventBus);
         ModBlockEntities.register(modEventBus);
 
         ModMenuTypes.register(modEventBus);
         ModRecipes.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        // The file name of the former COMMON type, so existing settings are kept
+        modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC, "oresandtools-common.toml");
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {

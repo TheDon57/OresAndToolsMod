@@ -18,7 +18,7 @@ public final class ModTooltips {
 
     public static void append(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Player player,
                               TooltipFlag flag, Consumer<Component> tooltipAdder) {
-        if (!(stack.getItem() instanceof TooltipItem item) || !item.hasModTooltip()) {
+        if (!(stack.getItem() instanceof ModItem item) || !item.hasModTooltip()) {
             return;
         }
 

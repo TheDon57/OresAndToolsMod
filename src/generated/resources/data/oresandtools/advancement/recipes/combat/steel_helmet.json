@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_helmet"
+        "recipes": "oresandtools:steel_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

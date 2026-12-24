@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:molten_pickaxe_smithing"
+        "recipes": "minecraft:molten_pickaxe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

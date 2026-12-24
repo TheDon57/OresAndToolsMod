@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:obsidian_shovel"
+        "recipes": "oresandtools:obsidian_shovel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

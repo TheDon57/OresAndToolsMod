@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:obsidian_from_smelting_obsidian_ore"
+        "recipes": "oresandtools:obsidian_from_smelting_obsidian_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

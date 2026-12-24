@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:emerald_hammer"
+        "recipes": "oresandtools:emerald_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

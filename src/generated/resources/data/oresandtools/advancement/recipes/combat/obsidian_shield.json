@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:obsidian_shield"
+        "recipes": "oresandtools:obsidian_shield"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

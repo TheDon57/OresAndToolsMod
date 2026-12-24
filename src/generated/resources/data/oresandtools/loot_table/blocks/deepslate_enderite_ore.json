@@ -8,23 +8,7 @@
           "children": [
             {
               "type": "minecraft:item",
-              "conditions": [
-                {
-                  "condition": "minecraft:match_tool",
-                  "predicate": {
-                    "predicates": {
-                      "minecraft:enchantments": [
-                        {
-                          "enchantments": "minecraft:silk_touch",
-                          "levels": {
-                            "min": 1
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              ],
+              "condition": "minecraft:tool/can_silk_touch",
               "name": "oresandtools:deepslate_enderite_ore"
             },
             {
@@ -32,36 +16,32 @@
               "children": [
                 {
                   "type": "minecraft:item",
-                  "conditions": [
+                  "condition": {
+                    "type": "minecraft:random_chance",
+                    "chance": 0.25
+                  },
+                  "modifier": [
                     {
-                      "chance": 0.25,
-                      "condition": "minecraft:random_chance"
-                    }
-                  ],
-                  "functions": [
-                    {
+                      "type": "minecraft:set_count",
                       "count": {
                         "type": "minecraft:binomial",
-                        "n": 3.0,
+                        "n": 3,
                         "p": 0.5
-                      },
-                      "function": "minecraft:set_count"
+                      }
                     },
                     {
-                      "function": "minecraft:explosion_decay"
+                      "type": "minecraft:explosion_decay"
                     }
                   ],
                   "name": "oresandtools:enderite_dust"
                 },
                 {
                   "type": "minecraft:item",
-                  "functions": [
-                    {
-                      "enchantment": "minecraft:fortune",
-                      "formula": "minecraft:ore_drops",
-                      "function": "minecraft:apply_bonus"
-                    }
-                  ],
+                  "modifier": {
+                    "type": "minecraft:apply_bonus",
+                    "enchantment": "minecraft:fortune",
+                    "formula": "minecraft:ore_drops"
+                  },
                   "name": "oresandtools:enderite_dust"
                 }
               ]
@@ -69,7 +49,7 @@
           ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "oresandtools:blocks/deepslate_enderite_ore"

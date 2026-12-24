@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_ingot_from_blasting_steel_chunk"
+        "recipes": "oresandtools:steel_ingot_from_blasting_steel_chunk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

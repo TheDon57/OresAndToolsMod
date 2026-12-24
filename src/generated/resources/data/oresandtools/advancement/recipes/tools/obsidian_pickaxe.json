@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:obsidian_pickaxe"
+        "recipes": "oresandtools:obsidian_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

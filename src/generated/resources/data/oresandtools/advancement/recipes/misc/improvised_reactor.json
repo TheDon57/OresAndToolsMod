@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:improvised_reactor"
+        "recipes": "oresandtools:improvised_reactor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:uranium_ingot_from_blasting_deepslate_uranium_ore"
+        "recipes": "oresandtools:uranium_ingot_from_blasting_deepslate_uranium_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

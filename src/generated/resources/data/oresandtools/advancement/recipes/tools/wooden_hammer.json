@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:wooden_hammer"
+        "recipes": "oresandtools:wooden_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

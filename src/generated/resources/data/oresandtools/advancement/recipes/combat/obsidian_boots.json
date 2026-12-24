@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:obsidian_boots"
+        "recipes": "oresandtools:obsidian_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

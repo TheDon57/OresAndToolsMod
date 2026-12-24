@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_block"
+        "recipes": "oresandtools:steel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

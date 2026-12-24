@@ -40,7 +40,7 @@ public class ModBowItem extends BowItem {
                 return false;
             } else {
                 int i = this.getUseDuration(stack, entity) - timeLeft;
-                i = EventHooks.onArrowLoose(stack, level, player, i, !itemstack.isEmpty());
+                i = EventHooks.onArrowLoose(stack, level, player, i);
                 if (i < 0) {
                     return false;
                 } else {

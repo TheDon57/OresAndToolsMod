@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:emerald_hoe"
+        "recipes": "oresandtools:emerald_hoe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

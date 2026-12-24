@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:emerald_helmet"
+        "recipes": "oresandtools:emerald_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

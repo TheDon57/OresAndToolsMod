@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_chunk_2"
+        "recipes": "oresandtools:steel_chunk_2"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:golden_hammer"
+        "recipes": "oresandtools:golden_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

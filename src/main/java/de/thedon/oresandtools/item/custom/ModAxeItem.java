@@ -1,10 +1,8 @@
 package de.thedon.oresandtools.item.custom;
 
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ToolMaterial;
 
-public class ModAxeItem extends AxeItem implements TooltipItem {
-    private final boolean withTooltip;
+public class ModAxeItem extends ModItem {
 
     public ModAxeItem(ToolMaterial material, Properties properties) {
         this(material, properties, false);
@@ -19,12 +17,6 @@ public class ModAxeItem extends AxeItem implements TooltipItem {
     }
 
     public ModAxeItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties, boolean withToolTip) {
-        super(material, attackDamage, attackSpeed, properties);
-        this.withTooltip = withToolTip;
-    }
-
-    @Override
-    public boolean hasModTooltip() {
-        return withTooltip;
+        super(properties.axe(material, attackDamage, attackSpeed), withToolTip);
     }
 }

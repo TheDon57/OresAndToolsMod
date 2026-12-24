@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:enderite_dust_from_blasting_enderite_ore"
+        "recipes": "oresandtools:enderite_dust_from_blasting_enderite_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

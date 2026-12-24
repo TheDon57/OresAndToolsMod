@@ -1,5 +1,8 @@
 package de.thedon.oresandtools.datagen;
 
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import java.util.Optional;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.item.ModItems;
@@ -7,7 +10,6 @@ import de.thedon.oresandtools.loot.ItemLootModifier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
@@ -22,9 +24,9 @@ public class ModGlobalLootModifierProvider  extends GlobalLootModifierProvider {
     @Override
     protected void start() {
         this.add("enderite_upgrade_from_end_city_treasure",
-                new ItemLootModifier(new LootItemCondition[] {
-                        new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.identifier()).build(),
-                        LootItemRandomChanceCondition.randomChance(0.5f).build()
-                }, IGlobalLootModifier.DEFAULT_PRIORITY, ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get()));
+                new ItemLootModifier(Optional.of(Holder.direct(AllOfCondition.allOf(
+                        new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.identifier()),
+                        LootItemRandomChanceCondition.randomChance(0.25f)
+                ).build())), IGlobalLootModifier.DEFAULT_PRIORITY, ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get()));
     }
 }

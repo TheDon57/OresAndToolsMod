@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_ingot"
+        "recipes": "oresandtools:steel_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

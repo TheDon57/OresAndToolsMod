@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item;
 
+import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.item.custom.*;
 import de.thedon.oresandtools.item.equipment.ModArmorMaterials;
@@ -30,7 +31,7 @@ public class ModItems {
     public static final DeferredItem<Item> ENDERITE_CHEST_UPGRADE = ITEMS.registerItem("enderite_chest_upgrade", ChestUpgradeItem::new);
     public static final DeferredItem<Item> RAW_URANIUM = ITEMS.registerItem("raw_uranium", properties -> new ModItem(properties, true));
     public static final DeferredItem<Item> URANIUM_INGOT = ITEMS.registerItem("uranium_ingot", properties -> new ModItem(properties, true));
-    public static final DeferredItem<Item> IMPROVISED_REACTOR = ITEMS.registerItem("improvised_reactor", ImprovisedReactorItem::new);
+    public static final DeferredItem<Item> IMPROVISED_REACTOR = ITEMS.registerItem("improvised_reactor", properties -> new Item(properties.cookingFuel(ModFuels.IMPROVISED_REACTOR_TIME)));
     public static final DeferredItem<Item> ENDERITE_LEATHER = ITEMS.registerItem("enderite_leather", Item::new);
     public static final DeferredItem<Item> SHULKER_BACKPACK = ITEMS.registerItem("shulker_backpack", properties -> new BackpackItem(properties.fireResistant(), false));
 

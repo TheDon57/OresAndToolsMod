@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:obsidian_helmet"
+        "recipes": "oresandtools:obsidian_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

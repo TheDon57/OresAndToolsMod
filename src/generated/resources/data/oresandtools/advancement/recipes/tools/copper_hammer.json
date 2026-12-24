@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:copper_hammer"
+        "recipes": "oresandtools:copper_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:uranium_ingot_from_blasting_raw_uranium"
+        "recipes": "oresandtools:uranium_ingot_from_blasting_raw_uranium"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

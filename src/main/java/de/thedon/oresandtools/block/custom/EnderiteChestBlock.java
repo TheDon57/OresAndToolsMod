@@ -1,7 +1,5 @@
 package de.thedon.oresandtools.block.custom;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.entity.ModBlockEntities;
 import de.thedon.oresandtools.block.entity.EnderiteChestBlockEntity;
@@ -31,13 +29,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 public class EnderiteChestBlock extends ChestBlock {
-    public static final MapCodec<EnderiteChestBlock> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("open_sound").forGetter(EnderiteChestBlock::getOpenChestSound), BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("close_sound").forGetter(EnderiteChestBlock::getCloseChestSound), propertiesCodec()).apply(instance, (openSound, closeSound, properties) -> new EnderiteChestBlock(ModBlockEntities.ENDERITE_CHEST::get, openSound, closeSound, properties)));
     private static final DoubleBlockCombiner.Combiner<ChestBlockEntity, Optional<MenuProvider>> MENU_PROVIDER_COMBINER;
-
-    @Override
-    public @NotNull MapCodec<? extends ChestBlock> codec() {
-        return CODEC;
-    }
 
     public EnderiteChestBlock(Supplier<BlockEntityType<? extends ChestBlockEntity>> blockEntityType, SoundEvent openSound, SoundEvent closeSound, Properties properties) {
         super(blockEntityType, openSound, closeSound, properties);
@@ -86,7 +78,6 @@ public class EnderiteChestBlock extends ChestBlock {
             public @NotNull Optional<MenuProvider> acceptSingle(@NotNull ChestBlockEntity single) {
                 return Optional.of(single);
             }
-
 
             public @NotNull Optional<MenuProvider> acceptNone() {
                 return Optional.empty();

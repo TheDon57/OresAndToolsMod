@@ -1,5 +1,6 @@
 {
   "type": "minecraft:blasting",
+  "cookingtime": 200,
   "experience": 0.75,
   "group": "uranium_ingot",
   "ingredient": "oresandtools:uranium_ore",

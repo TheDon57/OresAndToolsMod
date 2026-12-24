@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_chestplate"
+        "recipes": "oresandtools:steel_chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

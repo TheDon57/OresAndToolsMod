@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:stone_hammer"
+        "recipes": "oresandtools:stone_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

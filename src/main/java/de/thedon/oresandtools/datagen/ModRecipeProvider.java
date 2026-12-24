@@ -1,14 +1,18 @@
 package de.thedon.oresandtools.datagen;
 
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.Registry;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
+import java.util.Set;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.item.ModItems;
 import de.thedon.oresandtools.util.ModTags;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -24,27 +28,24 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends RecipeProvider {
-    public ModRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-        super(provider, recipeOutput);
+    public ModRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput);
     }
 
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> provider) {
-            super(packOutput, provider);
-        }
+    public static MultiRegistryBootstrap create() {
+        return new MultiRegistryBootstrap() {
+            @Override
+            public Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {
+                return Set.of(Registries.RECIPE, Registries.ADVANCEMENT);
+            }
 
-        @Override
-        protected @NotNull RecipeProvider createRecipeProvider(HolderLookup.@NotNull Provider provider, @NotNull RecipeOutput recipeOutput) {
-            return new ModRecipeProvider(provider, recipeOutput);
-        }
-
-        @Override
-        public @NotNull String getName() {
-            return "Ores and Tools Mod Recipes";
-        }
+            @Override
+            public void run(MultiRegistryBootstrap.BootstrapGetter registries) {
+                new ModRecipeProvider(registries.get(Registries.RECIPE), registries.get(Registries.ADVANCEMENT)).buildRecipes();
+            }
+        };
     }
 
     @Override
@@ -184,21 +185,21 @@ public class ModRecipeProvider extends RecipeProvider {
         oreSmelting(output, List.of(ModBlocks.OBSIDIAN_ORE.get()), RecipeCategory.BUILDING_BLOCKS,
                 Blocks.OBSIDIAN, 5.0F, 500, "obsidian");
         oreBlasting(output, List.of(ModBlocks.OBSIDIAN_ORE.get()), RecipeCategory.BUILDING_BLOCKS,
-                Blocks.OBSIDIAN, 3.0F, 300, "obsidian");
+                Blocks.OBSIDIAN, 3.0F, 600, "obsidian");
         oreBlasting(output, List.of(ModItems.STEEL_CHUNK.get()), RecipeCategory.BUILDING_BLOCKS,
-                ModItems.STEEL_INGOT.get(), 1.5F, 150, "steel_ingot");
+                ModItems.STEEL_INGOT.get(), 1.5F, 300, "steel_ingot");
         oreSmelting(output, List.of(ModItems.RAW_URANIUM.get(), ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, ModItems.URANIUM_INGOT.get(), 1.0F, 200, "uranium_ingot");
         oreBlasting(output, List.of(ModItems.RAW_URANIUM.get(), ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get()),
-                RecipeCategory.BUILDING_BLOCKS, ModItems.URANIUM_INGOT.get(), 0.75F, 100, "uranium_ingot");
+                RecipeCategory.BUILDING_BLOCKS, ModItems.URANIUM_INGOT.get(), 0.75F, 200, "uranium_ingot");
         oreSmelting(output, List.of(ModBlocks.ENDERITE_ORE.get(), ModBlocks.DEEPSLATE_ENDERITE_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, ModItems.ENDERITE_DUST.get(), 3.0F, 180, "enderite_dust");
         oreBlasting(output, List.of(ModBlocks.ENDERITE_ORE.get(), ModBlocks.DEEPSLATE_ENDERITE_ORE.get()),
-                RecipeCategory.BUILDING_BLOCKS, ModItems.ENDERITE_DUST.get(), 2.0F, 90, "enderite_dust");
+                RecipeCategory.BUILDING_BLOCKS, ModItems.ENDERITE_DUST.get(), 2.0F, 180, "enderite_dust");
         oreSmelting(output, List.of(ModBlocks.XP_ORE.get(), ModBlocks.DEEPSLATE_XP_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, Blocks.STONE, 10.0F, 200, "xp");
         oreBlasting(output, List.of(ModBlocks.XP_ORE.get(), ModBlocks.DEEPSLATE_XP_ORE.get()),
-                RecipeCategory.BUILDING_BLOCKS, Blocks.STONE, 5.0F, 200, "xp");
+                RecipeCategory.BUILDING_BLOCKS, Blocks.STONE, 5.0F, 400, "xp");
 
         /* TOOLS */
         hammerBuilder(ModItems.WOODEN_HAMMER.get(), ItemTags.WOODEN_TOOL_MATERIALS).save(output);

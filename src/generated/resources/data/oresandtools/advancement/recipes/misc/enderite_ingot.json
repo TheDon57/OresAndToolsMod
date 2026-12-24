@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:enderite_ingot"
+        "recipes": "oresandtools:enderite_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

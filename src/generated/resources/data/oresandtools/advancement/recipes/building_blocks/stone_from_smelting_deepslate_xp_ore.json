@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:stone_from_smelting_deepslate_xp_ore"
+        "recipes": "oresandtools:stone_from_smelting_deepslate_xp_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

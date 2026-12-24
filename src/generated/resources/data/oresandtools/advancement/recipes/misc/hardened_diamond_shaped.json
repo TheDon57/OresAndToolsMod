@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:hardened_diamond_shaped"
+        "recipes": "oresandtools:hardened_diamond_shaped"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

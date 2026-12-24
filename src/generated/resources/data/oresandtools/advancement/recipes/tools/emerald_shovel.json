@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:emerald_shovel"
+        "recipes": "oresandtools:emerald_shovel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

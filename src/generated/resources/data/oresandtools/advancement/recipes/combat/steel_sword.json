@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:steel_sword"
+        "recipes": "oresandtools:steel_sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

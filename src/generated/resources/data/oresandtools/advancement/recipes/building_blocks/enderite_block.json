@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oresandtools:enderite_block"
+        "recipes": "oresandtools:enderite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
