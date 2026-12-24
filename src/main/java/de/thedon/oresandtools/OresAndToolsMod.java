@@ -1,5 +1,8 @@
 package de.thedon.oresandtools;
 
+import de.thedon.oresandtools.item.custom.ModTooltips;
+import net.neoforged.neoforge.common.tooltip.TooltipLocation;
+import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
 import com.mojang.logging.LogUtils;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.entity.ModBlockEntities;
@@ -85,6 +88,12 @@ public class OresAndToolsMod {
             event.register(ModMenuTypes.BACKPACK_MENU.get(), BackpackScreen::new);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_6x9.get(), EnderiteChestScreen::screen6x9);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_9x12.get(), EnderiteChestScreen::screen9x12);
+        }
+
+        @SubscribeEvent
+        public static void registerTooltips(final RegisterTooltipAppendersEvent event) {
+            // Between the item's own tooltip and the data component tooltips
+            event.registerAppender(TooltipLocation.POST_CUSTOM, ModTooltips::append);
         }
 
         @SubscribeEvent

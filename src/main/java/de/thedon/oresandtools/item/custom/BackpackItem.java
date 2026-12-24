@@ -28,6 +28,13 @@ public class BackpackItem extends ModItem {
     }
 
     @Override
+    public boolean canFitInsideContainerItems(ItemStack stack) {
+        return false;
+    }
+
+    // NeoForge recommends keeping this override too, for mods which still call the old method
+    @Override
+    @SuppressWarnings("deprecation")
     public boolean canFitInsideContainerItems() {
         return false;
     }

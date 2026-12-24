@@ -1,17 +1,9 @@
 package de.thedon.oresandtools.item.custom;
 
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
-import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.function.Consumer;
-
-public class ModAxeItem extends AxeItem {
+public class ModAxeItem extends AxeItem implements TooltipItem {
     private final boolean withTooltip;
 
     public ModAxeItem(ToolMaterial material, Properties properties) {
@@ -32,11 +24,7 @@ public class ModAxeItem extends AxeItem {
     }
 
     @Override
-    @ParametersAreNonnullByDefault
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag) {
-        if (withTooltip) {
-            ModItem.appendModTooltip(this, stack, tooltipAdder);
-        }
-        super.appendHoverText(stack, context, tooltipDisplay, tooltipAdder, flag);
+    public boolean hasModTooltip() {
+        return withTooltip;
     }
 }

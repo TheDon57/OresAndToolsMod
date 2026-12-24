@@ -129,9 +129,10 @@ public class ModEvents {
                     }
                     if (armorItems.stream().allMatch(stack -> stack.is(ModTags.Items.MOLTEN_ARMOR_SET))) {
                         DamageSource source = event.getSource();
-                        if (source.getDirectEntity() instanceof LivingEntity living && source.is(DamageTypes.MOB_ATTACK)) {
+                        if (source.getDirectEntity() instanceof LivingEntity living && source.is(DamageTypes.MOB_ATTACK)
+                                && living.level() instanceof ServerLevel level) {
                             living.igniteForTicks(Config.hotDiaFireReflectDuration);
-                            living.hurt(event.getSource(), event.getAmount() * (float)Config.hotDiaDamageReflectPercentage);
+                            living.hurtServer(level, event.getSource(), event.getAmount() * (float)Config.hotDiaDamageReflectPercentage);
                         }
                     }
                 }
