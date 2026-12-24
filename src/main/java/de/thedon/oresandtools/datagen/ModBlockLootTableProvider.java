@@ -30,7 +30,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.HARDENED_DIAMOND_BLOCK.get());
         dropSelf(ModBlocks.STEEL_BLOCK.get());
         dropSelf(ModBlocks.ENDERITE_BLOCK.get());
-        dropSelf(ModBlocks.ENDERITE_CHEST.get());
+        add(ModBlocks.ENDERITE_CHEST.get(), this::createNameableBlockEntityTable);
         /* ORES */
         add(ModBlocks.ENDERITE_ORE.get(), this::createEnderiteOreDrops);
         add(ModBlocks.DEEPSLATE_ENDERITE_ORE.get(), this::createEnderiteOreDrops);

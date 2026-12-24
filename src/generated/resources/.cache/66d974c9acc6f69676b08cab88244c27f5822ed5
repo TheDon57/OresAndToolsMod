@@ -1,4 +1,4 @@
-// 26.3	2026-12-24T01:49:34.385344881	Registries for Ores and Tools reloadable registries
+// 26.3	2026-12-24T01:49:43.844290326	Registries for Ores and Tools reloadable registries
 d78a76d89acfcd9997a4655d6628ecdaeec1b050 data/minecraft/advancement/recipes/building_blocks/crying_obsidian.json
 547d351a2a7fe4659a9577f8c18226220bc83bbd data/minecraft/advancement/recipes/combat/enderite_boots_smithing.json
 88b5644207fe3aaf397901871bf1588d23f2cc1b data/minecraft/advancement/recipes/combat/enderite_chestplate_smithing.json
@@ -133,7 +133,7 @@ c9c9de5c3689db23d8f33cea837770530aa1f494 data/oresandtools/loot_table/blocks/dee
 e22ae59aed95d77f0928a738acab6fe21df2f1a8 data/oresandtools/loot_table/blocks/deepslate_uranium_ore.json
 0cfcbd62b5d5f1b6c53f30c076783320b6444141 data/oresandtools/loot_table/blocks/deepslate_xp_ore.json
 7bec1d3dc93fae70438b88a246bfb99cc59bda03 data/oresandtools/loot_table/blocks/enderite_block.json
-0247df888080eef3d9247860bc36d7674530d55f data/oresandtools/loot_table/blocks/enderite_chest.json
+f5ec9aa90d240dfbedea20539e7d633f3025ab93 data/oresandtools/loot_table/blocks/enderite_chest.json
 811798b0daf49e0039b04d93d380befa2093225a data/oresandtools/loot_table/blocks/enderite_ore.json
 3383f7895a79b2ebe00a7e4dcc87370b3ffc0969 data/oresandtools/loot_table/blocks/endstone_enderite_ore.json
 2fd0f6eaa00810a10e45010d47b667edc743d204 data/oresandtools/loot_table/blocks/hardened_diamond_block.json

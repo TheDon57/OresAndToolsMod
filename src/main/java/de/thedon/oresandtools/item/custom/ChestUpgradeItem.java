@@ -1,22 +1,22 @@
 package de.thedon.oresandtools.item.custom;
 
+import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.custom.EnderiteChestBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
-import net.minecraft.world.Container;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -28,6 +28,9 @@ public class ChestUpgradeItem extends Item {
             Stream.of(Blocks.CHEST),
             Blocks.COPPER_CHEST.asList().stream()
     ).toList();
+
+    // Saved on a chest whose other half was upgraded
+    private static final String FORMER_TYPE_KEY = OresAndToolsMod.MOD_ID + ":former_chest_type";
 
     public ChestUpgradeItem(Properties properties) {
         super(properties);
@@ -43,63 +46,63 @@ public class ChestUpgradeItem extends Item {
             return InteractionResult.PASS;
         }
 
+        // Only the clicked chest is upgraded, so a double chest needs two upgrades
         if (state.getBlock() instanceof ChestBlock baseChestBlock && UPGRADABLES.contains(baseChestBlock)) {
-            BlockPos neighborPos = ChestBlock.getConnectedBlockPos(pos, state);
-
-            upgradeChest(level, pos);
-            if (level.getBlockState(neighborPos).getBlock() instanceof ChestBlock) {
-                upgradeChest(level, neighborPos);
-            }
-
+            upgradeChest(level, pos, state);
             context.getItemInHand().shrink(1);
         }
 
         return InteractionResult.SUCCESS;
     }
 
-    protected static void upgradeChest(Level level, BlockPos pos) {
-        BlockState currentState = level.getBlockState(pos);
+    protected static void upgradeChest(Level level, BlockPos pos, BlockState currentState) {
+        if (!(level.getBlockEntity(pos) instanceof ChestBlockEntity oldChest)) {
+            return;
+        }
+
+        ChestType type = currentState.getValue(ChestBlock.TYPE);
         BlockState upgradedState = UPGRADE_TARGET.defaultBlockState()
-                .setValue(EnderiteChestBlock.TYPE, currentState.getValue(EnderiteChestBlock.TYPE))
                 .setValue(EnderiteChestBlock.FACING, currentState.getValue(EnderiteChestBlock.FACING))
                 .setValue(EnderiteChestBlock.WATERLOGGED, currentState.getValue(EnderiteChestBlock.WATERLOGGED));
 
-        NonNullList<ItemStack> items = null;
-        var optionalChest = level.getBlockEntity(pos, BlockEntityTypes.CHEST);
-        if (optionalChest.isPresent()) {
-            ChestBlockEntity chestBlockEntity = optionalChest.get();
-            items = NonNullList.withSize(chestBlockEntity.getContainerSize(), ItemStack.EMPTY);
-            for (int i = 0; i < chestBlockEntity.getContainerSize(); i++) {
-                items.set(i, chestBlockEntity.getItem(i));
+        if (type != ChestType.SINGLE) {
+            // First half of a double chest: the other half remembers its side, so the two can be joined again
+            BlockEntity otherHalf = level.getBlockEntity(ChestBlock.getConnectedBlockPos(pos, currentState));
+            if (otherHalf != null) {
+                otherHalf.getPersistentData().putString(FORMER_TYPE_KEY, type.getOpposite().getSerializedName());
+                otherHalf.setChanged();
             }
-            chestBlockEntity.clearContent();
+        } else if (isUpgradedHalf(level, pos, currentState, ChestType.LEFT, oldChest)) {
+            // Setting one half to left or right also connects the other one
+            upgradedState = upgradedState.setValue(EnderiteChestBlock.TYPE, ChestType.LEFT);
+        } else if (isUpgradedHalf(level, pos, currentState, ChestType.RIGHT, oldChest)) {
+            upgradedState = upgradedState.setValue(EnderiteChestBlock.TYPE, ChestType.RIGHT);
         }
+
+        // Generates the loot of a chest which was never opened, so it doesn't drop when the chest gets replaced
+        oldChest.unpackLootTable(null);
+        // Contains the items, the custom name and the lock
+        DataComponentMap components = oldChest.collectComponents();
+        oldChest.clearContent();
 
         level.setBlockAndUpdate(pos, upgradedState);
 
-        Block block = level.getBlockState(pos).getBlock();
-        if (block instanceof ChestBlock chestBlock && chestBlock.equals(UPGRADE_TARGET)) {
-            Container container = ChestBlock.getContainer(chestBlock, level.getBlockState(pos), level, pos, true);
-            if (container != null && items != null) {
-                boolean isFull = false;
-                for (ItemStack itemStack : items) {
-                    boolean inserted = false;
-                    if (!isFull) {
-                        for (int i = 0; i < container.getContainerSize(); i++) {
-                            if (container.getItem(i) == ItemStack.EMPTY) {
-                                container.setItem(i, itemStack);
-                                inserted = true;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (!inserted) {
-                        isFull = true;
-                        level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), itemStack));
-                    }
-                }
-            }
+        // The enderite chest is bigger than the other chests, so all items fit
+        if (level.getBlockEntity(pos) instanceof ChestBlockEntity newChest) {
+            newChest.applyComponents(components, DataComponentPatch.EMPTY);
+            newChest.setChanged();
         }
+    }
+
+    /** Whether this was the given half of a double chest, and the other half is an enderite chest by now. */
+    private static boolean isUpgradedHalf(Level level, BlockPos pos, BlockState state, ChestType side, BlockEntity chest) {
+        if (!chest.getPersistentData().getStringOr(FORMER_TYPE_KEY, "").equals(side.getSerializedName())) {
+            return false;
+        }
+
+        BlockState other = level.getBlockState(ChestBlock.getConnectedBlockPos(pos, state.setValue(ChestBlock.TYPE, side)));
+        return other.is(UPGRADE_TARGET)
+                && other.getValue(EnderiteChestBlock.TYPE) == ChestType.SINGLE
+                && other.getValue(EnderiteChestBlock.FACING) == state.getValue(ChestBlock.FACING);
     }
 }
