@@ -3,6 +3,9 @@ package de.thedon.oresandtools.datagen;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
+import de.thedon.oresandtools.block.ModOres;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import de.thedon.oresandtools.item.ModItems;
 import de.thedon.oresandtools.render.ObsidianShieldSpecialRenderer;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -46,6 +49,14 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.URANIUM_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
 
+        for (ModOres.Variant ore : ModOres.variants()) {
+            if (ore.host().isColumn()) {
+                createColumn(blockModels, ore.get());
+            } else {
+                blockModels.createTrivialCube(ore.get());
+            }
+        }
+
         /* CHESTS */
         blockModels.createChest(ModBlocks.ENDERITE_CHEST.get(), ModBlocks.ENDERITE_CHEST.get(), Identifier.withDefaultNamespace("enderite"), false);
 
@@ -55,6 +66,9 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.STEEL_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RAW_URANIUM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.URANIUM_INGOT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_NUGGET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.DIAMOND_SHARD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.EMERALD_SHARD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.IMPROVISED_REACTOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HARDENED_DIAMOND.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEATING_INGOT_1.get(), ModelTemplates.FLAT_ITEM);
@@ -147,6 +161,14 @@ public class ModModelProvider extends ModelProvider {
 
         /* SHIELDS */
         generateShield(itemModels, ModItems.OBSIDIAN_SHIELD.get());
+    }
+
+    private void createColumn(BlockModelGenerators blockModels, Block block) {
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block))
+                .put(TextureSlot.END, TextureMapping.getBlockTexture(block, "_top"));
+        Identifier model = ModelTemplates.CUBE_COLUMN.create(block, textures, blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
     }
 
     @Override

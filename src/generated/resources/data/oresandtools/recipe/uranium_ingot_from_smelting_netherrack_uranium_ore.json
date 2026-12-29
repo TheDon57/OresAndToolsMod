@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "uranium_ingot",
+  "ingredient": "oresandtools:netherrack_uranium_ore",
+  "result": {
+    "id": "oresandtools:uranium_ingot"
+  }
+}

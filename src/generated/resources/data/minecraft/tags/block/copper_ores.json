@@ -1,0 +1,14 @@
+{
+  "values": [
+    "oresandtools:granite_copper_ore",
+    "oresandtools:diorite_copper_ore",
+    "oresandtools:andesite_copper_ore",
+    "oresandtools:tuff_copper_ore",
+    "oresandtools:dripstone_copper_ore",
+    "oresandtools:sulfur_copper_ore",
+    "oresandtools:cinnabar_copper_ore",
+    "oresandtools:netherrack_copper_ore",
+    "oresandtools:basalt_copper_ore",
+    "oresandtools:blackstone_copper_ore"
+  ]
+}

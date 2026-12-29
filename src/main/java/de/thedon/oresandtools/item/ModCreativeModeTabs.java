@@ -2,14 +2,19 @@ package de.thedon.oresandtools.item;
 
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
+import de.thedon.oresandtools.block.ModOres;
+import de.thedon.oresandtools.block.OreHost;
+import de.thedon.oresandtools.block.OreMineral;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ModCreativeModeTabs {
@@ -23,6 +28,9 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.STEEL_INGOT);
                 output.accept(ModItems.RAW_URANIUM);
                 output.accept(ModItems.URANIUM_INGOT);
+                output.accept(ModItems.URANIUM_NUGGET);
+                output.accept(ModItems.DIAMOND_SHARD);
+                output.accept(ModItems.EMERALD_SHARD);
                 output.accept(ModItems.IMPROVISED_REACTOR);
                 output.accept(ModItems.HARDENED_DIAMOND);
                 output.accept(ModItems.MOLTEN_INGOT);
@@ -39,15 +47,6 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.HARDENED_DIAMOND_BLOCK);
                 output.accept(ModBlocks.ENDERITE_BLOCK);
                 output.accept(ModBlocks.ENDERITE_CHEST);
-                output.accept(ModBlocks.ENDERITE_ORE);
-                output.accept(ModBlocks.DEEPSLATE_ENDERITE_ORE);
-                output.accept(ModBlocks.ENDSTONE_ENDERITE_ORE);
-                output.accept(ModBlocks.OBSIDIAN_ORE);
-                output.accept(ModBlocks.DEEPSLATE_OBSIDIAN_ORE);
-                output.accept(ModBlocks.XP_ORE);
-                output.accept(ModBlocks.DEEPSLATE_XP_ORE);
-                output.accept(ModBlocks.URANIUM_ORE);
-                output.accept(ModBlocks.DEEPSLATE_URANIUM_ORE);
             }).build());
     public static Supplier<CreativeModeTab> TOOLS_TAB = CREATIVE_MODE_TABS.register("oat_tools_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + OresAndToolsMod.MOD_ID + ".oat_tools_tab"))
@@ -150,6 +149,53 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.ENDERITE_LEGGINGS);
                 output.accept(ModItems.ENDERITE_BOOTS);
             }).build());
+
+    public static Supplier<CreativeModeTab> ORES_TAB = CREATIVE_MODE_TABS.register("oat_ores_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + OresAndToolsMod.MOD_ID + ".oat_ores_tab"))
+            .withTabsBefore(Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_main_tab"),
+                            Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_tools_tab"),
+                            Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "oat_combat_tab"))
+            .icon(() -> new ItemStack(ModBlocks.ENDERITE_ORE.get()))
+            .displayItems((itemDisplayParameters, output) -> addOres(output))
+            .build());
+
+    /* Vanilla's order of minerals, followed by the mod's own */
+    private static final List<OreMineral> ORE_ORDER = List.of(OreMineral.COAL, OreMineral.IRON, OreMineral.COPPER,
+            OreMineral.GOLD, OreMineral.REDSTONE, OreMineral.EMERALD, OreMineral.LAPIS, OreMineral.DIAMOND, OreMineral.QUARTZ,
+            OreMineral.XP, OreMineral.URANIUM, OreMineral.OBSIDIAN, OreMineral.ENDERITE);
+
+    /**
+     * All ores including vanilla's, sorted by dimension and then by mineral.
+     * A row of the creative inventory holds nine items, which the order is made to line up with.
+     */
+    private static void addOres(CreativeModeTab.Output output) {
+        // Overworld: one row per mineral, one column per material
+        for (OreMineral mineral : ORE_ORDER) {
+            if (mineral == OreMineral.QUARTZ) {
+                continue;
+            }
+            output.accept(ModOres.stone(mineral));
+            output.accept(ModOres.deepslate(mineral));
+            for (OreHost host : List.of(OreHost.GRANITE, OreHost.DIORITE, OreHost.ANDESITE, OreHost.TUFF,
+                    OreHost.DRIPSTONE, OreHost.SULFUR, OreHost.CINNABAR)) {
+                output.accept(ModOres.get(host, mineral));
+            }
+        }
+
+        // Nether: three minerals per row
+        for (OreMineral mineral : ORE_ORDER) {
+            for (OreHost host : List.of(OreHost.NETHERRACK, OreHost.BASALT, OreHost.BLACKSTONE)) {
+                output.accept(ModOres.get(host, mineral));
+            }
+        }
+        output.accept(Blocks.ANCIENT_DEBRIS);
+
+        // The End, filling up the last Nether row
+        for (OreMineral mineral : List.of(OreMineral.GOLD, OreMineral.EMERALD, OreMineral.DIAMOND,
+                OreMineral.OBSIDIAN, OreMineral.ENDERITE)) {
+            output.accept(ModOres.get(OreHost.ENDSTONE, mineral));
+        }
+    }
 
     public static void register(IEventBus eventBus) {
         CREATIVE_MODE_TABS.register(eventBus);

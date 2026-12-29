@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "oresandtools:block/basalt_emerald_ore_top",
+    "side": "oresandtools:block/basalt_emerald_ore"
+  }
+}

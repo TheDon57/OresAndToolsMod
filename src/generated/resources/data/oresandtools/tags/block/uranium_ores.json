@@ -1,6 +1,16 @@
 {
   "values": [
     "oresandtools:uranium_ore",
-    "oresandtools:deepslate_uranium_ore"
+    "oresandtools:deepslate_uranium_ore",
+    "oresandtools:granite_uranium_ore",
+    "oresandtools:diorite_uranium_ore",
+    "oresandtools:andesite_uranium_ore",
+    "oresandtools:tuff_uranium_ore",
+    "oresandtools:dripstone_uranium_ore",
+    "oresandtools:sulfur_uranium_ore",
+    "oresandtools:cinnabar_uranium_ore",
+    "oresandtools:netherrack_uranium_ore",
+    "oresandtools:basalt_uranium_ore",
+    "oresandtools:blackstone_uranium_ore"
   ]
 }

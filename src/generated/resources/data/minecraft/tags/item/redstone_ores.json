@@ -1,0 +1,14 @@
+{
+  "values": [
+    "oresandtools:granite_redstone_ore",
+    "oresandtools:diorite_redstone_ore",
+    "oresandtools:andesite_redstone_ore",
+    "oresandtools:tuff_redstone_ore",
+    "oresandtools:dripstone_redstone_ore",
+    "oresandtools:sulfur_redstone_ore",
+    "oresandtools:cinnabar_redstone_ore",
+    "oresandtools:netherrack_redstone_ore",
+    "oresandtools:basalt_redstone_ore",
+    "oresandtools:blackstone_redstone_ore"
+  ]
+}

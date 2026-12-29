@@ -1,0 +1,14 @@
+{
+  "values": [
+    "oresandtools:granite_iron_ore",
+    "oresandtools:diorite_iron_ore",
+    "oresandtools:andesite_iron_ore",
+    "oresandtools:tuff_iron_ore",
+    "oresandtools:dripstone_iron_ore",
+    "oresandtools:sulfur_iron_ore",
+    "oresandtools:cinnabar_iron_ore",
+    "oresandtools:netherrack_iron_ore",
+    "oresandtools:basalt_iron_ore",
+    "oresandtools:blackstone_iron_ore"
+  ]
+}

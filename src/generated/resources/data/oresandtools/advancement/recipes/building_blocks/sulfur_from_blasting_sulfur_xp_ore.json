@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sulfur_xp_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:sulfur_xp_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:sulfur_from_blasting_sulfur_xp_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sulfur_xp_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:sulfur_from_blasting_sulfur_xp_ore"
+    ]
+  }
+}

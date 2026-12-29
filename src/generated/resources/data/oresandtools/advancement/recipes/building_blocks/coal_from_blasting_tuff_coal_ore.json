@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:coal_from_blasting_tuff_coal_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tuff_coal_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:tuff_coal_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tuff_coal_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:coal_from_blasting_tuff_coal_ore"
+    ]
+  }
+}

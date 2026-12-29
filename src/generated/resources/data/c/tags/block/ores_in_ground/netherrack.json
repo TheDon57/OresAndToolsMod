@@ -1,0 +1,15 @@
+{
+  "values": [
+    "oresandtools:netherrack_coal_ore",
+    "oresandtools:netherrack_iron_ore",
+    "oresandtools:netherrack_copper_ore",
+    "oresandtools:netherrack_redstone_ore",
+    "oresandtools:netherrack_lapis_ore",
+    "oresandtools:netherrack_diamond_ore",
+    "oresandtools:netherrack_emerald_ore",
+    "oresandtools:netherrack_obsidian_ore",
+    "oresandtools:netherrack_xp_ore",
+    "oresandtools:netherrack_uranium_ore",
+    "oresandtools:netherrack_enderite_ore"
+  ]
+}

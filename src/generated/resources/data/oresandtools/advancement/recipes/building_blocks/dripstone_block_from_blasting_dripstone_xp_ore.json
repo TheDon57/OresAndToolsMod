@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dripstone_xp_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:dripstone_xp_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:dripstone_block_from_blasting_dripstone_xp_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dripstone_xp_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:dripstone_block_from_blasting_dripstone_xp_ore"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 180,
+  "experience": 3.0,
+  "group": "enderite_dust",
+  "ingredient": "oresandtools:sulfur_enderite_ore",
+  "result": {
+    "id": "oresandtools:enderite_dust"
+  }
+}

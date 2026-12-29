@@ -1,8 +1,12 @@
 package de.thedon.oresandtools.datagen;
 
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import de.thedon.oresandtools.block.ModOres;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.common.Tags;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.item.ModItems;
 import de.thedon.oresandtools.util.ModTags;
@@ -22,6 +26,23 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
+        // Vanilla keeps its ore tags for blocks and items in sync
+        for (ModOres.Variant ore : ModOres.variants()) {
+            TagKey<Item> oreTag = switch (ore.mineral()) {
+                case COAL -> BlockItemTags.COAL_ORES.item();
+                case IRON -> BlockItemTags.IRON_ORES.item();
+                case COPPER -> BlockItemTags.COPPER_ORES.item();
+                case GOLD -> BlockItemTags.GOLD_ORES.item();
+                case REDSTONE -> BlockItemTags.REDSTONE_ORES.item();
+                case LAPIS -> BlockItemTags.LAPIS_ORES.item();
+                case DIAMOND -> BlockItemTags.DIAMOND_ORES.item();
+                case EMERALD -> BlockItemTags.EMERALD_ORES.item();
+                case QUARTZ -> Tags.BlockItems.ORES_QUARTZ.item();
+                case OBSIDIAN, XP, URANIUM, ENDERITE -> Tags.BlockItems.ORES.item();
+            };
+            tag(oreTag).add(key(ore.get().asItem()));
+        }
+
         tag(ModTags.Items.DRAGON_APPLE_MATERIALS)
                 .add(key(ModItems.ENDERITE_DUST.get()))
                 .add(key(ModItems.OBSIDIAN_SHARD.get()))

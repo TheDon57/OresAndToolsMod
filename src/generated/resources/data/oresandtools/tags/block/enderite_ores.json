@@ -1,6 +1,17 @@
 {
   "values": [
+    "oresandtools:endstone_enderite_ore",
     "oresandtools:enderite_ore",
-    "oresandtools:deepslate_enderite_ore"
+    "oresandtools:deepslate_enderite_ore",
+    "oresandtools:granite_enderite_ore",
+    "oresandtools:diorite_enderite_ore",
+    "oresandtools:andesite_enderite_ore",
+    "oresandtools:tuff_enderite_ore",
+    "oresandtools:dripstone_enderite_ore",
+    "oresandtools:sulfur_enderite_ore",
+    "oresandtools:cinnabar_enderite_ore",
+    "oresandtools:netherrack_enderite_ore",
+    "oresandtools:basalt_enderite_ore",
+    "oresandtools:blackstone_enderite_ore"
   ]
 }

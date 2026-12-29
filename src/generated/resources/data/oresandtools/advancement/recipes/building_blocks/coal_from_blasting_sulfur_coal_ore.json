@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sulfur_coal_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:sulfur_coal_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:coal_from_blasting_sulfur_coal_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sulfur_coal_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:coal_from_blasting_sulfur_coal_ore"
+    ]
+  }
+}

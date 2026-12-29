@@ -1,0 +1,15 @@
+{
+  "values": [
+    "oresandtools:granite_diamond_ore",
+    "oresandtools:diorite_diamond_ore",
+    "oresandtools:andesite_diamond_ore",
+    "oresandtools:tuff_diamond_ore",
+    "oresandtools:dripstone_diamond_ore",
+    "oresandtools:sulfur_diamond_ore",
+    "oresandtools:cinnabar_diamond_ore",
+    "oresandtools:netherrack_diamond_ore",
+    "oresandtools:basalt_diamond_ore",
+    "oresandtools:blackstone_diamond_ore",
+    "oresandtools:endstone_diamond_ore"
+  ]
+}

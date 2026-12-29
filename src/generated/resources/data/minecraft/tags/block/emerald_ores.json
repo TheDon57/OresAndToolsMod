@@ -1,0 +1,15 @@
+{
+  "values": [
+    "oresandtools:granite_emerald_ore",
+    "oresandtools:diorite_emerald_ore",
+    "oresandtools:andesite_emerald_ore",
+    "oresandtools:tuff_emerald_ore",
+    "oresandtools:dripstone_emerald_ore",
+    "oresandtools:sulfur_emerald_ore",
+    "oresandtools:cinnabar_emerald_ore",
+    "oresandtools:netherrack_emerald_ore",
+    "oresandtools:basalt_emerald_ore",
+    "oresandtools:blackstone_emerald_ore",
+    "oresandtools:endstone_emerald_ore"
+  ]
+}

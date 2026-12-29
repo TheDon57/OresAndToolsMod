@@ -1,0 +1,14 @@
+{
+  "values": [
+    "oresandtools:granite_coal_ore",
+    "oresandtools:diorite_coal_ore",
+    "oresandtools:andesite_coal_ore",
+    "oresandtools:tuff_coal_ore",
+    "oresandtools:dripstone_coal_ore",
+    "oresandtools:sulfur_coal_ore",
+    "oresandtools:cinnabar_coal_ore",
+    "oresandtools:netherrack_coal_ore",
+    "oresandtools:basalt_coal_ore",
+    "oresandtools:blackstone_coal_ore"
+  ]
+}

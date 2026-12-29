@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blackstone_xp_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:blackstone_xp_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:blackstone_from_blasting_blackstone_xp_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blackstone_xp_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:blackstone_from_blasting_blackstone_xp_ore"
+    ]
+  }
+}

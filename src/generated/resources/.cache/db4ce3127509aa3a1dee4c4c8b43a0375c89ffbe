@@ -1,14 +1,24 @@
-// 26.3	2026-12-29T16:27:39.393281891	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-29T18:27:11.377805721	Tags for minecraft:item mod id oresandtools
+77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
+33531a9378c026074c2bf0e49e0a16bb0e123071 data/c/tags/item/ores/quartz.json
 1e004c9bd326f1d597eeac8605f88236697650cd data/minecraft/tags/item/axes.json
 fe0de7a73a155f6727209ce3b4443d588da6933b data/minecraft/tags/item/beacon_payment_items.json
 27b666e754f3f83d65d641bed60a2b643db4e1f8 data/minecraft/tags/item/chest_armor.json
+552d591554b06ca970836898833de07dd6598803 data/minecraft/tags/item/coal_ores.json
+a89046ac7a9af46b6ce66bd51e805952086eed51 data/minecraft/tags/item/copper_ores.json
+ecc2e28c4d09044a3801844dc55253798ffbaad5 data/minecraft/tags/item/diamond_ores.json
+177a302b550506287e522d3e729df801e884655d data/minecraft/tags/item/emerald_ores.json
 36e2d46defa8b715d6e757c51b8f035f5de6e118 data/minecraft/tags/item/enchantable/bow.json
 be9b089e552885fdd7029ab49db9cb8dee37cc2d data/minecraft/tags/item/enchantable/durability.json
 312a288e0d881d19f304614b3048f88011fd244c data/minecraft/tags/item/foot_armor.json
+24e6434829fc77132c38a0a34d08475eb883ff7c data/minecraft/tags/item/gold_ores.json
 772bfc4bb606c7d86bd40ef842ce2677de104cef data/minecraft/tags/item/head_armor.json
 c40ce799d699431c7dcdb335508d3ce4edc6be6f data/minecraft/tags/item/hoes.json
+ceab5442ab8388cc8f0cb5e6971a45acbff3b9e5 data/minecraft/tags/item/iron_ores.json
+c0b0a4771724bdbf45991909ebf395a8d12fe9cc data/minecraft/tags/item/lapis_ores.json
 69364a4e862484f2d7ebe92bdcad9f37593d5483 data/minecraft/tags/item/leg_armor.json
 de8dae49580232412743fc72513a928436294801 data/minecraft/tags/item/pickaxes.json
+a2e25d4eee0475265353295f02a7c600ab624304 data/minecraft/tags/item/redstone_ores.json
 308b26c5aa5a82353c53ab0cc70295b2adee4673 data/minecraft/tags/item/shovels.json
 1f70d2ddbb7591f26b8fad27f01d86d553039b03 data/minecraft/tags/item/swords.json
 91d68a8dac3285e15910466ddf6b4e21b28897be data/minecraft/tags/item/trimmable_armor.json

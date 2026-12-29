@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 600,
+  "experience": 3.0,
+  "group": "obsidian",
+  "ingredient": "oresandtools:endstone_obsidian_ore",
+  "result": {
+    "id": "minecraft:obsidian"
+  }
+}

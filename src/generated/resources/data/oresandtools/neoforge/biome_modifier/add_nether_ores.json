@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "oresandtools:nether_ore_coal",
+    "oresandtools:nether_ore_iron",
+    "oresandtools:nether_ore_copper",
+    "oresandtools:nether_ore_redstone",
+    "oresandtools:nether_ore_lapis",
+    "oresandtools:nether_ore_diamond",
+    "oresandtools:nether_ore_emerald",
+    "oresandtools:nether_ore_obsidian",
+    "oresandtools:nether_ore_xp",
+    "oresandtools:nether_ore_uranium",
+    "oresandtools:nether_ore_enderite"
+  ],
+  "step": "underground_decoration"
+}

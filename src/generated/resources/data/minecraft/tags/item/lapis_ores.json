@@ -1,0 +1,14 @@
+{
+  "values": [
+    "oresandtools:granite_lapis_ore",
+    "oresandtools:diorite_lapis_ore",
+    "oresandtools:andesite_lapis_ore",
+    "oresandtools:tuff_lapis_ore",
+    "oresandtools:dripstone_lapis_ore",
+    "oresandtools:sulfur_lapis_ore",
+    "oresandtools:cinnabar_lapis_ore",
+    "oresandtools:netherrack_lapis_ore",
+    "oresandtools:basalt_lapis_ore",
+    "oresandtools:blackstone_lapis_ore"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "values": [
+    "oresandtools:granite_gold_ore",
+    "oresandtools:diorite_gold_ore",
+    "oresandtools:andesite_gold_ore",
+    "oresandtools:tuff_gold_ore",
+    "oresandtools:dripstone_gold_ore",
+    "oresandtools:sulfur_gold_ore",
+    "oresandtools:cinnabar_gold_ore",
+    "oresandtools:basalt_gold_ore",
+    "oresandtools:blackstone_gold_ore",
+    "oresandtools:endstone_gold_ore"
+  ]
+}

@@ -1,6 +1,16 @@
 {
   "values": [
     "oresandtools:xp_ore",
-    "oresandtools:deepslate_xp_ore"
+    "oresandtools:deepslate_xp_ore",
+    "oresandtools:granite_xp_ore",
+    "oresandtools:diorite_xp_ore",
+    "oresandtools:andesite_xp_ore",
+    "oresandtools:tuff_xp_ore",
+    "oresandtools:dripstone_xp_ore",
+    "oresandtools:sulfur_xp_ore",
+    "oresandtools:cinnabar_xp_ore",
+    "oresandtools:netherrack_xp_ore",
+    "oresandtools:basalt_xp_ore",
+    "oresandtools:blackstone_xp_ore"
   ]
 }

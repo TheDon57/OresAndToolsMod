@@ -7,6 +7,27 @@
     "oresandtools:deepslate_enderite_ore",
     "oresandtools:endstone_enderite_ore",
     "oresandtools:obsidian_ore",
-    "oresandtools:deepslate_obsidian_ore"
+    "oresandtools:deepslate_obsidian_ore",
+    "oresandtools:granite_obsidian_ore",
+    "oresandtools:granite_enderite_ore",
+    "oresandtools:diorite_obsidian_ore",
+    "oresandtools:diorite_enderite_ore",
+    "oresandtools:andesite_obsidian_ore",
+    "oresandtools:andesite_enderite_ore",
+    "oresandtools:tuff_obsidian_ore",
+    "oresandtools:tuff_enderite_ore",
+    "oresandtools:dripstone_obsidian_ore",
+    "oresandtools:dripstone_enderite_ore",
+    "oresandtools:sulfur_obsidian_ore",
+    "oresandtools:sulfur_enderite_ore",
+    "oresandtools:cinnabar_obsidian_ore",
+    "oresandtools:cinnabar_enderite_ore",
+    "oresandtools:netherrack_obsidian_ore",
+    "oresandtools:netherrack_enderite_ore",
+    "oresandtools:basalt_obsidian_ore",
+    "oresandtools:basalt_enderite_ore",
+    "oresandtools:blackstone_obsidian_ore",
+    "oresandtools:blackstone_enderite_ore",
+    "oresandtools:endstone_obsidian_ore"
   ]
 }

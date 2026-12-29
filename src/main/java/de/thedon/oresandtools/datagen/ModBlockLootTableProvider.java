@@ -3,6 +3,8 @@ package de.thedon.oresandtools.datagen;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import de.thedon.oresandtools.block.ModBlocks;
+import de.thedon.oresandtools.block.ModOres;
+import net.minecraft.world.item.Item;
 import de.thedon.oresandtools.item.ModItems;
 import net.minecraft.core.Holder;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -41,6 +43,34 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.DEEPSLATE_XP_ORE.get(), (pBlock) -> createSingleItemTableWithSilkTouch(pBlock, Items.COBBLED_DEEPSLATE));
         add(ModBlocks.URANIUM_ORE.get(), (pBlock) -> createOreDrop(pBlock, ModItems.RAW_URANIUM.get()));
         add(ModBlocks.DEEPSLATE_URANIUM_ORE.get(), (pBlock) -> createOreDrop(pBlock, ModItems.RAW_URANIUM.get()));
+        ModOres.variants().forEach(ore -> add(ore.get(), block -> createVariantDrops(ore, block)));
+    }
+
+    protected LootTable.Builder createVariantDrops(ModOres.Variant ore, Block block) {
+        // In the Nether metals and gems only come in small pieces, like vanilla nether gold ore
+        boolean nether = ore.host().isNether();
+        return switch (ore.mineral()) {
+            case COAL -> createOreDrop(block, Items.COAL);
+            case IRON -> nether ? createPieceDrops(block, Items.IRON_NUGGET, 2, 6) : createOreDrop(block, Items.RAW_IRON);
+            case COPPER -> nether ? createPieceDrops(block, Items.COPPER_NUGGET, 4, 8) : createCopperOreDrops(block);
+            case GOLD -> nether ? createPieceDrops(block, Items.GOLD_NUGGET, 2, 6) : createOreDrop(block, Items.RAW_GOLD);
+            case REDSTONE -> createRedstoneOreDrops(block);
+            case LAPIS -> createLapisOreDrops(block);
+            case DIAMOND -> nether ? createPieceDrops(block, ModItems.DIAMOND_SHARD.get(), 2, 6) : createOreDrop(block, Items.DIAMOND);
+            case EMERALD -> nether ? createPieceDrops(block, ModItems.EMERALD_SHARD.get(), 2, 6) : createOreDrop(block, Items.EMERALD);
+            case QUARTZ -> createOreDrop(block, Items.QUARTZ);
+            case OBSIDIAN -> createObsidianOreDrops(block);
+            case XP -> createSingleItemTableWithSilkTouch(block, ore.host().block());
+            case URANIUM -> nether ? createPieceDrops(block, ModItems.URANIUM_NUGGET.get(), 2, 6)
+                    : createOreDrop(block, ModItems.RAW_URANIUM.get());
+            case ENDERITE -> createEnderiteOreDrops(block);
+        };
+    }
+
+    protected LootTable.Builder createPieceDrops(Block block, Item piece, int min, int max) {
+        return createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, LootItem.lootTableItem(piece)
+                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max)))
+                .apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))));
     }
 
     @Override

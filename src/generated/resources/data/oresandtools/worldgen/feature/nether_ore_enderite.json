@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:scattered_ore",
+  "discard_chance_on_air_exposure": 0.9,
+  "size": 2,
+  "targets": [
+    {
+      "state": "oresandtools:netherrack_enderite_ore",
+      "target": {
+        "block": "minecraft:netherrack",
+        "predicate_type": "minecraft:block_match"
+      }
+    },
+    {
+      "state": "oresandtools:basalt_enderite_ore",
+      "target": {
+        "block": "minecraft:basalt",
+        "predicate_type": "minecraft:block_match"
+      }
+    },
+    {
+      "state": "oresandtools:blackstone_enderite_ore",
+      "target": {
+        "block": "minecraft:blackstone",
+        "predicate_type": "minecraft:block_match"
+      }
+    }
+  ]
+}

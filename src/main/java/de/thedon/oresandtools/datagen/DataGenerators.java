@@ -29,10 +29,10 @@ public class DataGenerators {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getWorldLookupProvider();
-        Set<String> modIds = Set.of(OresAndToolsMod.MOD_ID);
-
         DatapackBuiltinEntriesProvider worldEntries = DatapackBuiltinEntriesProvider.forWorldLayer(
-                packOutput, "Ores and Tools world registries", lookupProvider, ModDatapackProvider.WORLD, modIds);
+                packOutput, "Ores and Tools world registries", lookupProvider, ModDatapackProvider.WORLD,
+                // The vanilla ore features are replaced to add the ore variants
+                Set.of(OresAndToolsMod.MOD_ID, Identifier.DEFAULT_NAMESPACE));
         generator.addProvider(true, worldEntries);
         generator.addProvider(true, DatapackBuiltinEntriesProvider.forReloadableLayer(
                 packOutput, "Ores and Tools reloadable registries", worldEntries.getRegistryProvider(),

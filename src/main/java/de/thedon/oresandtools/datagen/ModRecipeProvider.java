@@ -10,6 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
+import de.thedon.oresandtools.block.ModOres;
 import de.thedon.oresandtools.item.ModItems;
 import de.thedon.oresandtools.util.ModTags;
 import net.minecraft.core.registries.Registries;
@@ -182,9 +183,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
 
         /* SMELTING & BLASTING */
-        oreSmelting(output, List.of(ModBlocks.OBSIDIAN_ORE.get()), RecipeCategory.BUILDING_BLOCKS,
+        oreSmelting(output, List.of(ModBlocks.OBSIDIAN_ORE.get(), ModBlocks.DEEPSLATE_OBSIDIAN_ORE.get()), RecipeCategory.BUILDING_BLOCKS,
                 Blocks.OBSIDIAN, 5.0F, 500, "obsidian");
-        oreBlasting(output, List.of(ModBlocks.OBSIDIAN_ORE.get()), RecipeCategory.BUILDING_BLOCKS,
+        oreBlasting(output, List.of(ModBlocks.OBSIDIAN_ORE.get(), ModBlocks.DEEPSLATE_OBSIDIAN_ORE.get()), RecipeCategory.BUILDING_BLOCKS,
                 Blocks.OBSIDIAN, 3.0F, 600, "obsidian");
         oreBlasting(output, List.of(ModItems.STEEL_CHUNK.get()), RecipeCategory.BUILDING_BLOCKS,
                 ModItems.STEEL_INGOT.get(), 1.5F, 300, "steel_ingot");
@@ -192,14 +193,23 @@ public class ModRecipeProvider extends RecipeProvider {
                 RecipeCategory.BUILDING_BLOCKS, ModItems.URANIUM_INGOT.get(), 1.0F, 200, "uranium_ingot");
         oreBlasting(output, List.of(ModItems.RAW_URANIUM.get(), ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, ModItems.URANIUM_INGOT.get(), 0.75F, 200, "uranium_ingot");
-        oreSmelting(output, List.of(ModBlocks.ENDERITE_ORE.get(), ModBlocks.DEEPSLATE_ENDERITE_ORE.get()),
+        oreSmelting(output, List.of(ModBlocks.ENDERITE_ORE.get(), ModBlocks.DEEPSLATE_ENDERITE_ORE.get(), ModBlocks.ENDSTONE_ENDERITE_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, ModItems.ENDERITE_DUST.get(), 3.0F, 180, "enderite_dust");
-        oreBlasting(output, List.of(ModBlocks.ENDERITE_ORE.get(), ModBlocks.DEEPSLATE_ENDERITE_ORE.get()),
+        oreBlasting(output, List.of(ModBlocks.ENDERITE_ORE.get(), ModBlocks.DEEPSLATE_ENDERITE_ORE.get(), ModBlocks.ENDSTONE_ENDERITE_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, ModItems.ENDERITE_DUST.get(), 2.0F, 180, "enderite_dust");
         oreSmelting(output, List.of(ModBlocks.XP_ORE.get(), ModBlocks.DEEPSLATE_XP_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, Blocks.STONE, 10.0F, 200, "xp");
         oreBlasting(output, List.of(ModBlocks.XP_ORE.get(), ModBlocks.DEEPSLATE_XP_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, Blocks.STONE, 5.0F, 400, "xp");
+        ModOres.variants().forEach(this::oreVariantRecipes);
+
+        /* NUGGETS & SHARDS */
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.URANIUM_NUGGET.get(),
+                RecipeCategory.MISC, ModItems.URANIUM_INGOT.get(), "uranium_ingot_from_nuggets", null, "uranium_nugget", null);
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.DIAMOND_SHARD.get(),
+                RecipeCategory.MISC, Items.DIAMOND, "diamond_from_shards", null, "diamond_shard", null);
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.EMERALD_SHARD.get(),
+                RecipeCategory.MISC, Items.EMERALD, "emerald_from_shards", null, "emerald_shard", null);
 
         /* TOOLS */
         hammerBuilder(ModItems.WOODEN_HAMMER.get(), ItemTags.WOODEN_TOOL_MATERIALS).save(output);
@@ -287,6 +297,31 @@ public class ModRecipeProvider extends RecipeProvider {
         enderiteSmithing(Items.NETHERITE_BOOTS, RecipeCategory.COMBAT, ModItems.ENDERITE_BOOTS.get());
     }
     
+    /** Smelting a silk touched ore gives the same as smelting its stone counterpart. */
+    private void oreVariantRecipes(ModOres.Variant ore) {
+        switch (ore.mineral()) {
+            case COAL -> cookOre(ore, Items.COAL, 0.1F, 200, 0.1F, 100, "coal");
+            case IRON -> cookOre(ore, Items.IRON_INGOT, 0.7F, 200, 0.7F, 100, "iron_ingot");
+            case COPPER -> cookOre(ore, Items.COPPER_INGOT, 0.7F, 200, 0.7F, 100, "copper_ingot");
+            case GOLD -> cookOre(ore, Items.GOLD_INGOT, 1.0F, 200, 1.0F, 100, "gold_ingot");
+            case REDSTONE -> cookOre(ore, Items.REDSTONE, 0.7F, 200, 0.7F, 100, "redstone");
+            case LAPIS -> cookOre(ore, Items.LAPIS_LAZULI, 0.2F, 200, 0.2F, 100, "lapis_lazuli");
+            case DIAMOND -> cookOre(ore, Items.DIAMOND, 1.0F, 200, 1.0F, 100, "diamond");
+            case EMERALD -> cookOre(ore, Items.EMERALD, 1.0F, 200, 1.0F, 100, "emerald");
+            case QUARTZ -> cookOre(ore, Items.QUARTZ, 0.2F, 200, 0.2F, 100, "quartz");
+            case OBSIDIAN -> cookOre(ore, Blocks.OBSIDIAN, 5.0F, 500, 3.0F, 600, "obsidian");
+            case XP -> cookOre(ore, ore.host().block(), 10.0F, 200, 5.0F, 400, "xp");
+            case URANIUM -> cookOre(ore, ModItems.URANIUM_INGOT.get(), 1.0F, 200, 0.75F, 200, "uranium_ingot");
+            case ENDERITE -> cookOre(ore, ModItems.ENDERITE_DUST.get(), 3.0F, 180, 2.0F, 180, "enderite_dust");
+        }
+    }
+
+    private void cookOre(ModOres.Variant ore, ItemLike result, float smeltingXp, int smeltingTime,
+                         float blastingXp, int blastingTime, String group) {
+        oreSmelting(output, List.of(ore.get()), RecipeCategory.BUILDING_BLOCKS, result, smeltingXp, smeltingTime, group);
+        oreBlasting(output, List.of(ore.get()), RecipeCategory.BUILDING_BLOCKS, result, blastingXp, blastingTime, group);
+    }
+
     @ParametersAreNonnullByDefault
     protected void nineBlockStorageRecipes(RecipeOutput recipeOutput, RecipeCategory unpackedCategory, ItemLike unpacked, RecipeCategory packedCategory, ItemLike packed) {
         nineBlockStorageRecipes(recipeOutput, unpackedCategory, unpacked, packedCategory,

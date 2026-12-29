@@ -1,6 +1,17 @@
 {
   "values": [
     "oresandtools:obsidian_ore",
-    "oresandtools:deepslate_obsidian_ore"
+    "oresandtools:deepslate_obsidian_ore",
+    "oresandtools:granite_obsidian_ore",
+    "oresandtools:diorite_obsidian_ore",
+    "oresandtools:andesite_obsidian_ore",
+    "oresandtools:tuff_obsidian_ore",
+    "oresandtools:dripstone_obsidian_ore",
+    "oresandtools:sulfur_obsidian_ore",
+    "oresandtools:cinnabar_obsidian_ore",
+    "oresandtools:netherrack_obsidian_ore",
+    "oresandtools:basalt_obsidian_ore",
+    "oresandtools:blackstone_obsidian_ore",
+    "oresandtools:endstone_obsidian_ore"
   ]
 }
