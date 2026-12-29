@@ -152,7 +152,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.MOLTEN_PICKAXE.get()))
                 .add(key(ModItems.HARDENED_DIAMOND_PICKAXE.get()))
                 .add(key(ModItems.OBSIDIAN_PICKAXE.get()))
-                .add(key(ModItems.ENDERITE_PICKAXE.get()));
+                .add(key(ModItems.ENDERITE_PICKAXE.get()))
+                // Hammers get the same enchantments as pickaxes
+                .add(key(ModItems.WOODEN_HAMMER.get()))
+                .add(key(ModItems.COPPER_HAMMER.get()))
+                .add(key(ModItems.STONE_HAMMER.get()))
+                .add(key(ModItems.GOLDEN_HAMMER.get()))
+                .add(key(ModItems.IRON_HAMMER.get()))
+                .add(key(ModItems.DIAMOND_HAMMER.get()))
+                .add(key(ModItems.NETHERITE_HAMMER.get()))
+                .add(key(ModItems.STEEL_HAMMER.get()))
+                .add(key(ModItems.EMERALD_HAMMER.get()))
+                .add(key(ModItems.MOLTEN_HAMMER.get()))
+                .add(key(ModItems.HARDENED_DIAMOND_HAMMER.get()))
+                .add(key(ModItems.OBSIDIAN_HAMMER.get()))
+                .add(key(ModItems.ENDERITE_HAMMER.get()));
 
         tag(ItemTags.AXES)
                 .add(key(ModItems.STEEL_AXE.get()))
@@ -209,6 +223,13 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.HARDENED_DIAMOND_BOOTS.get()))
                 .add(key(ModItems.OBSIDIAN_BOOTS.get()))
                 .add(key(ModItems.ENDERITE_BOOTS.get()));
+
+        tag(ItemTags.BOW_ENCHANTABLE)
+                .add(key(ModItems.ENDERITE_BOW.get()));
+
+        tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .add(key(ModItems.ENDERITE_BOW.get()))
+                .add(key(ModItems.OBSIDIAN_SHIELD.get()));
 
         tag(ItemTags.BEACON_PAYMENT_ITEMS)
                 .add(key(ModItems.STEEL_INGOT.get()))

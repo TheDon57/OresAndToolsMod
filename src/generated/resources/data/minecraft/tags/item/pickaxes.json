@@ -5,6 +5,19 @@
     "oresandtools:molten_pickaxe",
     "oresandtools:hardened_diamond_pickaxe",
     "oresandtools:obsidian_pickaxe",
-    "oresandtools:enderite_pickaxe"
+    "oresandtools:enderite_pickaxe",
+    "oresandtools:wooden_hammer",
+    "oresandtools:copper_hammer",
+    "oresandtools:stone_hammer",
+    "oresandtools:golden_hammer",
+    "oresandtools:iron_hammer",
+    "oresandtools:diamond_hammer",
+    "oresandtools:netherite_hammer",
+    "oresandtools:steel_hammer",
+    "oresandtools:emerald_hammer",
+    "oresandtools:molten_hammer",
+    "oresandtools:hardened_diamond_hammer",
+    "oresandtools:obsidian_hammer",
+    "oresandtools:enderite_hammer"
   ]
 }

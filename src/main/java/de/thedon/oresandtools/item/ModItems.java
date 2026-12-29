@@ -107,7 +107,7 @@ public class ModItems {
     public static final DeferredItem<Item> ENDERITE_BOOTS = ITEMS.registerItem("enderite_boots", properties -> new ModArmorItem(ModArmorMaterials.ENDERITE, ArmorType.BOOTS, properties.fireResistant(), true));
 
     /* BOWS */
-    public static final DeferredItem<Item> ENDERITE_BOW = ITEMS.registerItem("enderite_bow", properties -> new ModBowItem(ENDERITE_INGOT.get(), 1.1f, 60000, 20, properties.durability(3225)));
+    public static final DeferredItem<Item> ENDERITE_BOW = ITEMS.registerItem("enderite_bow", properties -> new ModBowItem(ENDERITE_INGOT.get(), 1.1f, 60000, 20, properties.durability(3225).enchantable(ModToolMaterials.ENDERITE.enchantmentValue())));
 
     /* SHIELDS */
     public static final DeferredItem<Item> OBSIDIAN_SHIELD = ITEMS.registerItem("obsidian_shield", properties -> new ModShieldItem(1250, ModTags.Items.OBSIDIAN_TOOL_MATERIALS, properties.fireResistant()));

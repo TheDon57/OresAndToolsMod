@@ -1,12 +1,14 @@
-// 26.3	2026-12-24T01:26:57.830383358	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-29T16:27:39.393281891	Tags for minecraft:item mod id oresandtools
 1e004c9bd326f1d597eeac8605f88236697650cd data/minecraft/tags/item/axes.json
 fe0de7a73a155f6727209ce3b4443d588da6933b data/minecraft/tags/item/beacon_payment_items.json
 27b666e754f3f83d65d641bed60a2b643db4e1f8 data/minecraft/tags/item/chest_armor.json
+36e2d46defa8b715d6e757c51b8f035f5de6e118 data/minecraft/tags/item/enchantable/bow.json
+be9b089e552885fdd7029ab49db9cb8dee37cc2d data/minecraft/tags/item/enchantable/durability.json
 312a288e0d881d19f304614b3048f88011fd244c data/minecraft/tags/item/foot_armor.json
 772bfc4bb606c7d86bd40ef842ce2677de104cef data/minecraft/tags/item/head_armor.json
 c40ce799d699431c7dcdb335508d3ce4edc6be6f data/minecraft/tags/item/hoes.json
 69364a4e862484f2d7ebe92bdcad9f37593d5483 data/minecraft/tags/item/leg_armor.json
-a0db52a159e9680a0adcb521a29de88e7699d18f data/minecraft/tags/item/pickaxes.json
+de8dae49580232412743fc72513a928436294801 data/minecraft/tags/item/pickaxes.json
 308b26c5aa5a82353c53ab0cc70295b2adee4673 data/minecraft/tags/item/shovels.json
 1f70d2ddbb7591f26b8fad27f01d86d553039b03 data/minecraft/tags/item/swords.json
 91d68a8dac3285e15910466ddf6b4e21b28897be data/minecraft/tags/item/trimmable_armor.json
