@@ -18,7 +18,7 @@ public class ModItems {
 
     public static final DeferredItem<Item> STEEL_CHUNK = ITEMS.registerItem("steel_chunk", Item::new);
     public static final DeferredItem<Item> STEEL_INGOT = ITEMS.registerItem("steel_ingot", Item::new);
-    public static final DeferredItem<Item> HARDENED_DIAMOND = ITEMS.registerItem("hardened_diamond", properties -> new ModItem(properties, true));
+    public static final DeferredItem<Item> HARDENED_DIAMOND = ITEMS.registerItem("hardened_diamond", properties -> new ModItem(properties, false));
     public static final DeferredItem<Item> HEATING_INGOT_1 = ITEMS.registerItem("heating_ingot_1",properties -> new Item(properties.fireResistant()));
     public static final DeferredItem<Item> HEATING_INGOT_2 = ITEMS.registerItem("heating_ingot_2",properties -> new Item(properties.fireResistant()));
     public static final DeferredItem<Item> HEATING_INGOT_3 = ITEMS.registerItem("heating_ingot_3",properties -> new Item(properties.fireResistant()));
