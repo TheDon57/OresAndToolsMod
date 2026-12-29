@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.event;
 
+import de.thedon.oresandtools.effect.RadiationEffect;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -93,23 +94,14 @@ public class ModEvents {
             }
         }
 
-        private static int ticksBeforeNextDamageByUran = Config.uraniumDamageTickrate;
         @SubscribeEvent
         public static void onPostPlayerTick(PlayerTickEvent.Post event) {
             Player player = event.getEntity();
-            if (!player.isCreative() && !player.isSpectator()) {
-                if (ticksBeforeNextDamageByUran == 0) {
-                    if (player.getMainHandItem().getItem() == ModItems.URANIUM_INGOT.get()) {
-                        player.setHealth(player.getHealth() - Config.uraniumDamageAmount);
-                        player.animateHurt(1.0F);
-                    }
-                    ticksBeforeNextDamageByUran = Config.uraniumDamageTickrate;
-                } else {
-                    ticksBeforeNextDamageByUran--;
-                }
+            if (!player.level().isClientSide() && player.getMainHandItem().is(ModItems.URANIUM_INGOT.get())) {
+                RadiationEffect.irradiate(player);
             }
         }
-    
+
         @SubscribeEvent
         public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
             if (event.getEntity() instanceof Player player) {

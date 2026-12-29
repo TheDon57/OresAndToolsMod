@@ -2,6 +2,7 @@ package de.thedon.oresandtools.block;
 
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.custom.EnderiteChestBlock;
+import de.thedon.oresandtools.block.custom.UraniumBlock;
 import de.thedon.oresandtools.block.custom.XpOreBlock;
 import de.thedon.oresandtools.block.entity.ModBlockEntities;
 import de.thedon.oresandtools.item.ModItems;
@@ -30,6 +31,8 @@ public class ModBlocks {
     /* NORMAL BLOCKS */
     public static final DeferredBlock<Block> HARDENED_DIAMOND_BLOCK = registerBlock("hardened_diamond_block", properties -> new Block(properties.strength(25f).requiresCorrectToolForDrops().mapColor(MapColor.DIAMOND).sound(SoundType.METAL)));
     public static final DeferredBlock<Block> STEEL_BLOCK = registerBlock("steel_block", properties -> new Block(properties.strength(8f, 10f).requiresCorrectToolForDrops().mapColor(MapColor.METAL).sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> URANIUM_BLOCK = registerBlock("uranium_block", properties -> new UraniumBlock(properties.strength(5f, 6f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_LIGHT_GREEN).sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> RAW_URANIUM_BLOCK = registerBlock("raw_uranium_block", properties -> new Block(properties.strength(5f, 6f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_LIGHT_GREEN)));
     public static final DeferredBlock<Block> ENDERITE_BLOCK = registerBlock("enderite_block", properties -> new Block(properties.strength(80f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK)));
     public static final DeferredBlock<Block> ENDERITE_CHEST = registerBlock("enderite_chest", properties -> new EnderiteChestBlock(ModBlockEntities.ENDERITE_CHEST::get, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, properties.strength(25f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_BLACK).sound(SoundType.METAL)));
 

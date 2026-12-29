@@ -36,6 +36,8 @@ public class ModModelProvider extends ModelProvider {
         /* BLOCKS */
         blockModels.createTrivialCube(ModBlocks.HARDENED_DIAMOND_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.STEEL_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.URANIUM_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.RAW_URANIUM_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.ENDERITE_BLOCK.get());
 
         /* ORES */

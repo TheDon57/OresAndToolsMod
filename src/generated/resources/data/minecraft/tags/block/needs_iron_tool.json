@@ -1,6 +1,8 @@
 {
   "values": [
     "oresandtools:steel_block",
+    "oresandtools:uranium_block",
+    "oresandtools:raw_uranium_block",
     "oresandtools:uranium_ore",
     "oresandtools:deepslate_uranium_ore",
     "oresandtools:deepslate_xp_ore",

@@ -439,8 +439,9 @@ def draw_recipes():
     single("obsidian_shards", "obsidian_shard")
     single("template_copy", "enderite_upgrade_smithing_template")
     single("compact", "steel_block", "hardened_diamond_block", "enderite_block", "uranium_ingot_from_nuggets",
+           "uranium_block", "raw_uranium_block",
            "diamond_from_shards", "emerald_from_shards", "obsidian")
-    single("split", "steel_ingot", "hardened_diamond", "enderite_ingot", "uranium_nugget", "diamond_shard",
+    single("split", "steel_ingot", "hardened_diamond", "enderite_ingot", "uranium_nugget", "uranium_ingot", "raw_uranium", "diamond_shard",
            "emerald_shard", "obsidian_shard")
     save_recipe("crying_obsidian", crafting_frames(recipe("crying_obsidian", "minecraft")))
 
@@ -494,9 +495,18 @@ def draw_icons():
         save_icon(f"minecraft:{name}")
 
 
+def draw_radiation():
+    """The radiation effect's icon, and a heart of an irradiated player."""
+    flat(SOURCES.texture(f"{MOD}:mob_effect/radiation")).save(OUT / "icons/radiation.png", optimize=True)
+    heart = SOURCES.texture("minecraft:gui/sprites/hud/heart/container")
+    heart.alpha_composite(SOURCES.texture(f"{MOD}:gui/sprites/hud/heart/radiation_full"))
+    flat(heart).save(OUT / "icons/radiation_heart.png", optimize=True)
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     draw_icons()
+    draw_radiation()
     draw_recipes()
     print(f"{len(list(OUT.rglob('*.*')))} images in {OUT.relative_to(ROOT)}")
 

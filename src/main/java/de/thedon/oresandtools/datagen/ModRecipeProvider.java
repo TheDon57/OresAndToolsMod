@@ -166,6 +166,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 RecipeCategory.BUILDING_BLOCKS, ModBlocks.HARDENED_DIAMOND_BLOCK.get());
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.STEEL_INGOT.get(),
                 RecipeCategory.BUILDING_BLOCKS, ModBlocks.STEEL_BLOCK.get());
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.URANIUM_INGOT.get(),
+                RecipeCategory.BUILDING_BLOCKS, ModBlocks.URANIUM_BLOCK.get());
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.RAW_URANIUM.get(),
+                RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_URANIUM_BLOCK.get());
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.ENDERITE_INGOT.get(),
                 RecipeCategory.BUILDING_BLOCKS, ModBlocks.ENDERITE_BLOCK.get());
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.OBSIDIAN_SHARD.get(),

@@ -31,6 +31,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(key(ModBlocks.HARDENED_DIAMOND_BLOCK.get()))
                 .add(key(ModBlocks.STEEL_BLOCK.get()))
+                .add(key(ModBlocks.URANIUM_BLOCK.get()))
+                .add(key(ModBlocks.RAW_URANIUM_BLOCK.get()))
                 .add(key(ModBlocks.ENDERITE_BLOCK.get()))
                 .add(key(ModBlocks.ENDERITE_CHEST.get()))
                 .add(key(ModBlocks.ENDERITE_ORE.get()))
@@ -87,6 +89,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(key(ModBlocks.STEEL_BLOCK.get()))
+                .add(key(ModBlocks.URANIUM_BLOCK.get()))
+                .add(key(ModBlocks.RAW_URANIUM_BLOCK.get()))
                 .add(key(ModBlocks.URANIUM_ORE.get()))
                 .add(key(ModBlocks.DEEPSLATE_URANIUM_ORE.get()))
                 .add(key(ModBlocks.DEEPSLATE_XP_ORE.get()));
@@ -134,6 +138,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.BEACON_BASE_BLOCKS)
                 .add(key(ModBlocks.STEEL_BLOCK.get()))
+                .add(key(ModBlocks.URANIUM_BLOCK.get()))
                 .add(key(ModBlocks.HARDENED_DIAMOND_BLOCK.get()))
                 .add(key(ModBlocks.ENDERITE_BLOCK.get()));
     }

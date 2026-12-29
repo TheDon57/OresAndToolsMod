@@ -16,6 +16,7 @@
 
 - [Installation](#installation)
 - [New materials](#new-materials)
+- [Radiation](#radiation)
 - [Ores](#ores)
 - [Tools](#tools)
 - [Armor](#armor)
@@ -48,7 +49,31 @@ The mod has four creative tabs: **OAT Mod**, **OAT Tools**, **OAT Combat** and *
 | <img src="docs/images/icons/enderite_upgrade_smithing_template.png" width="32" alt="Enderite Upgrade" title="Enderite Upgrade"> | Enderite Upgrade Smithing Template | 50 % chance in End City chests | Upgrading netherite gear to Enderite |
 | <img src="docs/images/icons/diamond_shard.png" width="32" alt="Diamond Shard" title="Diamond Shard"> <img src="docs/images/icons/emerald_shard.png" width="32" alt="Emerald Shard" title="Emerald Shard"> | Diamond Shard / Emerald Shard | Nether diamond and emerald ores | 9 shards = 1 gem |
 
-> **Careful with uranium:** holding a **Uranium Ingot** in your main hand damages you (1½ hearts about every 5 seconds by default).
+> **Careful with uranium:** refined uranium gives you [Radiation](#radiation).
+
+## Radiation
+
+<img src="docs/images/icons/radiation.png" width="48" alt="Radiation effect icon" align="left">
+
+**Radiation** is a status effect which works like Poison, but hits harder and less often, and it **can kill**. Your hearts turn neon green <img src="docs/images/icons/radiation_heart.png" width="24" alt="Irradiated heart"> while you have it.
+
+| | |
+|---|---|
+| You get it from | Holding a **Uranium Ingot** in your main hand, or standing on a **Block of Uranium** (sneaking protects) |
+| Damage | Every 5 seconds, armor doesn't reduce it |
+| Strength | Grows with the contact time, see below |
+| Cure | Milk |
+| Affects | All creatures, the undead included |
+
+| Level | Contact with uranium | Damage every 5 seconds | Lasts after the last contact |
+|---|---|--:|--:|
+| Radiation I | up to 5 seconds | 1½ hearts | 1 minute |
+| Radiation II | more than 5 seconds | 3 hearts | 2 minutes |
+| Radiation III | more than 20 seconds | 6 hearts | 4 minutes |
+
+The contact time **adds up** while you are irradiated, so several short touches count together. It starts over once the effect has worn off or you drink milk.
+
+Raw Uranium, Uranium Nuggets and the Block of Raw Uranium are harmless. All these numbers can be changed in the [config](#configuration).
 
 ## Ores
 
@@ -198,7 +223,13 @@ Besides the ores:
 | <img src="docs/images/icons/steel_block.png" width="32" alt="Block of Steel" title="Block of Steel"> | Block of Steel | Storage block, can be used for beacons |
 | <img src="docs/images/icons/hardened_diamond_block.png" width="32" alt="Block of Hardened Diamond" title="Block of Hardened Diamond"> | Block of Hardened Diamond | Storage block, can be used for beacons |
 | <img src="docs/images/icons/enderite_block.png" width="32" alt="Block of Enderite" title="Block of Enderite"> | Block of Enderite | Storage block, can be used for beacons |
+| <img src="docs/images/icons/uranium_block.png" width="32" alt="Block of Uranium" title="Block of Uranium"> | Block of Uranium | Storage block, can be used for beacons. [Irradiates whatever stands on it](#block-of-uranium) |
+| <img src="docs/images/icons/raw_uranium_block.png" width="32" alt="Block of Raw Uranium" title="Block of Raw Uranium"> | Block of Raw Uranium | Storage block for Raw Uranium, harmless |
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | Enderite Chest | See [Special gear](#special-gear) |
+
+### Block of Uranium
+
+Anything alive or undead standing on the block, players included, gets [Radiation](#radiation). **Sneaking protects**, like on a Magma Block. Carrying the block is harmless. It can be used for mob farms: a zombie staying on it dies in about 20 seconds, and the effect stays on mobs which have left the block. As with a Magma Block, mobs killed this way only drop experience if a player hit them shortly before.
 
 ## Recipes
 
@@ -218,7 +249,7 @@ Animated pictures cycle through the materials or items which use the same recipe
 | **9 Obsidian Shards** | Obsidian (shapeless) | <img src="docs/images/recipes/obsidian_shards.png" width="268" alt="Recipe: 9 Obsidian Shards"> |
 | **Crying Obsidian** | Obsidian Shards, obsidian | <img src="docs/images/recipes/crying_obsidian.png" width="268" alt="Recipe: Crying Obsidian"> |
 | **2 Enderite Upgrade Templates** | Enderite Upgrade Template, end stone, netherite ingot | <img src="docs/images/recipes/template_copy.png" width="268" alt="Recipe: 2 Enderite Upgrade Templates"> |
-| **Storage blocks, ingots and gems** | 9 of the smaller item: blocks of Steel, Hardened Diamond and Enderite, Uranium Ingot, diamond, emerald, obsidian | <img src="docs/images/recipes/compact.gif" width="268" alt="Recipe: Storage blocks, ingots and gems"> |
+| **Storage blocks, ingots and gems** | 9 of the smaller item: blocks of Steel, Hardened Diamond, Enderite, Uranium and Raw Uranium, Uranium Ingot, diamond, emerald, obsidian | <img src="docs/images/recipes/compact.gif" width="268" alt="Recipe: Storage blocks, ingots and gems"> |
 | **And back again** | 1 of the bigger item gives 9 of the smaller one (shapeless) | <img src="docs/images/recipes/split.gif" width="268" alt="Recipe: And back again"> |
 
 ### Molten Ingot
@@ -283,8 +314,15 @@ The settings are in `config/oresandtools-common.toml`.
 | Setting | Default | Description |
 |---|--:|---|
 | `impro_reactor_burn_time` | 204800 | Burn time of the Improvised Reactor in ticks |
-| `uranium_damage_tickrate` | 100 | Ticks between damage from holding a Uranium Ingot |
-| `uranium_damage_amount` | 3 | Damage each time (2 = one heart) |
+| `radiation_damage_interval` | 100 | Ticks between the damage of Radiation, on every level |
+| `radiation_level_1_damage` | 3 | Damage of Radiation I each time (2 = one heart) |
+| `radiation_level_1_duration` | 1200 | How long Radiation I lasts after the last contact, in ticks |
+| `radiation_level_2_after` | 100 | Contact in ticks after which you get Radiation II |
+| `radiation_level_2_damage` | 6 | Damage of Radiation II each time |
+| `radiation_level_2_duration` | 2400 | How long Radiation II lasts, in ticks |
+| `radiation_level_3_after` | 400 | Contact in ticks after which you get Radiation III |
+| `radiation_level_3_damage` | 12 | Damage of Radiation III each time |
+| `radiation_level_3_duration` | 4800 | How long Radiation III lasts, in ticks |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |
 | `hot_dia_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |
 | `hot_dia_fire_reflect_duration` | 50 | How long attackers burn, in ticks (Molten set) |

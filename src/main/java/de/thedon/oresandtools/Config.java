@@ -14,13 +14,20 @@ public class Config
             .comment("Burn time of the improvised reactor in the furnace")
             .defineInRange("impro_reactor_burn_time", 204800, 1200, Integer.MAX_VALUE);
 
-    private static final ModConfigSpec.IntValue URANIUM_DAMAGE_TICKRATE = BUILDER
-            .comment("After how many ticks the player will get damage from the uranium ingot")
-            .defineInRange("uranium_damage_tickrate", 100, 50, 1200);
+    private static final ModConfigSpec.IntValue RADIATION_DAMAGE_INTERVAL = BUILDER
+            .comment("Ticks between the damage of the radiation effect, on every level. 20 ticks are one second")
+            .defineInRange("radiation_damage_interval", 100, 50, 1200);
 
-    private static final ModConfigSpec.IntValue URANIUM_DAMAGE_AMOUNT = BUILDER
-            .comment("How much damage the player will get damage from the uranium ingot in the specified tickrate")
-            .defineInRange("uranium_damage_amount", 3, 1, 10);
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_1_DAMAGE = radiationDamage(1, 3);
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_1_DURATION = radiationDuration(1, 1200);
+
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_2_AFTER = radiationAfter(2, 100);
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_2_DAMAGE = radiationDamage(2, 6);
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_2_DURATION = radiationDuration(2, 2400);
+
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_3_AFTER = radiationAfter(3, 400);
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_3_DAMAGE = radiationDamage(3, 12);
+    private static final ModConfigSpec.IntValue RADIATION_LEVEL_3_DURATION = radiationDuration(3, 4800);
 
     private static final ModConfigSpec.BooleanValue DISABLE_SET_BONUSES = BUILDER
             .comment("Disables all armor set bonuses")
@@ -44,9 +51,31 @@ public class Config
 
     static final ModConfigSpec SPEC = BUILDER.build();
 
+    private static ModConfigSpec.IntValue radiationAfter(int level, int defaultValue) {
+        return BUILDER
+                .comment("Contact with uranium, in ticks, after which radiation reaches level " + level)
+                .defineInRange("radiation_level_" + level + "_after", defaultValue, 1, 72000);
+    }
+
+    private static ModConfigSpec.IntValue radiationDamage(int level, int defaultValue) {
+        return BUILDER
+                .comment("Damage of radiation level " + level + " each time, 2 is one heart")
+                .defineInRange("radiation_level_" + level + "_damage", defaultValue, 1, 100);
+    }
+
+    private static ModConfigSpec.IntValue radiationDuration(int level, int defaultValue) {
+        return BUILDER
+                .comment("How long radiation level " + level + " lasts after the last contact with uranium, in ticks")
+                .defineInRange("radiation_level_" + level + "_duration", defaultValue, 100, 72000);
+    }
+
     public static int improReactorBurnTime;
-    public static int uraniumDamageTickrate;
-    public static int uraniumDamageAmount;
+    public static int radiationDamageInterval;
+    public static int radiationLevel2After;
+    public static int radiationLevel3After;
+    /* Indexed by the effect's amplifier, so level 1 comes first */
+    public static int[] radiationDamage;
+    public static int[] radiationDuration;
     public static boolean disableSetBonuses;
     public static double hotDiaDamageReflectPercentage;
     public static int hotDiaFireReflectDuration;
@@ -57,8 +86,11 @@ public class Config
     static void onLoad(final ModConfigEvent event)
     {
         improReactorBurnTime = IMPRO_REACTOR_BURN_TIME.get();
-        uraniumDamageTickrate = URANIUM_DAMAGE_TICKRATE.get();
-        uraniumDamageAmount = URANIUM_DAMAGE_AMOUNT.get();
+        radiationDamageInterval = RADIATION_DAMAGE_INTERVAL.get();
+        radiationLevel2After = RADIATION_LEVEL_2_AFTER.get();
+        radiationLevel3After = RADIATION_LEVEL_3_AFTER.get();
+        radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
+        radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
         disableSetBonuses = DISABLE_SET_BONUSES.get();
         hotDiaDamageReflectPercentage = HOT_DIA_DAMAGE_REFLECT_PERCENTAGE.get();
         hotDiaFireReflectDuration = HOT_DIA_FIRE_REFLECT_DURATION.get();

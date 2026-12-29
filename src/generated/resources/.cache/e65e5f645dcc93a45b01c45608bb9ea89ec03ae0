@@ -1,8 +1,8 @@
-// 26.3	2026-12-29T20:27:19.161108725	Tags for minecraft:block mod id oresandtools
+// 26.3	2026-12-29T21:50:52.860661164	Tags for minecraft:block mod id oresandtools
 5a71a994466454b9c61482cbdbf3abb4a77066ee data/c/tags/block/ores.json
 36523f04e434b46048a1f9a5ea1e694e6d51a5d9 data/c/tags/block/ores/quartz.json
 e3902273a7dfd5286a880b4d5a476de3ac61bcfa data/c/tags/block/ores_in_ground/netherrack.json
-6142b851de635a08f6c6d2a1f732c60b56b12580 data/minecraft/tags/block/beacon_base_blocks.json
+ce6dba3ea07a76f51c0f04a9a6b0b4228b10648a data/minecraft/tags/block/beacon_base_blocks.json
 552d591554b06ca970836898833de07dd6598803 data/minecraft/tags/block/coal_ores.json
 a89046ac7a9af46b6ce66bd51e805952086eed51 data/minecraft/tags/block/copper_ores.json
 ecc2e28c4d09044a3801844dc55253798ffbaad5 data/minecraft/tags/block/diamond_ores.json
@@ -10,10 +10,10 @@ ecc2e28c4d09044a3801844dc55253798ffbaad5 data/minecraft/tags/block/diamond_ores.
 24e6434829fc77132c38a0a34d08475eb883ff7c data/minecraft/tags/block/gold_ores.json
 ceab5442ab8388cc8f0cb5e6971a45acbff3b9e5 data/minecraft/tags/block/iron_ores.json
 c0b0a4771724bdbf45991909ebf395a8d12fe9cc data/minecraft/tags/block/lapis_ores.json
-43499079305f407fa46272d6fd47e8c25bc6f4b8 data/minecraft/tags/block/mineable/pickaxe.json
+ab9b31bdb3ae54944439e89051581e4462d24fa4 data/minecraft/tags/block/mineable/pickaxe.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/minecraft/tags/block/mineable/shovel.json
 eb99709ddcbe58f9c705e7a804eba38a2ef1a5d4 data/minecraft/tags/block/needs_diamond_tool.json
-031e9d0e6cc4a3925333e0ddd1a5e5fb57487eb1 data/minecraft/tags/block/needs_iron_tool.json
+21adc5dfd6e20f6c34160458032fd7f7a7411ecc data/minecraft/tags/block/needs_iron_tool.json
 06b886251375fabebc09bf80b7559baec77d71fd data/minecraft/tags/block/needs_stone_tool.json
 a2e25d4eee0475265353295f02a7c600ab624304 data/minecraft/tags/block/redstone_ores.json
 f6ee89a015e4459adddabad90834e89a81620164 data/oresandtools/tags/block/enderite_ores.json

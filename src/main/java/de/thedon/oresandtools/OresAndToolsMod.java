@@ -1,5 +1,8 @@
 package de.thedon.oresandtools;
 
+import net.neoforged.neoforge.client.event.PlayerHeartTypeEvent;
+import de.thedon.oresandtools.render.RadiationHeartType;
+import de.thedon.oresandtools.effect.ModEffects;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.item.custom.ModTooltips;
 import net.neoforged.neoforge.common.tooltip.TooltipLocation;
@@ -47,6 +50,7 @@ public class OresAndToolsMod {
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModEffects.register(modEventBus);
 
         ModLootModifiers.register(modEventBus);
         ModFuels.register(modEventBus);
@@ -76,6 +80,13 @@ public class OresAndToolsMod {
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static class ClientModEvents
     {
+        @SubscribeEvent
+        public static void onPlayerHeartType(PlayerHeartTypeEvent event) {
+            if (event.getEntity().hasEffect(ModEffects.RADIATION)) {
+                event.setType(RadiationHeartType.PROXY.getValue());
+            }
+        }
+
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
 

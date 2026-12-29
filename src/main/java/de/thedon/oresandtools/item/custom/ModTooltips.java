@@ -1,6 +1,7 @@
 package de.thedon.oresandtools.item.custom;
 
 import de.thedon.oresandtools.OresAndToolsMod;
+import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.util.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -19,9 +20,8 @@ public final class ModTooltips {
 
     public static void append(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Player player,
                               TooltipFlag flag, Consumer<Component> tooltipAdder) {
-        // The netherite ingot gets a hint too, because throwing it into lava makes a molten ingot
-        boolean netheriteIngot = stack.is(Items.NETHERITE_INGOT);
-        if (!netheriteIngot && !(stack.getItem() instanceof ModItem item && item.hasModTooltip())) {
+        String key = tooltipName(stack);
+        if (key == null) {
             return;
         }
 
@@ -30,13 +30,26 @@ public final class ModTooltips {
             return;
         }
 
-        String key = netheriteIngot
-                ? OresAndToolsMod.MOD_ID + ".netherite_ingot"
-                : stack.getItem().getDescriptionId().substring(5);
         tooltipAdder.accept(Component.translatable("tooltip." + key));
         if (stack.is(ModTags.Items.SMELTING_TOOLS)) {
             tooltipAdder.accept(Component.translatable("tooltip." + OresAndToolsMod.MOD_ID + ".auto_smelt"));
             tooltipAdder.accept(Component.translatable("tooltip." + OresAndToolsMod.MOD_ID + ".auto_smelt_off"));
         }
+    }
+
+    /** What the item's tooltip is called in the language file, or null if it has none. */
+    private static String tooltipName(ItemStack stack) {
+        // The netherite ingot gets a hint too, because throwing it into lava makes a molten ingot
+        if (stack.is(Items.NETHERITE_INGOT)) {
+            return OresAndToolsMod.MOD_ID + ".netherite_ingot";
+        }
+        // A block item, so not a ModItem
+        if (stack.is(ModBlocks.URANIUM_BLOCK.asItem())) {
+            return OresAndToolsMod.MOD_ID + ".uranium_block";
+        }
+        if (stack.getItem() instanceof ModItem item && item.hasModTooltip()) {
+            return stack.getItem().getDescriptionId().substring("item.".length());
+        }
+        return null;
     }
 }

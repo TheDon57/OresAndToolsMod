@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Builds the ore variant and nugget/shard textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard and radiation textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
 """
 import io
+import math
 import sys
 import zipfile
 from pathlib import Path
@@ -144,6 +145,52 @@ def recolor(shape, palette_source):
     return result
 
 
+RADIATION = (120, 255, 0, 255)
+RADIATION_DARK = (22, 40, 0, 255)
+# Vanilla's poisoned hearts give the shape and shading
+HEART_SHADES = [(56, 120, 0), (84, 170, 0), (RADIATION[0], RADIATION[1], RADIATION[2]), (215, 255, 165)]
+# A tiny trefoil: two blades above the centre and one below
+HEART_MARK = [(2, 2), (3, 3), (6, 2), (5, 3), (4, 4), (4, 5)]
+
+
+def radiation_heart(jar, variant):
+    sprite = jar.texture(f"gui/sprites/hud/heart/poisoned_{variant}")
+    shades = sorted({p for p in sprite.get_flattened_data() if p[3]}, key=luminance)
+    mapping = {shade: HEART_SHADES[round(i * (len(HEART_SHADES) - 1) / max(1, len(shades) - 1))] + (255,)
+               for i, shade in enumerate(shades)}
+    result = sprite.copy()
+    result.putdata([mapping.get(p, p) for p in sprite.get_flattened_data()])
+    # Vanilla's hardcore hearts have their own face
+    if not variant.startswith("hardcore"):
+        for pos in HEART_MARK:
+            if result.getpixel(pos)[3]:
+                result.putpixel(pos, RADIATION_DARK)
+    return result
+
+
+def radiation_icon():
+    """The radiation warning symbol as an 18x18 effect icon."""
+    size, centre = 18, 9
+    symbol = set()
+    for x in range(size):
+        for y in range(size):
+            dx, dy = x + 0.5 - centre, centre - (y + 0.5)
+            distance = math.hypot(dx, dy)
+            # Blades of 60 degrees around 90, 210 and 330
+            in_blade = (math.degrees(math.atan2(dy, dx)) - 60) % 120 < 60
+            if distance < 1.9 or (4.2 < distance < 8.6 and in_blade):
+                symbol.add((x, y))
+    icon = Image.new("RGBA", (size, size))
+    for x, y in symbol:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if 0 <= x + dx < size and 0 <= y + dy < size:
+                    icon.putpixel((x + dx, y + dy), RADIATION_DARK)
+    for pos in symbol:
+        icon.putpixel(pos, RADIATION)
+    return icon
+
+
 def main():
     jar = Jar()
     count = 0
@@ -159,7 +206,17 @@ def main():
     recolor(shard, jar.texture("item/diamond")).save(TEXTURES / "item/diamond_shard.png")
     recolor(shard, jar.texture("item/emerald")).save(TEXTURES / "item/emerald_shard.png")
     recolor(jar.texture("item/iron_nugget"), mod_texture("item/uranium_ingot")).save(TEXTURES / "item/uranium_nugget.png")
-    print(f"Wrote {count} block textures and 3 item textures")
+    recolor(jar.texture("block/iron_block"), mod_texture("item/uranium_ingot")).save(TEXTURES / "block/uranium_block.png")
+    recolor(jar.texture("block/raw_iron_block"), mod_texture("item/raw_uranium")).save(TEXTURES / "block/raw_uranium_block.png")
+    hearts = TEXTURES / "gui/sprites/hud/heart"
+    hearts.mkdir(parents=True, exist_ok=True)
+    for variant in ["full", "half", "hardcore_full", "hardcore_half"]:
+        for name in [variant, f"{variant}_blinking"]:
+            radiation_heart(jar, name).save(hearts / f"radiation_{name}.png")
+    (TEXTURES / "mob_effect").mkdir(exist_ok=True)
+    radiation_icon().save(TEXTURES / "mob_effect/radiation.png")
+
+    print(f"Wrote {count + 2} block textures, 3 item textures, the radiation icon and hearts")
 
 
 if __name__ == "__main__":

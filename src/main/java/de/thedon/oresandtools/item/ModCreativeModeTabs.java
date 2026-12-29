@@ -44,6 +44,8 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.DRAGONS_APPLE);
 
                 output.accept(ModBlocks.STEEL_BLOCK);
+                output.accept(ModBlocks.URANIUM_BLOCK);
+                output.accept(ModBlocks.RAW_URANIUM_BLOCK);
                 output.accept(ModBlocks.HARDENED_DIAMOND_BLOCK);
                 output.accept(ModBlocks.ENDERITE_BLOCK);
                 output.accept(ModBlocks.ENDERITE_CHEST);
