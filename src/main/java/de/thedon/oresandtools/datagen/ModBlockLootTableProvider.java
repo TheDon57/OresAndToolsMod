@@ -43,6 +43,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.DEEPSLATE_XP_ORE.get(), (pBlock) -> createSingleItemTableWithSilkTouch(pBlock, Items.COBBLED_DEEPSLATE));
         add(ModBlocks.URANIUM_ORE.get(), (pBlock) -> createOreDrop(pBlock, ModItems.RAW_URANIUM.get()));
         add(ModBlocks.DEEPSLATE_URANIUM_ORE.get(), (pBlock) -> createOreDrop(pBlock, ModItems.RAW_URANIUM.get()));
+        add(ModBlocks.QUARTZ_ORE.get(), (pBlock) -> createOreDrop(pBlock, Items.QUARTZ));
+        add(ModBlocks.DEEPSLATE_QUARTZ_ORE.get(), (pBlock) -> createOreDrop(pBlock, Items.QUARTZ));
         ModOres.variants().forEach(ore -> add(ore.get(), block -> createVariantDrops(ore, block)));
     }
 

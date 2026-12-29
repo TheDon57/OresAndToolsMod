@@ -43,6 +43,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> DEEPSLATE_XP_ORE = registerBlock("deepslate_xp_ore", properties -> new XpOreBlock(UniformInt.of(12, 20), properties.strength(4.5f, 3f).requiresCorrectToolForDrops().lightLevel(getLightValueLit(8)).mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)));
     public static final DeferredBlock<Block> URANIUM_ORE = registerBlock("uranium_ore", properties -> new Block(properties.strength(3f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.STONE).sound(SoundType.STONE)));
     public static final DeferredBlock<Block> DEEPSLATE_URANIUM_ORE = registerBlock("deepslate_uranium_ore", properties -> new Block(properties.strength(4.5f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)));
+    public static final DeferredBlock<Block> QUARTZ_ORE = registerBlock("quartz_ore", properties -> new DropExperienceBlock(UniformInt.of(2, 5), properties.strength(3f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.STONE).sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> DEEPSLATE_QUARTZ_ORE = registerBlock("deepslate_quartz_ore", properties -> new DropExperienceBlock(UniformInt.of(2, 5), properties.strength(4.5f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)));
 
 
     @SuppressWarnings("SameParameterValue")

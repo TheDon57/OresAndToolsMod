@@ -16,6 +16,8 @@ TEXTURES = ROOT / "src/main/resources/assets/oresandtools/textures"
 
 # host name -> {face suffix: vanilla block texture}
 HOSTS = {
+    "stone": {"": "stone"},
+    "deepslate": {"": "deepslate"},
     "granite": {"": "granite"},
     "diorite": {"": "diorite"},
     "andesite": {"": "andesite"},
@@ -34,7 +36,10 @@ OVERWORLD = ["coal", "iron", "copper", "gold", "redstone", "lapis", "diamond", "
 NETHER = [m for m in OVERWORLD if m != "gold"]
 
 HOST_MINERALS = {
-    **{host: OVERWORLD for host in ["granite", "diorite", "andesite", "tuff", "dripstone", "sulfur", "cinnabar"]},
+    # The other stone and deepslate ores are vanilla's or the mod's own textures
+    "stone": ["quartz"],
+    "deepslate": ["quartz"],
+    **{host: OVERWORLD + ["quartz"] for host in ["granite", "diorite", "andesite", "tuff", "dripstone", "sulfur", "cinnabar"]},
     "netherrack": NETHER,
     "basalt": OVERWORLD + ["quartz"],
     "blackstone": OVERWORLD + ["quartz"],
@@ -42,8 +47,8 @@ HOST_MINERALS = {
 }
 
 MOD_ORES = {"obsidian", "xp", "uranium", "enderite"}
-# Coal disappears on dark hosts without a light rim, by how much the rim gets brightened
-COAL_RIM = {"netherrack": 1.35, "basalt": 1.35, "blackstone": 1.8}
+# Coal disappears on dark hosts and quartz on diorite without a rim: by how much its brightness changes
+RIMS = {("coal", "netherrack"): 1.35, ("coal", "basalt"): 1.35, ("coal", "blackstone"): 1.8, ("quartz", "diorite"): 0.68}
 
 
 class Jar:
@@ -110,13 +115,13 @@ def ore_texture(jar, host_texture, mineral, host):
     source = image.copy()
     overlay = overlay_of(jar, mineral, host)
 
-    if host in COAL_RIM and mineral == "coal":
+    if (mineral, host) in RIMS:
         specks = {pos for pos, (kind, _) in overlay.items() if kind == "ore"}
         for x, y in specks:
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 rim = ((x + dx) % 16, (y + dy) % 16)
                 if rim not in specks:
-                    image.putpixel(rim, scale(source.getpixel(rim), COAL_RIM[host]))
+                    image.putpixel(rim, scale(source.getpixel(rim), RIMS[mineral, host]))
                     overlay.pop(rim, None)
 
     for pos, (kind, value) in overlay.items():
@@ -145,7 +150,9 @@ def main():
     for host, minerals in HOST_MINERALS.items():
         for mineral in minerals:
             for suffix, host_texture in HOSTS[host].items():
-                ore_texture(jar, host_texture, mineral, host).save(TEXTURES / f"block/{host}_{mineral}_ore{suffix}.png")
+                # Stone ores are named after the mineral alone, like vanilla's
+                name = f"{mineral}_ore" if host == "stone" else f"{host}_{mineral}_ore"
+                ore_texture(jar, host_texture, mineral, host).save(TEXTURES / f"block/{name}{suffix}.png")
                 count += 1
 
     shard = mod_texture("item/obsidian_shard")

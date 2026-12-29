@@ -67,7 +67,7 @@ public enum OreHost {
             case BASALT, BLACKSTONE -> EnumSet.allOf(OreMineral.class);
             // Endstone enderite ore is registered in ModBlocks
             case ENDSTONE -> EnumSet.copyOf(List.of(OreMineral.GOLD, OreMineral.DIAMOND, OreMineral.EMERALD, OreMineral.OBSIDIAN));
-            default -> EnumSet.complementOf(EnumSet.of(OreMineral.QUARTZ));
+            default -> EnumSet.allOf(OreMineral.class);
         };
     }
 }

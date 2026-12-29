@@ -48,6 +48,8 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_XP_ORE.get());
         blockModels.createTrivialCube(ModBlocks.URANIUM_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.QUARTZ_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_QUARTZ_ORE.get());
 
         for (ModOres.Variant ore : ModOres.variants()) {
             if (ore.host().isColumn()) {

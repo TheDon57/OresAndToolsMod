@@ -15,6 +15,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_OBSIDIAN_ORE = registerKey("add_obsidian_ore");
     public static final ResourceKey<BiomeModifier> ADD_URANIUM_ORE = registerKey("add_uranium_ore");
+    public static final ResourceKey<BiomeModifier> ADD_QUARTZ_ORE = registerKey("add_quartz_ore");
     public static final ResourceKey<BiomeModifier> ADD_ENDERITE_ORE = registerKey("add_enderite_ore");
     public static final ResourceKey<BiomeModifier> ADD_END_ENDERITE_ORE = registerKey("add_end_enderite_ore");
     public static final ResourceKey<BiomeModifier> ADD_XP_ORE = registerKey("add_xp_ore");
@@ -49,6 +50,11 @@ public class ModBiomeModifiers {
                 HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.ORE_END_ENDERITE_LARGE_PLACED_KEY),
                                  placedFeatures.getOrThrow(ModPlacedFeatures.ORE_END_ENDERITE_MIDDLE_PLACED_KEY),
                                  placedFeatures.getOrThrow(ModPlacedFeatures.ORE_END_ENDERITE_SMALL_PLACED_KEY)),
+                GenerationStep.Decoration.UNDERGROUND_ORES));
+
+        context.register(ADD_QUARTZ_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
+                biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.ORE_QUARTZ_PLACED_KEY)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
         context.register(ADD_XP_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(

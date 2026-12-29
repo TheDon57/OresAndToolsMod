@@ -171,9 +171,6 @@ public class ModCreativeModeTabs {
     private static void addOres(CreativeModeTab.Output output) {
         // Overworld: one row per mineral, one column per material
         for (OreMineral mineral : ORE_ORDER) {
-            if (mineral == OreMineral.QUARTZ) {
-                continue;
-            }
             output.accept(ModOres.stone(mineral));
             output.accept(ModOres.deepslate(mineral));
             for (OreHost host : List.of(OreHost.GRANITE, OreHost.DIORITE, OreHost.ANDESITE, OreHost.TUFF,

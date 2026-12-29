@@ -41,9 +41,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(key(ModBlocks.XP_ORE.get()))
                 .add(key(ModBlocks.DEEPSLATE_XP_ORE.get()))
                 .add(key(ModBlocks.URANIUM_ORE.get()))
-                .add(key(ModBlocks.DEEPSLATE_URANIUM_ORE.get()));
+                .add(key(ModBlocks.DEEPSLATE_URANIUM_ORE.get()))
+                .add(key(ModBlocks.QUARTZ_ORE.get()))
+                .add(key(ModBlocks.DEEPSLATE_QUARTZ_ORE.get()));
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL);
+
+        tag(Tags.BlockItems.ORES_QUARTZ.block())
+                .add(key(ModBlocks.QUARTZ_ORE.get()))
+                .add(key(ModBlocks.DEEPSLATE_QUARTZ_ORE.get()));
 
         // Lets other mods recognise the mod's own minerals as ores
         tag(Tags.BlockItems.ORES.block())

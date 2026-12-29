@@ -112,6 +112,8 @@ public class ModExtraOres {
                 HeightRangePlacement.uniform(bottom, VerticalAnchor.absolute(64))));
         entries.add(dripstone("emerald", OreMineral.EMERALD, 3, 0, CountPlacement.of(100), triangle(-16, 480)));
         // The mod's own ores, as in ModPlacedFeatures
+        entries.add(dripstone("quartz", OreMineral.QUARTZ, 10, 0, CountPlacement.of(3),
+                HeightRangePlacement.uniform(bottom, VerticalAnchor.absolute(64))));
         entries.add(dripstone("obsidian_large", OreMineral.OBSIDIAN, 8, 0, CountPlacement.of(4), deep));
         entries.add(dripstone("obsidian_middle", OreMineral.OBSIDIAN, 5, 0, CountPlacement.of(6), deep));
         entries.add(dripstoneScattered("obsidian_small", OreMineral.OBSIDIAN, 2, CountPlacement.of(8), deep));

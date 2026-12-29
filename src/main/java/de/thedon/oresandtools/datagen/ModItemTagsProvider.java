@@ -3,6 +3,7 @@ package de.thedon.oresandtools.datagen;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.ModOres;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -42,6 +43,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             };
             tag(oreTag).add(key(ore.get().asItem()));
         }
+
+        tag(Tags.BlockItems.ORES_QUARTZ.item())
+                .add(key(ModBlocks.QUARTZ_ORE.get().asItem()))
+                .add(key(ModBlocks.DEEPSLATE_QUARTZ_ORE.get().asItem()));
 
         tag(ModTags.Items.DRAGON_APPLE_MATERIALS)
                 .add(key(ModItems.ENDERITE_DUST.get()))

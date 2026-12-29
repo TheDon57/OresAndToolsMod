@@ -79,7 +79,7 @@ public final class ModOres {
             case XP -> ModBlocks.XP_ORE.get();
             case URANIUM -> ModBlocks.URANIUM_ORE.get();
             case ENDERITE -> ModBlocks.ENDERITE_ORE.get();
-            case QUARTZ -> throw new IllegalArgumentException("Quartz has no stone ore");
+            case QUARTZ -> ModBlocks.QUARTZ_ORE.get();
         };
     }
 
@@ -97,7 +97,7 @@ public final class ModOres {
             case XP -> ModBlocks.DEEPSLATE_XP_ORE.get();
             case URANIUM -> ModBlocks.DEEPSLATE_URANIUM_ORE.get();
             case ENDERITE -> ModBlocks.DEEPSLATE_ENDERITE_ORE.get();
-            case QUARTZ -> throw new IllegalArgumentException("Quartz has no deepslate ore");
+            case QUARTZ -> ModBlocks.DEEPSLATE_QUARTZ_ORE.get();
         };
     }
 

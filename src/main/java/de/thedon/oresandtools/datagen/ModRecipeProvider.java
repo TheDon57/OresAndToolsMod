@@ -201,6 +201,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 RecipeCategory.BUILDING_BLOCKS, Blocks.STONE, 10.0F, 200, "xp");
         oreBlasting(output, List.of(ModBlocks.XP_ORE.get(), ModBlocks.DEEPSLATE_XP_ORE.get()),
                 RecipeCategory.BUILDING_BLOCKS, Blocks.STONE, 5.0F, 400, "xp");
+        oreSmelting(output, List.of(ModBlocks.QUARTZ_ORE.get(), ModBlocks.DEEPSLATE_QUARTZ_ORE.get()),
+                RecipeCategory.BUILDING_BLOCKS, Items.QUARTZ, 0.2F, 200, "quartz");
+        oreBlasting(output, List.of(ModBlocks.QUARTZ_ORE.get(), ModBlocks.DEEPSLATE_QUARTZ_ORE.get()),
+                RecipeCategory.BUILDING_BLOCKS, Items.QUARTZ, 0.2F, 100, "quartz");
         ModOres.variants().forEach(this::oreVariantRecipes);
 
         /* NUGGETS & SHARDS */

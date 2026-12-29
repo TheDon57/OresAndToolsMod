@@ -1,6 +1,6 @@
-// 26.3	2026-12-29T18:27:11.377805721	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-29T20:27:19.161406998	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
-33531a9378c026074c2bf0e49e0a16bb0e123071 data/c/tags/item/ores/quartz.json
+6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
 1e004c9bd326f1d597eeac8605f88236697650cd data/minecraft/tags/item/axes.json
 fe0de7a73a155f6727209ce3b4443d588da6933b data/minecraft/tags/item/beacon_payment_items.json
 27b666e754f3f83d65d641bed60a2b643db4e1f8 data/minecraft/tags/item/chest_armor.json

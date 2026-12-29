@@ -1,5 +1,14 @@
 {
   "values": [
+    "oresandtools:quartz_ore",
+    "oresandtools:deepslate_quartz_ore",
+    "oresandtools:granite_quartz_ore",
+    "oresandtools:diorite_quartz_ore",
+    "oresandtools:andesite_quartz_ore",
+    "oresandtools:tuff_quartz_ore",
+    "oresandtools:dripstone_quartz_ore",
+    "oresandtools:sulfur_quartz_ore",
+    "oresandtools:cinnabar_quartz_ore",
     "oresandtools:basalt_quartz_ore",
     "oresandtools:blackstone_quartz_ore"
   ]

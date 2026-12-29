@@ -30,6 +30,7 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<Feature> ORE_END_ENDERITE_LARGE_KEY = registerKey("ore_end_enderite_large");
     public static final ResourceKey<Feature> ORE_END_ENDERITE_MIDDLE_KEY = registerKey("ore_end_enderite_middle");
     public static final ResourceKey<Feature> ORE_END_ENDERITE_SMALL_KEY = registerKey("ore_end_enderite_small");
+    public static final ResourceKey<Feature> ORE_QUARTZ_KEY = registerKey("ore_quartz");
     public static final ResourceKey<Feature> ORE_XP_LARGE_KEY = registerKey("ore_xp_large");
     public static final ResourceKey<Feature> ORE_XP_MIDDLE_KEY = registerKey("ore_xp_middle");
     public static final ResourceKey<Feature> ORE_XP_SMALL_KEY = registerKey("ore_xp_small");
@@ -56,6 +57,8 @@ public class ModConfiguredFeatures {
         context.register(ORE_END_ENDERITE_LARGE_KEY, new OreFeature(endstoneReplaceables, ModBlocks.ENDSTONE_ENDERITE_ORE.get().defaultBlockState(), 4));
         context.register(ORE_END_ENDERITE_MIDDLE_KEY, new ScatteredOreFeature(endstoneReplaceables, ModBlocks.ENDSTONE_ENDERITE_ORE.get().defaultBlockState(), 2, 0f));
         context.register(ORE_END_ENDERITE_SMALL_KEY, new ScatteredOreFeature(endstoneReplaceables, ModBlocks.ENDSTONE_ENDERITE_ORE.get().defaultBlockState(), 1, 0f));
+
+        context.register(ORE_QUARTZ_KEY, new OreFeature(OreTargets.overworld(OreMineral.QUARTZ), 10));
 
         List<BlockReplacement> xpOres = OreTargets.overworld(OreMineral.XP);
         context.register(ORE_XP_LARGE_KEY, new OreFeature(xpOres, 9));

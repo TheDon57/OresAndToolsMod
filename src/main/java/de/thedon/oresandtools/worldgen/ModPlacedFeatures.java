@@ -15,6 +15,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import java.util.List;
 
 public class ModPlacedFeatures {
+    public static final ResourceKey<PlacedFeature> ORE_QUARTZ_PLACED_KEY = registerKey("ore_quartz");
     public static final ResourceKey<PlacedFeature> ORE_OBSIDIAN_LARGE_PLACED_KEY = registerKey("ore_obsidian_large");
     public static final ResourceKey<PlacedFeature> ORE_OBSIDIAN_MIDDLE_PLACED_KEY = registerKey("ore_obsidian_middle");
     public static final ResourceKey<PlacedFeature> ORE_OBSIDIAN_SMALL_PLACED_KEY = registerKey("ore_obsidian_small");
@@ -83,6 +84,11 @@ public class ModPlacedFeatures {
         register(context, ORE_XP_SMALL_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_XP_SMALL_KEY),
                 ModOrePlacements.commonOrePlacement(24,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(80), VerticalAnchor.absolute(292))));
+
+        // Much rarer than in the Nether, spread evenly from the bottom of the world up to sea level
+        register(context, ORE_QUARTZ_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_QUARTZ_KEY),
+                ModOrePlacements.commonOrePlacement(3,
+                        HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(64))));
 
     }
 
