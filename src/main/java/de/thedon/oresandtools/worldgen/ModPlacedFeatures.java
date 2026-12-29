@@ -38,40 +38,40 @@ public class ModPlacedFeatures {
                 ModOrePlacements.commonOrePlacement(4,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
         register(context, ORE_OBSIDIAN_MIDDLE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_OBSIDIAN_MIDDLE_KEY),
-                ModOrePlacements.commonOrePlacement(8,
+                ModOrePlacements.commonOrePlacement(6,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
         register(context, ORE_OBSIDIAN_SMALL_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_OBSIDIAN_SMALL_KEY),
-                ModOrePlacements.commonOrePlacement(16,
+                ModOrePlacements.commonOrePlacement(8,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
 
         register(context, ORE_URANIUM_LARGE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_URANIUM_LARGE_KEY),
-                ModOrePlacements.commonOrePlacement(4,
+                ModOrePlacements.commonOrePlacement(2,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
         register(context, ORE_URANIUM_MIDDLE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_URANIUM_MIDDLE_KEY),
-                ModOrePlacements.commonOrePlacement(8,
+                ModOrePlacements.commonOrePlacement(3,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
         register(context, ORE_URANIUM_SMALL_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_URANIUM_SMALL_KEY),
-                ModOrePlacements.commonOrePlacement(12,
+                ModOrePlacements.commonOrePlacement(3,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
 
         register(context, ORE_ENDERITE_LARGE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_ENDERITE_LARGE_KEY),
-                ModOrePlacements.rareOrePlacement(7,
+                ModOrePlacements.rareOrePlacement(4,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
         register(context, ORE_ENDERITE_MIDDLE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_ENDERITE_MIDDLE_KEY),
-                ModOrePlacements.commonOrePlacement(4,
+                ModOrePlacements.rareOrePlacement(2,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
         register(context, ORE_ENDERITE_SMALL_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_ENDERITE_SMALL_KEY),
-                ModOrePlacements.commonOrePlacement(8,
+                ModOrePlacements.commonOrePlacement(1,
                         HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
 
         register(context, ORE_END_ENDERITE_LARGE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_END_ENDERITE_LARGE_KEY),
-                ModOrePlacements.commonOrePlacement(4,
+                ModOrePlacements.commonOrePlacement(2,
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(48), VerticalAnchor.absolute(80))));
         register(context, ORE_END_ENDERITE_MIDDLE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_END_ENDERITE_MIDDLE_KEY),
-                ModOrePlacements.commonOrePlacement(8,
+                ModOrePlacements.commonOrePlacement(3,
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(48), VerticalAnchor.absolute(80))));
         register(context, ORE_END_ENDERITE_SMALL_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_END_ENDERITE_SMALL_KEY),
-                ModOrePlacements.commonOrePlacement(12,
+                ModOrePlacements.commonOrePlacement(3,
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(48), VerticalAnchor.absolute(80))));
 
         register(context, ORE_XP_LARGE_PLACED_KEY, features.getOrThrow(ModConfiguredFeatures.ORE_XP_LARGE_KEY),
