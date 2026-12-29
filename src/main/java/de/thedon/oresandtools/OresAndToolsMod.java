@@ -39,6 +39,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
+import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 
 @Mod(OresAndToolsMod.MOD_ID)
 public class OresAndToolsMod {
@@ -110,6 +111,7 @@ public class OresAndToolsMod {
             event.register(ModMenuTypes.BACKPACK_MENU.get(), BackpackScreen::new);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_6x9.get(), EnderiteChestScreen::screen6x9);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_9x12.get(), EnderiteChestScreen::screen9x12);
+            event.register(ModMenuTypes.ENDERITE_ANVIL_MENU.get(), AnvilScreen::new);
         }
 
         @SubscribeEvent

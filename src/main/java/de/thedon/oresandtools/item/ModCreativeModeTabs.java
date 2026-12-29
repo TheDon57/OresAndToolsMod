@@ -49,6 +49,10 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.HARDENED_DIAMOND_BLOCK);
                 output.accept(ModBlocks.ENDERITE_BLOCK);
                 output.accept(ModBlocks.ENDERITE_CHEST);
+                output.accept(ModBlocks.STEEL_ANVIL);
+                output.accept(ModBlocks.CHIPPED_STEEL_ANVIL);
+                output.accept(ModBlocks.DAMAGED_STEEL_ANVIL);
+                output.accept(ModBlocks.ENDERITE_ANVIL);
             }).build());
     public static Supplier<CreativeModeTab> TOOLS_TAB = CREATIVE_MODE_TABS.register("oat_tools_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + OresAndToolsMod.MOD_ID + ".oat_tools_tab"))

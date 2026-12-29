@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "oresandtools:block/enderite_anvil",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "oresandtools:block/enderite_anvil",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "oresandtools:block/enderite_anvil"
+    },
+    "facing=west": {
+      "model": "oresandtools:block/enderite_anvil",
+      "y": 90
+    }
+  }
+}

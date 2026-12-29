@@ -47,6 +47,9 @@ public final class ModTooltips {
         if (stack.is(ModBlocks.URANIUM_BLOCK.asItem())) {
             return OresAndToolsMod.MOD_ID + ".uranium_block";
         }
+        if (stack.is(ModBlocks.ENDERITE_ANVIL.asItem())) {
+            return OresAndToolsMod.MOD_ID + ".enderite_anvil";
+        }
         if (stack.getItem() instanceof ModItem item && item.hasModTooltip()) {
             return stack.getItem().getDescriptionId().substring("item.".length());
         }

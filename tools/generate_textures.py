@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation and armor bar textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar and anvil textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -186,6 +186,66 @@ def diamond_armor(jar, variant):
     return result
 
 
+# Brightness of vanilla's anvil textures -> colour
+STEEL_ANVIL = [(56, (37, 38, 41)), (74, (50, 52, 55)), (90, (63, 65, 69)), (114, (100, 102, 107))]
+ENDERITE_ANVIL = [(56, (42, 24, 45)), (74, (80, 46, 87)), (90, (112, 65, 120)), (114, (162, 102, 172))]
+
+
+def ramp(sprite, stops):
+    """Recolours a sprite by brightness, blending between the stops. The same shade always gets the same colour."""
+    def colour(pixel):
+        value = min(max(luminance(pixel), stops[0][0]), stops[-1][0])
+        for (low, a), (high, b) in zip(stops, stops[1:]):
+            if value <= high:
+                part = (value - low) / (high - low)
+                return tuple(round(x + (y - x) * part) for x, y in zip(a, b)) + (pixel[3],)
+
+    result = sprite.copy()
+    result.putdata([colour(p) for p in sprite.get_flattened_data()])
+    return result
+
+
+def rim(top):
+    """Adds a light frame around an anvil's working surface, which the model maps to columns 3-12.
+
+    Steel is darker than iron in this mod, so this is what tells the Steel Anvil apart from vanilla's."""
+    result = top.copy()
+    lit = [(3, y) for y in range(16)] + [(x, 0) for x in range(4, 12)]
+    shaded = [(12, y) for y in range(16)] + [(x, 15) for x in range(4, 12)]
+    for positions, amount in ((lit, 46), (shaded, 30)):
+        for pos in positions:
+            pixel = result.getpixel(pos)
+            result.putpixel(pos, tuple(min(255, c + amount) for c in pixel[:3]) + (pixel[3],))
+    return result
+
+
+def rim(top, lit, shaded):
+    """Adds a light frame around an anvil's working surface, which the model maps to columns 3-12.
+
+    Steel is darker than iron in this mod, so this is part of what tells the mod's anvils apart from vanilla's."""
+    result = top.copy()
+    sides = [([(3, y) for y in range(16)] + [(x, 0) for x in range(4, 12)], lit),
+             ([(12, y) for y in range(16)] + [(x, 15) for x in range(4, 12)], shaded)]
+    for positions, amounts in sides:
+        for pos in positions:
+            pixel = result.getpixel(pos)
+            result.putpixel(pos, tuple(min(255, c + a) for c, a in zip(pixel, amounts)) + (pixel[3],))
+    return result
+
+
+# Per anvil: its colours, what is added to the rim and which of vanilla's tops it has a stage for
+ANVILS = {
+    "steel": {
+        "ramp": STEEL_ANVIL,
+        "rim": [(46, 46, 46), (30, 30, 30)],
+        "tops": ["anvil_top", "chipped_anvil_top", "damaged_anvil_top"],
+    },
+    "enderite": {
+        "ramp": ENDERITE_ANVIL,
+        "rim": [(42, 25, 45), (27, 16, 29)],
+        "tops": ["anvil_top"],
+    },
+}
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -233,10 +293,17 @@ def main():
             radiation_heart(jar, name).save(hearts / f"radiation_{name}.png")
     for variant in ["full", "half"]:
         diamond_armor(jar, variant).save(TEXTURES / f"gui/sprites/hud/armor_diamond_{variant}.png")
+    for material, anvil in ANVILS.items():
+        ramp(jar.texture("block/anvil"), anvil["ramp"]).save(TEXTURES / f"block/{material}_anvil.png")
+        for source in anvil["tops"]:
+            # anvil_top -> steel_anvil_top, chipped_anvil_top -> chipped_steel_anvil_top
+            name = source.replace("anvil", f"{material}_anvil")
+            top = rim(ramp(jar.texture(f"block/{source}"), anvil["ramp"]), *anvil["rim"])
+            top.save(TEXTURES / f"block/{name}.png")
     (TEXTURES / "mob_effect").mkdir(exist_ok=True)
     radiation_icon().save(TEXTURES / "mob_effect/radiation.png")
 
-    print(f"Wrote {count + 2} block textures, 3 item textures, the radiation icon and hearts and the armor icons")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts and the armor icons")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
+import de.thedon.oresandtools.block.custom.EnderiteAnvilBlock;
+import de.thedon.oresandtools.block.custom.ModAnvilBlock;
+import net.minecraft.world.level.material.PushReaction;
 
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(OresAndToolsMod.MOD_ID);
@@ -35,6 +38,12 @@ public class ModBlocks {
     public static final DeferredBlock<Block> RAW_URANIUM_BLOCK = registerBlock("raw_uranium_block", properties -> new Block(properties.strength(5f, 6f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_LIGHT_GREEN)));
     public static final DeferredBlock<Block> ENDERITE_BLOCK = registerBlock("enderite_block", properties -> new Block(properties.strength(80f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK)));
     public static final DeferredBlock<Block> ENDERITE_CHEST = registerBlock("enderite_chest", properties -> new EnderiteChestBlock(ModBlockEntities.ENDERITE_CHEST::get, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, properties.strength(25f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_BLACK).sound(SoundType.METAL)));
+
+    /* ANVILS */
+    public static final DeferredBlock<Block> DAMAGED_STEEL_ANVIL = registerBlock("damaged_steel_anvil", properties -> new ModAnvilBlock(0.08f, null, anvilProperties(properties)));
+    public static final DeferredBlock<Block> CHIPPED_STEEL_ANVIL = registerBlock("chipped_steel_anvil", properties -> new ModAnvilBlock(0.08f, DAMAGED_STEEL_ANVIL, anvilProperties(properties)));
+    public static final DeferredBlock<Block> STEEL_ANVIL = registerBlock("steel_anvil", properties -> new ModAnvilBlock(0.08f, CHIPPED_STEEL_ANVIL, anvilProperties(properties)));
+    public static final DeferredBlock<Block> ENDERITE_ANVIL = registerBlock("enderite_anvil", properties -> new EnderiteAnvilBlock(anvilProperties(properties).mapColor(MapColor.COLOR_PURPLE)));
 
     /* ORES */
     public static final DeferredBlock<Block> ENDERITE_ORE = registerBlock("enderite_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 7), properties.strength(3f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.STONE).sound(SoundType.STONE)));
@@ -49,6 +58,12 @@ public class ModBlocks {
     public static final DeferredBlock<Block> QUARTZ_ORE = registerBlock("quartz_ore", properties -> new DropExperienceBlock(UniformInt.of(2, 5), properties.strength(3f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.STONE).sound(SoundType.STONE)));
     public static final DeferredBlock<Block> DEEPSLATE_QUARTZ_ORE = registerBlock("deepslate_quartz_ore", properties -> new DropExperienceBlock(UniformInt.of(2, 5), properties.strength(4.5f, 3f).requiresCorrectToolForDrops().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)));
 
+
+    /** Like vanilla's anvil. */
+    private static BlockBehaviour.Properties anvilProperties(BlockBehaviour.Properties properties) {
+        return properties.strength(5f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.METAL).sound(SoundType.ANVIL)
+                .pushReaction(PushReaction.IMMOVEABLE);
+    }
 
     @SuppressWarnings("SameParameterValue")
     private static ToIntFunction<BlockState> getLightValueLit(int lightValue) {

@@ -24,6 +24,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.stream.Stream;
+import net.minecraft.client.data.models.model.ModelTemplate;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -36,6 +37,10 @@ public class ModModelProvider extends ModelProvider {
         /* BLOCKS */
         blockModels.createTrivialCube(ModBlocks.HARDENED_DIAMOND_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.STEEL_BLOCK.get());
+        createAnvil(blockModels, ModBlocks.STEEL_ANVIL.get(), ModBlocks.STEEL_ANVIL.get());
+        createAnvil(blockModels, ModBlocks.CHIPPED_STEEL_ANVIL.get(), ModBlocks.STEEL_ANVIL.get());
+        createAnvil(blockModels, ModBlocks.DAMAGED_STEEL_ANVIL.get(), ModBlocks.STEEL_ANVIL.get());
+        createAnvil(blockModels, ModBlocks.ENDERITE_ANVIL.get(), ModBlocks.ENDERITE_ANVIL.get());
         blockModels.createTrivialCube(ModBlocks.URANIUM_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.RAW_URANIUM_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.ENDERITE_BLOCK.get());
@@ -196,5 +201,20 @@ public class ModModelProvider extends ModelProvider {
         ItemModel.Unbaked itemmodel$unbaked1 = ItemModelUtils.specialModel(ModelLocationUtils.getModelLocation(shieldItem, "_blocking"), new ObsidianShieldSpecialRenderer.Unbaked());
         itemModels.itemModelOutput.accept(shieldItem, ItemModelUtils.conditional(ShieldSpecialRenderer.DEFAULT_TRANSFORMATION,
                 ItemModelUtils.isUsingItem(), itemmodel$unbaked1, itemmodel$unbaked));
+    }
+
+    /** Vanilla's anvil model, which has one texture for the top of each stage and one for the rest. */
+    private static void createAnvil(BlockModelGenerators blockModels, Block anvil, Block body) {
+        TextureSlot bodySlot = TextureSlot.create("body");
+        ModelTemplate template = ModelTemplates.ANVIL.extend()
+                .requiredTextureSlot(TextureSlot.PARTICLE)
+                .requiredTextureSlot(bodySlot)
+                .build();
+        TextureMapping textures = TextureMapping.top(anvil)
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(body))
+                .put(bodySlot, TextureMapping.getBlockTexture(body));
+        blockModels.blockStateOutput.accept(BlockModelGenerators
+                .createSimpleBlock(anvil, BlockModelGenerators.plainVariant(template.create(anvil, textures, blockModels.modelOutput)))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
     }
 }

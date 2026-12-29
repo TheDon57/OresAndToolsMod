@@ -12,6 +12,7 @@ import net.neoforged.neoforge.network.IContainerFactory;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
+import de.thedon.oresandtools.screen.custom.ModAnvilMenu;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, OresAndToolsMod.MOD_ID);
@@ -19,6 +20,8 @@ public class ModMenuTypes {
     public static final Supplier<MenuType<BackpackMenu>> BACKPACK_MENU = registerMenuType("backpack_menu", BackpackMenu::new);
     public static final Supplier<MenuType<EnderiteChestMenu>> ENDERITE_CHEST_MENU_6x9 = registerMenuType("enderite_chest_menu_6x9", EnderiteChestMenu::menu6x9);
     public static final Supplier<MenuType<EnderiteChestMenu>> ENDERITE_CHEST_MENU_9x12 = registerMenuType("enderite_chest_menu_9x12", EnderiteChestMenu::menu9x12);
+
+    public static final Supplier<MenuType<ModAnvilMenu>> ENDERITE_ANVIL_MENU = registerMenuType("enderite_anvil_menu", ModAnvilMenu::enderite);
 
     private static <T extends AbstractContainerMenu> Supplier<MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory) {
         return MENUS.register(name, () -> IMenuTypeExtension.create(factory));

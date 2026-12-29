@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "body": "oresandtools:block/enderite_anvil",
+    "particle": "oresandtools:block/enderite_anvil",
+    "top": "oresandtools:block/enderite_anvil_top"
+  }
+}

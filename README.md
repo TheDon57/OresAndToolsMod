@@ -39,12 +39,12 @@ The mod has four creative tabs: **OAT Mod**, **OAT Tools**, **OAT Combat** and *
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Material | How you get it | Used for |
 |:-:|---|---|---|
-| <img src="docs/images/icons/steel_chunk.png" width="32" alt="Steel Chunk" title="Steel Chunk"> <img src="docs/images/icons/steel_ingot.png" width="32" alt="Steel Ingot" title="Steel Ingot"> | Steel Chunk / Steel Ingot | Craft chunks from iron and coal, then smelt them in a **blast furnace** | Steel gear, Enderite Ingots, Enderite Chest |
+| <img src="docs/images/icons/steel_chunk.png" width="32" alt="Steel Chunk" title="Steel Chunk"> <img src="docs/images/icons/steel_ingot.png" width="32" alt="Steel Ingot" title="Steel Ingot"> | Steel Chunk / Steel Ingot | Craft chunks from iron and coal, then smelt them in a **blast furnace** | Steel gear and anvil, Enderite Ingots, Enderite Chest |
 | <img src="docs/images/icons/hardened_diamond.png" width="32" alt="Hardened Diamond" title="Hardened Diamond"> | Hardened Diamond | Craft from diamonds and obsidian | Hardened Diamond gear |
 | <img src="docs/images/icons/molten_ingot.png" width="32" alt="Molten Ingot" title="Molten Ingot"> | Molten Ingot | [Heat a Netherite Ingot in lava](#molten-ingot) | Upgrading diamond gear to Molten |
 | <img src="docs/images/icons/obsidian_shard.png" width="32" alt="Obsidian Shard" title="Obsidian Shard"> | Obsidian Shard | Obsidian ore, or break obsidian down in the crafting grid | Obsidian, Crying Obsidian, Dragon's Apple |
 | <img src="docs/images/icons/raw_uranium.png" width="32" alt="Raw Uranium" title="Raw Uranium"> <img src="docs/images/icons/uranium_nugget.png" width="32" alt="Uranium Nugget" title="Uranium Nugget"> <img src="docs/images/icons/uranium_ingot.png" width="32" alt="Uranium Ingot" title="Uranium Ingot"> | Raw Uranium / Uranium Nugget / Uranium Ingot | Uranium ore | Improvised Reactor |
-| <img src="docs/images/icons/enderite_dust.png" width="32" alt="Enderite Dust" title="Enderite Dust"> <img src="docs/images/icons/enderite_ingot.png" width="32" alt="Enderite Ingot" title="Enderite Ingot"> | Enderite Dust / Enderite Ingot | Enderite ore; craft dust with a Steel Ingot | Enderite gear, chest, leather, bow |
+| <img src="docs/images/icons/enderite_dust.png" width="32" alt="Enderite Dust" title="Enderite Dust"> <img src="docs/images/icons/enderite_ingot.png" width="32" alt="Enderite Ingot" title="Enderite Ingot"> | Enderite Dust / Enderite Ingot | Enderite ore; craft dust with a Steel Ingot | Enderite gear, anvil, chest, leather, bow |
 | <img src="docs/images/icons/enderite_leather.png" width="32" alt="Enderite Leather" title="Enderite Leather"> | Enderite Leather | Enderite Dust and leather | Shulker Backpack |
 | <img src="docs/images/icons/enderite_upgrade_smithing_template.png" width="32" alt="Enderite Upgrade" title="Enderite Upgrade"> | Enderite Upgrade Smithing Template | 50 % chance in End City chests | Upgrading netherite gear to Enderite |
 | <img src="docs/images/icons/diamond_shard.png" width="32" alt="Diamond Shard" title="Diamond Shard"> <img src="docs/images/icons/emerald_shard.png" width="32" alt="Emerald Shard" title="Emerald Shard"> | Diamond Shard / Emerald Shard | Nether diamond and emerald ores | 9 shards = 1 gem |
@@ -228,6 +228,18 @@ Besides the ores:
 | <img src="docs/images/icons/uranium_block.png" width="32" alt="Block of Uranium" title="Block of Uranium"> | Block of Uranium | Storage block, can be used for beacons. [Irradiates whatever stands on it](#block-of-uranium) |
 | <img src="docs/images/icons/raw_uranium_block.png" width="32" alt="Block of Raw Uranium" title="Block of Raw Uranium"> | Block of Raw Uranium | Storage block for Raw Uranium, harmless |
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | Enderite Chest | See [Special gear](#special-gear) |
+| <img src="docs/images/icons/steel_anvil.png" width="32" alt="Steel Anvil" title="Steel Anvil"> | Steel Anvil | Lasts longer than an iron anvil, see [Anvils](#anvils) |
+| <img src="docs/images/icons/enderite_anvil.png" width="32" alt="Enderite Anvil" title="Enderite Anvil"> | Enderite Anvil | Never wears out and takes on more expensive work, see [Anvils](#anvils) |
+
+### Anvils
+
+| Anvil | Chance to wear on each use | Average uses | Most expensive work |
+|---|--:|--:|--:|
+| Iron (vanilla) | 12 % | 25 | 39 levels |
+| Steel | 8 % | about 38 | 39 levels |
+| Enderite | none | unlimited | **59 levels** |
+
+A Steel Anvil has a chipped and a damaged stage like vanilla's, and takes less damage from falling. The Enderite Anvil is never damaged, not even by falling. Anything which costs more than the limit is "Too Expensive!", at vanilla anvils that is from 40 levels and at the Enderite Anvil from 60.
 
 ### Block of Uranium
 
@@ -303,6 +315,8 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 | **Shulker Backpack** | Enderite Leather, shulker boxes, Enderite Ingots, eye of ender | <img src="docs/images/recipes/shulker_backpack.png" width="268" alt="Recipe: Shulker Backpack"> |
 | **Enderite Chest** | Steel Ingots, Enderite Ingot, chest | <img src="docs/images/recipes/enderite_chest.png" width="268" alt="Recipe: Enderite Chest"> |
 | **Enderite Chest Upgrade** | Steel Ingots, Enderite Ingot | <img src="docs/images/recipes/enderite_chest_upgrade.png" width="268" alt="Recipe: Enderite Chest Upgrade"> |
+| **Steel Anvil** | Blocks of Steel, Steel Ingots | <img src="docs/images/recipes/steel_anvil.png" width="268" alt="Recipe: Steel Anvil"> |
+| **Enderite Anvil** | Steel Anvil, Enderite Ingots | <img src="docs/images/recipes/enderite_anvil.png" width="268" alt="Recipe: Enderite Anvil"> |
 | **Enderite Bow** | Enderite Ingots, string | <img src="docs/images/recipes/enderite_bow.png" width="268" alt="Recipe: Enderite Bow"> |
 | **Obsidian Shield** | Obsidian, netherite ingot | <img src="docs/images/recipes/obsidian_shield.png" width="268" alt="Recipe: Obsidian Shield"> |
 | **Decorated Obsidian Shield** | Obsidian Shield, any banner (shapeless) | <img src="docs/images/recipes/decorated_shield.png" width="268" alt="Recipe: Decorated Obsidian Shield"> |

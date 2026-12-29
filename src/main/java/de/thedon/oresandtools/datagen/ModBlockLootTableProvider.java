@@ -31,6 +31,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         /* NORMAL BLOCKS */
         dropSelf(ModBlocks.HARDENED_DIAMOND_BLOCK.get());
         dropSelf(ModBlocks.STEEL_BLOCK.get());
+        dropSelf(ModBlocks.STEEL_ANVIL.get());
+        dropSelf(ModBlocks.CHIPPED_STEEL_ANVIL.get());
+        dropSelf(ModBlocks.DAMAGED_STEEL_ANVIL.get());
+        dropSelf(ModBlocks.ENDERITE_ANVIL.get());
         dropSelf(ModBlocks.URANIUM_BLOCK.get());
         dropSelf(ModBlocks.RAW_URANIUM_BLOCK.get());
         dropSelf(ModBlocks.ENDERITE_BLOCK.get());

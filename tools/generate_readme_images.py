@@ -155,6 +155,63 @@ def block_textures(namespace, name):
     return face("up", "top", "end", "all"), face("north", "front", "side", "all"), face("east", "side", "all")
 
 
+def model_data(namespace, name):
+    """The textures and elements of a block model, including its parents'."""
+    textures, elements = {}, None
+    model = f"{namespace}:block/{name}"
+    while model:
+        model_namespace, path = split(model)
+        data = SOURCES.json(f"assets/{model_namespace}/models/{path}.json")
+        if data is None:
+            break
+        for key, value in data.get("textures", {}).items():
+            textures.setdefault(key, value["sprite"] if isinstance(value, dict) else value)
+        elements = elements or data.get("elements")
+        model = data.get("parent")
+    return textures, elements
+
+
+def elements_icon(namespace, name):
+    """A block made of several boxes, like an anvil, the way the inventory shows it."""
+    textures, elements = model_data(namespace, name)
+    size = ICON * 4
+    unit = 0.625 * size / 16
+    cos45, sin30, cos30 = math.sqrt(0.5), 0.5, math.sqrt(3) / 2
+    # How far one pixel of the model moves on screen along x, along z and downwards
+    along_x = (unit * cos45, unit * cos45 * sin30)
+    along_z = (unit * cos45, -unit * cos45 * sin30)
+    down = (0, unit * cos30)
+    left_edge = (size - 32 * unit * cos45) / 2
+    top_edge = (size - 16 * unit * cos30 - 32 * unit * cos45 * sin30) / 2 + 16 * unit * cos45 * sin30
+
+    def point(x, y, z):
+        return tuple((left_edge, top_edge)[i] + x * along_x[i] + z * along_z[i] + (16 - y) * down[i] for i in range(2))
+
+    def edge(vector, length):
+        return (vector[0] * length, vector[1] * length)
+
+    def texture(face):
+        image = SOURCES.frame(textures[face["texture"][1:]])
+        u0, v0, u1, v1 = face["uv"]
+        part = image.crop((min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1)))
+        if u0 > u1:
+            part = part.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if v0 > v1:
+            part = part.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        return part.rotate(-face.get("rotation", 0), expand=True)
+
+    canvas = Image.new("RGBA", (size, size))
+    for element in sorted(elements, key=lambda e: e["from"][1]):
+        (x0, y0, z0), (x1, y1, z1) = element["from"], element["to"]
+        faces = element["faces"]
+        if "up" in faces:
+            parallelogram(canvas, texture(faces["up"]).transpose(Image.Transpose.TRANSPOSE),
+                          point(x0, y1, z0), edge(along_z, z1 - z0), edge(along_x, x1 - x0))
+        parallelogram(canvas, shade(texture(faces["north"]), 0.8), point(x0, y1, z0), edge(along_x, x1 - x0), edge(down, y1 - y0))
+        parallelogram(canvas, shade(texture(faces["east"]), 0.6), point(x1, y1, z0), edge(along_z, z1 - z0), edge(down, y1 - y0))
+    return canvas.resize((ICON, ICON), Image.Resampling.BOX)
+
+
 def cuboid_faces(texture, u, v, width, height, depth):
     """The top, front and side of an entity model cuboid."""
     return (texture.crop((u + depth, v, u + depth + width, v + depth)),
@@ -235,6 +292,8 @@ def icon(item):
         result = chest_icon(SOURCES.texture("minecraft:entity/chest/normal"))
     elif item == "minecraft:shulker_box":
         result = shulker_icon(SOURCES.texture("minecraft:entity/shulker/shulker"))
+    elif name.endswith("_anvil"):
+        result = elements_icon(namespace, name)
     elif item == f"{MOD}:obsidian_shield":
         result = shield_front()
     elif item == "minecraft:red_banner":
@@ -436,6 +495,8 @@ def draw_recipes():
     single("hardened_diamond", "hardened_diamond_shaped")
     single("enderite_ingot", "enderite_ingot_2")
     single("enderite_leather", "enderite_leather")
+    single("steel_anvil", "steel_anvil")
+    single("enderite_anvil", "enderite_anvil")
     single("obsidian_shards", "obsidian_shard")
     single("template_copy", "enderite_upgrade_smithing_template")
     single("compact", "steel_block", "hardened_diamond_block", "enderite_block", "uranium_ingot_from_nuggets",

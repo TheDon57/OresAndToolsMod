@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "oresandtools:block/chipped_steel_anvil",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "oresandtools:block/chipped_steel_anvil",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "oresandtools:block/chipped_steel_anvil"
+    },
+    "facing=west": {
+      "model": "oresandtools:block/chipped_steel_anvil",
+      "y": 90
+    }
+  }
+}

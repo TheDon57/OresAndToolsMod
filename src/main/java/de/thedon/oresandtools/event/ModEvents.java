@@ -46,6 +46,8 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.*;
+import net.neoforged.neoforge.event.entity.player.AnvilCraftEvent;
+import de.thedon.oresandtools.screen.custom.ModAnvilMenu;
 
 public class ModEvents {
     @EventBusSubscriber(modid = OresAndToolsMod.MOD_ID)
@@ -72,6 +74,13 @@ public class ModEvents {
                     serverPlayer.gameMode.destroyBlock(pos);
                     HARVESTED_BLOCKS.remove(pos);
                 }
+            }
+        }
+
+        @SubscribeEvent
+        public static void onAnvilUsed(AnvilCraftEvent.Post event) {
+            if (event.getMenu() instanceof ModAnvilMenu menu) {
+                menu.wear(event.getEntity());
             }
         }
 

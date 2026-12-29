@@ -70,6 +70,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SOS")
                 .unlockedBy(getHasMaterials(ModItems.HARDENED_DIAMOND.get()), has(ModTags.Items.HARDENED_DIAMOND_MATERIALS))
                 .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.HARDENED_DIAMOND.get()) + "_shaped")));
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.STEEL_ANVIL.get())
+                .define('B', ModBlocks.STEEL_BLOCK.get())
+                .define('I', ModItems.STEEL_INGOT.get())
+                .pattern("BBB")
+                .pattern(" I ")
+                .pattern("III")
+                .unlockedBy(getHasMaterials(ModBlocks.STEEL_ANVIL.get()), has(ModBlocks.STEEL_BLOCK.get()))
+                .save(output);
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.ENDERITE_ANVIL.get())
+                .define('E', ModItems.ENDERITE_INGOT.get())
+                .define('A', ModBlocks.STEEL_ANVIL.get())
+                .pattern(" E ")
+                .pattern("EAE")
+                .pattern(" E ")
+                .unlockedBy(getHasMaterials(ModBlocks.ENDERITE_ANVIL.get()), has(ModBlocks.STEEL_ANVIL.get()))
+                .save(output);
         shaped(RecipeCategory.MISC, ModItems.IMPROVISED_REACTOR.get())
                 .define('C', ItemTags.COALS)
                 .define('U', ModItems.URANIUM_INGOT.get())

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "body": "oresandtools:block/steel_anvil",
+    "particle": "oresandtools:block/steel_anvil",
+    "top": "oresandtools:block/damaged_steel_anvil_top"
+  }
+}
