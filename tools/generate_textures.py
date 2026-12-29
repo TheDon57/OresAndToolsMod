@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard and radiation textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation and armor bar textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -168,6 +168,24 @@ def radiation_heart(jar, variant):
     return result
 
 
+# Vanilla's iron armor icon colours and the diamond ones that replace them; the outline stays
+DIAMOND_ARMOR = {
+    (230, 231, 242, 255): (213, 255, 246, 255),
+    (184, 185, 196, 255): (74, 237, 217, 255),
+    (105, 106, 112, 255): (28, 145, 154, 255),
+}
+
+
+def diamond_armor(jar, variant):
+    sprite = jar.texture(f"gui/sprites/hud/armor_{variant}")
+    result = sprite.copy()
+    result.putdata([DIAMOND_ARMOR.get(p, p) for p in sprite.get_flattened_data()])
+    if variant == "half":
+        # Drawn over a full iron icon, which has to show where vanilla's half icon is empty
+        result.paste((0, 0, 0, 0), (5, 0, 9, 9))
+    return result
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -213,10 +231,12 @@ def main():
     for variant in ["full", "half", "hardcore_full", "hardcore_half"]:
         for name in [variant, f"{variant}_blinking"]:
             radiation_heart(jar, name).save(hearts / f"radiation_{name}.png")
+    for variant in ["full", "half"]:
+        diamond_armor(jar, variant).save(TEXTURES / f"gui/sprites/hud/armor_diamond_{variant}.png")
     (TEXTURES / "mob_effect").mkdir(exist_ok=True)
     radiation_icon().save(TEXTURES / "mob_effect/radiation.png")
 
-    print(f"Wrote {count + 2} block textures, 3 item textures, the radiation icon and hearts")
+    print(f"Wrote {count + 2} block textures, 3 item textures, the radiation icon and hearts and the armor icons")
 
 
 if __name__ == "__main__":

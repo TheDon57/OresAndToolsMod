@@ -1,6 +1,8 @@
 package de.thedon.oresandtools;
 
+import de.thedon.oresandtools.render.ArmorOverlayLayer;
 import net.neoforged.neoforge.client.event.PlayerHeartTypeEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import de.thedon.oresandtools.render.RadiationHeartType;
 import de.thedon.oresandtools.effect.ModEffects;
 import de.thedon.oresandtools.item.fuel.ModFuels;
@@ -30,6 +32,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -85,6 +88,11 @@ public class OresAndToolsMod {
             if (event.getEntity().hasEffect(ModEffects.RADIATION)) {
                 event.setType(RadiationHeartType.PROXY.getValue());
             }
+        }
+
+        @SubscribeEvent
+        public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
+            event.wrapLayer(VanillaGuiLayers.ARMOR_LEVEL, ArmorOverlayLayer::new);
         }
 
         @SubscribeEvent

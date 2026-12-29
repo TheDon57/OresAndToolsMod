@@ -193,6 +193,8 @@ Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the 
 
 Molten and Enderite armor don't burn in lava.
 
+The vanilla armor bar ends at 20 points. Every point above that turns the bar diamond-colored from the left, so with a full Enderite set the first two and a half icons are diamond.
+
 ### Set bonuses
 
 Wear all four pieces to get the bonus. Both can be turned off in the config.
