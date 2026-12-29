@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.event;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -165,6 +167,7 @@ public class ModEvents {
             }
 
             float experience = 0;
+            boolean smelted = false;
             for (ItemEntity drop : List.copyOf(event.getDrops())) {
                 SingleRecipeInput input = new SingleRecipeInput(drop.getItem());
                 var recipe = level.recipeAccess().getRecipeFor(RecipeType.SMELTING, input, level);
@@ -180,6 +183,12 @@ public class ModEvents {
                 int inputCount = drop.getItem().getCount();
                 experience += recipe.get().value().experience() * inputCount;
                 setDrop(event, drop, result, result.getCount() * inputCount);
+                smelted = true;
+            }
+
+            if (smelted) {
+                Vec3 center = Vec3.atCenterOf(event.getPos());
+                level.sendParticles(ParticleTypes.FLAME, center.x, center.y, center.z, 8, 0.25, 0.25, 0.25, 0.02);
             }
 
             // Like a furnace: the fraction is the chance for one more point
