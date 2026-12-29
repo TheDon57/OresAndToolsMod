@@ -154,10 +154,10 @@ Every set has a **shovel, pickaxe, axe, hoe, hammer and sword**.
 |---|--:|--:|--:|--:|---|---|
 | Steel | 500 | 6.5 | 2.5 | 12 | Iron | Steel Ingot |
 | Emerald | 991 | 9 | 3 | 12 | Diamond | Emerald |
-| Molten | 1851 | 10 | 5 | 15 | Diamond | Diamond tool + Molten Ingot |
-| Hardened Diamond | 2241 | 8 | 3 | 10 | Diamond | Hardened Diamond |
+| Molten | 1422 | 10 | 5 | 15 | Diamond | Diamond tool + Molten Ingot |
+| Hardened Diamond | 2500 | 8.5 | 3.5 | 10 | Diamond | Hardened Diamond |
 | Obsidian | 3121 | 6 | 2 | 8 | Iron | Obsidian |
-| Enderite | 4081 | 11 | 5 | 20 | Diamond | Netherite tool + Enderite Ingot |
+| Enderite | 4081 | 11 | 6 | 20 | Diamond | Netherite tool + Enderite Ingot |
 
 ### Hammers
 
@@ -186,9 +186,9 @@ Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the 
 |---|:-:|--:|--:|--:|--:|--:|
 | Steel | 3 / 7 / 5 / 2 | 17 | 0 | – | 320 | 9 |
 | Emerald | 3 / 8 / 6 / 3 | 20 | 2 | – | 448 | 12 |
-| Molten | 3 / 8 / 6 / 3 | 20 | 3 | – | 560 | 15 |
-| Hardened Diamond | 3 / 8 / 6 / 3 | 20 | 2 | 10 % | 624 | 10 |
-| Obsidian | 3 / 7 / 6 / 3 | 19 | 3 | 50 % | 688 | 9 |
+| Molten | 3 / 8 / 6 / 3 | 20 | 3 | – | 528 | 15 |
+| Hardened Diamond | 3 / 8 / 6 / 3 | 20 | 2.5 | 10 % | 672 | 10 |
+| Obsidian | 3 / 7 / 6 / 3 | 19 | 2 | 15 % | 688 | 9 |
 | Enderite | 4 / 10 / 7 / 4 | 25 | 3 | 20 % | 800 | 20 |
 
 Molten and Enderite armor don't burn in lava.
@@ -244,7 +244,7 @@ Animated pictures cycle through the materials or items which use the same recipe
 | **2 Steel Chunks** | Raw iron, coal or charcoal | <img src="docs/images/recipes/steel_chunk_from_raw_iron.gif" width="268" alt="Recipe: 2 Steel Chunks"> |
 | **Steel Chunk** | Iron nuggets, coal or charcoal | <img src="docs/images/recipes/steel_chunk_from_nuggets.gif" width="268" alt="Recipe: Steel Chunk"> |
 | **Steel Ingot** | Steel Chunk<br>**Blast furnace only** | <img src="docs/images/recipes/steel_ingot.png" width="196" alt="Recipe: Steel Ingot"> |
-| **Hardened Diamond** | Obsidian, diamonds | <img src="docs/images/recipes/hardened_diamond.png" width="268" alt="Recipe: Hardened Diamond"> |
+| **Hardened Diamond** | 1 diamond, 4 obsidian, 4 diamond shards | <img src="docs/images/recipes/hardened_diamond.png" width="268" alt="Recipe: Hardened Diamond"> |
 | **Enderite Ingot** | Enderite Dust, Steel Ingot | <img src="docs/images/recipes/enderite_ingot.png" width="268" alt="Recipe: Enderite Ingot"> |
 | **Enderite Leather** | Enderite Dust, leather | <img src="docs/images/recipes/enderite_leather.png" width="268" alt="Recipe: Enderite Leather"> |
 | **Uranium Ingot** | Raw Uranium<br>Furnace or blast furnace | <img src="docs/images/recipes/uranium_ingot.png" width="196" alt="Recipe: Uranium Ingot"> |

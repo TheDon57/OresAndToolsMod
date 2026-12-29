@@ -1,4 +1,4 @@
-// 26.3	2026-12-29T21:50:52.851699953	Registries for Ores and Tools reloadable registries
+// 26.3	2026-12-29T23:07:38.979872647	Registries for Ores and Tools reloadable registries
 d78a76d89acfcd9997a4655d6628ecdaeec1b050 data/minecraft/advancement/recipes/building_blocks/crying_obsidian.json
 547d351a2a7fe4659a9577f8c18226220bc83bbd data/minecraft/advancement/recipes/combat/enderite_boots_smithing.json
 88b5644207fe3aaf397901871bf1588d23f2cc1b data/minecraft/advancement/recipes/combat/enderite_chestplate_smithing.json
@@ -739,7 +739,7 @@ c40e2eb7b73fb5e3ffcdfa5be065c72107e80175 data/oresandtools/recipe/hardened_diamo
 ac4e978f349c002e69389c0d183498b8b5a2a221 data/oresandtools/recipe/hardened_diamond_hoe.json
 637fa1f3a23dd21365ac9c45ce613c2aefb4356e data/oresandtools/recipe/hardened_diamond_leggings.json
 61eb738f9ff76b2ffb4462db59521cfd49f964d8 data/oresandtools/recipe/hardened_diamond_pickaxe.json
-63f3d208ede5011040a2f01125ad067e16ffb9b9 data/oresandtools/recipe/hardened_diamond_shaped.json
+d3306e7a2f8176a05cb611b94a0488a76b442b2d data/oresandtools/recipe/hardened_diamond_shaped.json
 91b6acfb0aac85f2d89d6ccebe66207ce3348130 data/oresandtools/recipe/hardened_diamond_shovel.json
 5a1e2550e4c87391ac79ec1fde664be94f7a4f89 data/oresandtools/recipe/hardened_diamond_sword.json
 a651722d1fc5b3608790bc92f56fe3021ccb54f1 data/oresandtools/recipe/improvised_reactor.json

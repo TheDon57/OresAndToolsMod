@@ -64,9 +64,10 @@ public class ModRecipeProvider extends RecipeProvider {
         shaped(RecipeCategory.MISC, ModItems.HARDENED_DIAMOND.get())
                 .define('O', Blocks.OBSIDIAN)
                 .define('D', Items.DIAMOND)
+                .define('S', ModItems.DIAMOND_SHARD.get())
+                .pattern("SOS")
                 .pattern("ODO")
-                .pattern("DOD")
-                .pattern("ODO")
+                .pattern("SOS")
                 .unlockedBy(getHasMaterials(ModItems.HARDENED_DIAMOND.get()), has(ModTags.Items.HARDENED_DIAMOND_MATERIALS))
                 .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(ModItems.HARDENED_DIAMOND.get()) + "_shaped")));
         shaped(RecipeCategory.MISC, ModItems.IMPROVISED_REACTOR.get())

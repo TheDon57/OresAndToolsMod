@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "D": "minecraft:diamond",
-    "O": "minecraft:obsidian"
+    "O": "minecraft:obsidian",
+    "S": "oresandtools:diamond_shard"
   },
   "pattern": [
+    "SOS",
     "ODO",
-    "DOD",
-    "ODO"
+    "SOS"
   ],
   "result": {
     "id": "oresandtools:hardened_diamond"
