@@ -36,17 +36,17 @@ The mod has four creative tabs: **OAT Mod**, **OAT Tools**, **OAT Combat** and *
 
 ## New materials
 
-| Material | How you get it | Used for |
-|---|---|---|
-| Steel Chunk / Steel Ingot | Craft chunks from iron and coal, then smelt them in a **blast furnace** | Steel gear, Enderite Ingots, Enderite Chest |
-| Hardened Diamond | Craft from diamonds and obsidian | Hardened Diamond gear |
-| Molten Ingot | [Heat a Netherite Ingot in lava](#molten-ingot) | Upgrading diamond gear to Molten |
-| Obsidian Shard | Obsidian ore, or break obsidian down in the crafting grid | Obsidian, Crying Obsidian, Dragon's Apple |
-| Raw Uranium / Uranium Nugget / Uranium Ingot | Uranium ore | Improvised Reactor |
-| Enderite Dust / Enderite Ingot | Enderite ore; craft dust with a Steel Ingot | Enderite gear, chest, leather, bow |
-| Enderite Leather | Enderite Dust and leather | Shulker Backpack |
-| Enderite Upgrade Smithing Template | 50 % chance in End City chests | Upgrading netherite gear to Enderite |
-| Diamond Shard / Emerald Shard | Nether diamond and emerald ores | 9 shards = 1 gem |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Material | How you get it | Used for |
+|:-:|---|---|---|
+| <img src="docs/images/icons/steel_chunk.png" width="32" alt="Steel Chunk" title="Steel Chunk"> <img src="docs/images/icons/steel_ingot.png" width="32" alt="Steel Ingot" title="Steel Ingot"> | Steel Chunk / Steel Ingot | Craft chunks from iron and coal, then smelt them in a **blast furnace** | Steel gear, Enderite Ingots, Enderite Chest |
+| <img src="docs/images/icons/hardened_diamond.png" width="32" alt="Hardened Diamond" title="Hardened Diamond"> | Hardened Diamond | Craft from diamonds and obsidian | Hardened Diamond gear |
+| <img src="docs/images/icons/molten_ingot.png" width="32" alt="Molten Ingot" title="Molten Ingot"> | Molten Ingot | [Heat a Netherite Ingot in lava](#molten-ingot) | Upgrading diamond gear to Molten |
+| <img src="docs/images/icons/obsidian_shard.png" width="32" alt="Obsidian Shard" title="Obsidian Shard"> | Obsidian Shard | Obsidian ore, or break obsidian down in the crafting grid | Obsidian, Crying Obsidian, Dragon's Apple |
+| <img src="docs/images/icons/raw_uranium.png" width="32" alt="Raw Uranium" title="Raw Uranium"> <img src="docs/images/icons/uranium_nugget.png" width="32" alt="Uranium Nugget" title="Uranium Nugget"> <img src="docs/images/icons/uranium_ingot.png" width="32" alt="Uranium Ingot" title="Uranium Ingot"> | Raw Uranium / Uranium Nugget / Uranium Ingot | Uranium ore | Improvised Reactor |
+| <img src="docs/images/icons/enderite_dust.png" width="32" alt="Enderite Dust" title="Enderite Dust"> <img src="docs/images/icons/enderite_ingot.png" width="32" alt="Enderite Ingot" title="Enderite Ingot"> | Enderite Dust / Enderite Ingot | Enderite ore; craft dust with a Steel Ingot | Enderite gear, chest, leather, bow |
+| <img src="docs/images/icons/enderite_leather.png" width="32" alt="Enderite Leather" title="Enderite Leather"> | Enderite Leather | Enderite Dust and leather | Shulker Backpack |
+| <img src="docs/images/icons/enderite_upgrade_smithing_template.png" width="32" alt="Enderite Upgrade" title="Enderite Upgrade"> | Enderite Upgrade Smithing Template | 50 % chance in End City chests | Upgrading netherite gear to Enderite |
+| <img src="docs/images/icons/diamond_shard.png" width="32" alt="Diamond Shard" title="Diamond Shard"> <img src="docs/images/icons/emerald_shard.png" width="32" alt="Emerald Shard" title="Emerald Shard"> | Diamond Shard / Emerald Shard | Nether diamond and emerald ores | 9 shards = 1 gem |
 
 > **Careful with uranium:** holding a **Uranium Ingot** in your main hand damages you (1½ hearts about every 5 seconds by default).
 
@@ -56,29 +56,35 @@ The mod adds ores for **new minerals** and puts **existing minerals into more ki
 
 ### New minerals
 
-| Ore | Drops |
-|---|---|
-| Obsidian Ore | 1–5 Obsidian Shards (Fortune applies) |
-| Uranium Ore | Raw Uranium |
-| Enderite Ore | Enderite Dust |
-| Experience Ore | 12–20 experience and the block it sits in (cobblestone for stone, and so on). It glows when you touch it. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Ore | Drops |
+|:-:|---|---|
+| <img src="docs/images/icons/obsidian_ore.png" width="32" alt="Obsidian Ore" title="Obsidian Ore"> <img src="docs/images/icons/deepslate_obsidian_ore.png" width="32" alt="Deepslate Obsidian Ore" title="Deepslate Obsidian Ore"> | Obsidian Ore | 1–5 Obsidian Shards (Fortune applies) |
+| <img src="docs/images/icons/uranium_ore.png" width="32" alt="Uranium Ore" title="Uranium Ore"> <img src="docs/images/icons/deepslate_uranium_ore.png" width="32" alt="Deepslate Uranium Ore" title="Deepslate Uranium Ore"> | Uranium Ore | Raw Uranium |
+| <img src="docs/images/icons/enderite_ore.png" width="32" alt="Enderite Ore" title="Enderite Ore"> <img src="docs/images/icons/deepslate_enderite_ore.png" width="32" alt="Deepslate Enderite Ore" title="Deepslate Enderite Ore"> | Enderite Ore | Enderite Dust |
+| <img src="docs/images/icons/xp_ore.png" width="32" alt="Experience Ore" title="Experience Ore"> <img src="docs/images/icons/deepslate_xp_ore.png" width="32" alt="Deepslate Experience Ore" title="Deepslate Experience Ore"> | Experience Ore | 12–20 experience and the block it sits in (cobblestone for stone, and so on). It glows when you touch it. |
 
 ### Where they generate
 
-✔ = added by this mod, V = vanilla ore
+Each picture is an ore added by this mod, **V** marks a vanilla ore. Hover over a picture to see its name.
 
-| Block | Coal, Iron, Copper, Redstone, Lapis, Diamond, Emerald | Gold | Quartz | Obsidian | Uranium | Experience | Enderite |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Overworld** | | | | | | | |
-| Stone, Deepslate | V | V | | ✔ | ✔ | ✔ | ✔ |
-| Granite, Diorite, Andesite, Tuff | ✔ | ✔ | | ✔ | ✔ | ✔ | ✔ |
-| Dripstone | ✔ | ✔ | | ✔ | ✔ | ✔ | ✔ |
-| Sulfur, Cinnabar | ✔ | ✔ | | ✔ | ✔ | ✔ | ✔ |
-| **Nether** | | | | | | | |
-| Netherrack | ✔ | V | V | ✔ | ✔ | ✔ | ✔ |
-| Basalt, Blackstone | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| **End** | | | | | | | |
-| End Stone | Diamond, Emerald only | ✔ | | ✔ | | | ✔ |
+| Block | <img src="docs/images/icons/coal.png" width="24" alt="Coal" title="Coal"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/iron_ingot.png" width="24" alt="Iron" title="Iron"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/copper_ingot.png" width="24" alt="Copper" title="Copper"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/gold_ingot.png" width="24" alt="Gold" title="Gold"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/redstone.png" width="24" alt="Redstone" title="Redstone"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/lapis_lazuli.png" width="24" alt="Lapis" title="Lapis"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/diamond.png" width="24" alt="Diamond" title="Diamond"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/emerald.png" width="24" alt="Emerald" title="Emerald"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/quartz.png" width="24" alt="Quartz" title="Quartz"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/obsidian_shard.png" width="24" alt="Obsidian" title="Obsidian"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/raw_uranium.png" width="24" alt="Uranium" title="Uranium"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | XP<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/images/icons/enderite_dust.png" width="24" alt="Enderite" title="Enderite"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **Overworld** |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| <img src="docs/images/icons/stone.png" width="20" alt="Stone" title="Stone"><br>Stone | V | V | V | V | V | V | V | V |  | <img src="docs/images/icons/obsidian_ore.png" width="24" alt="Obsidian Ore" title="Obsidian Ore"> | <img src="docs/images/icons/uranium_ore.png" width="24" alt="Uranium Ore" title="Uranium Ore"> | <img src="docs/images/icons/xp_ore.png" width="24" alt="Experience Ore" title="Experience Ore"> | <img src="docs/images/icons/enderite_ore.png" width="24" alt="Enderite Ore" title="Enderite Ore"> |
+| <img src="docs/images/icons/deepslate.png" width="20" alt="Deepslate" title="Deepslate"><br>Deepslate | V | V | V | V | V | V | V | V |  | <img src="docs/images/icons/deepslate_obsidian_ore.png" width="24" alt="Deepslate Obsidian Ore" title="Deepslate Obsidian Ore"> | <img src="docs/images/icons/deepslate_uranium_ore.png" width="24" alt="Deepslate Uranium Ore" title="Deepslate Uranium Ore"> | <img src="docs/images/icons/deepslate_xp_ore.png" width="24" alt="Deepslate Experience Ore" title="Deepslate Experience Ore"> | <img src="docs/images/icons/deepslate_enderite_ore.png" width="24" alt="Deepslate Enderite Ore" title="Deepslate Enderite Ore"> |
+| <img src="docs/images/icons/granite.png" width="20" alt="Granite" title="Granite"><br>Granite | <img src="docs/images/icons/granite_coal_ore.png" width="24" alt="Granite Coal Ore" title="Granite Coal Ore"> | <img src="docs/images/icons/granite_iron_ore.png" width="24" alt="Granite Iron Ore" title="Granite Iron Ore"> | <img src="docs/images/icons/granite_copper_ore.png" width="24" alt="Granite Copper Ore" title="Granite Copper Ore"> | <img src="docs/images/icons/granite_gold_ore.png" width="24" alt="Granite Gold Ore" title="Granite Gold Ore"> | <img src="docs/images/icons/granite_redstone_ore.png" width="24" alt="Granite Redstone Ore" title="Granite Redstone Ore"> | <img src="docs/images/icons/granite_lapis_ore.png" width="24" alt="Granite Lapis Ore" title="Granite Lapis Ore"> | <img src="docs/images/icons/granite_diamond_ore.png" width="24" alt="Granite Diamond Ore" title="Granite Diamond Ore"> | <img src="docs/images/icons/granite_emerald_ore.png" width="24" alt="Granite Emerald Ore" title="Granite Emerald Ore"> |  | <img src="docs/images/icons/granite_obsidian_ore.png" width="24" alt="Granite Obsidian Ore" title="Granite Obsidian Ore"> | <img src="docs/images/icons/granite_uranium_ore.png" width="24" alt="Granite Uranium Ore" title="Granite Uranium Ore"> | <img src="docs/images/icons/granite_xp_ore.png" width="24" alt="Granite Experience Ore" title="Granite Experience Ore"> | <img src="docs/images/icons/granite_enderite_ore.png" width="24" alt="Granite Enderite Ore" title="Granite Enderite Ore"> |
+| <img src="docs/images/icons/diorite.png" width="20" alt="Diorite" title="Diorite"><br>Diorite | <img src="docs/images/icons/diorite_coal_ore.png" width="24" alt="Diorite Coal Ore" title="Diorite Coal Ore"> | <img src="docs/images/icons/diorite_iron_ore.png" width="24" alt="Diorite Iron Ore" title="Diorite Iron Ore"> | <img src="docs/images/icons/diorite_copper_ore.png" width="24" alt="Diorite Copper Ore" title="Diorite Copper Ore"> | <img src="docs/images/icons/diorite_gold_ore.png" width="24" alt="Diorite Gold Ore" title="Diorite Gold Ore"> | <img src="docs/images/icons/diorite_redstone_ore.png" width="24" alt="Diorite Redstone Ore" title="Diorite Redstone Ore"> | <img src="docs/images/icons/diorite_lapis_ore.png" width="24" alt="Diorite Lapis Ore" title="Diorite Lapis Ore"> | <img src="docs/images/icons/diorite_diamond_ore.png" width="24" alt="Diorite Diamond Ore" title="Diorite Diamond Ore"> | <img src="docs/images/icons/diorite_emerald_ore.png" width="24" alt="Diorite Emerald Ore" title="Diorite Emerald Ore"> |  | <img src="docs/images/icons/diorite_obsidian_ore.png" width="24" alt="Diorite Obsidian Ore" title="Diorite Obsidian Ore"> | <img src="docs/images/icons/diorite_uranium_ore.png" width="24" alt="Diorite Uranium Ore" title="Diorite Uranium Ore"> | <img src="docs/images/icons/diorite_xp_ore.png" width="24" alt="Diorite Experience Ore" title="Diorite Experience Ore"> | <img src="docs/images/icons/diorite_enderite_ore.png" width="24" alt="Diorite Enderite Ore" title="Diorite Enderite Ore"> |
+| <img src="docs/images/icons/andesite.png" width="20" alt="Andesite" title="Andesite"><br>Andesite | <img src="docs/images/icons/andesite_coal_ore.png" width="24" alt="Andesite Coal Ore" title="Andesite Coal Ore"> | <img src="docs/images/icons/andesite_iron_ore.png" width="24" alt="Andesite Iron Ore" title="Andesite Iron Ore"> | <img src="docs/images/icons/andesite_copper_ore.png" width="24" alt="Andesite Copper Ore" title="Andesite Copper Ore"> | <img src="docs/images/icons/andesite_gold_ore.png" width="24" alt="Andesite Gold Ore" title="Andesite Gold Ore"> | <img src="docs/images/icons/andesite_redstone_ore.png" width="24" alt="Andesite Redstone Ore" title="Andesite Redstone Ore"> | <img src="docs/images/icons/andesite_lapis_ore.png" width="24" alt="Andesite Lapis Ore" title="Andesite Lapis Ore"> | <img src="docs/images/icons/andesite_diamond_ore.png" width="24" alt="Andesite Diamond Ore" title="Andesite Diamond Ore"> | <img src="docs/images/icons/andesite_emerald_ore.png" width="24" alt="Andesite Emerald Ore" title="Andesite Emerald Ore"> |  | <img src="docs/images/icons/andesite_obsidian_ore.png" width="24" alt="Andesite Obsidian Ore" title="Andesite Obsidian Ore"> | <img src="docs/images/icons/andesite_uranium_ore.png" width="24" alt="Andesite Uranium Ore" title="Andesite Uranium Ore"> | <img src="docs/images/icons/andesite_xp_ore.png" width="24" alt="Andesite Experience Ore" title="Andesite Experience Ore"> | <img src="docs/images/icons/andesite_enderite_ore.png" width="24" alt="Andesite Enderite Ore" title="Andesite Enderite Ore"> |
+| <img src="docs/images/icons/tuff.png" width="20" alt="Tuff" title="Tuff"><br>Tuff | <img src="docs/images/icons/tuff_coal_ore.png" width="24" alt="Tuff Coal Ore" title="Tuff Coal Ore"> | <img src="docs/images/icons/tuff_iron_ore.png" width="24" alt="Tuff Iron Ore" title="Tuff Iron Ore"> | <img src="docs/images/icons/tuff_copper_ore.png" width="24" alt="Tuff Copper Ore" title="Tuff Copper Ore"> | <img src="docs/images/icons/tuff_gold_ore.png" width="24" alt="Tuff Gold Ore" title="Tuff Gold Ore"> | <img src="docs/images/icons/tuff_redstone_ore.png" width="24" alt="Tuff Redstone Ore" title="Tuff Redstone Ore"> | <img src="docs/images/icons/tuff_lapis_ore.png" width="24" alt="Tuff Lapis Ore" title="Tuff Lapis Ore"> | <img src="docs/images/icons/tuff_diamond_ore.png" width="24" alt="Tuff Diamond Ore" title="Tuff Diamond Ore"> | <img src="docs/images/icons/tuff_emerald_ore.png" width="24" alt="Tuff Emerald Ore" title="Tuff Emerald Ore"> |  | <img src="docs/images/icons/tuff_obsidian_ore.png" width="24" alt="Tuff Obsidian Ore" title="Tuff Obsidian Ore"> | <img src="docs/images/icons/tuff_uranium_ore.png" width="24" alt="Tuff Uranium Ore" title="Tuff Uranium Ore"> | <img src="docs/images/icons/tuff_xp_ore.png" width="24" alt="Tuff Experience Ore" title="Tuff Experience Ore"> | <img src="docs/images/icons/tuff_enderite_ore.png" width="24" alt="Tuff Enderite Ore" title="Tuff Enderite Ore"> |
+| <img src="docs/images/icons/dripstone_block.png" width="20" alt="Dripstone" title="Dripstone"><br>Dripstone | <img src="docs/images/icons/dripstone_coal_ore.png" width="24" alt="Dripstone Coal Ore" title="Dripstone Coal Ore"> | <img src="docs/images/icons/dripstone_iron_ore.png" width="24" alt="Dripstone Iron Ore" title="Dripstone Iron Ore"> | <img src="docs/images/icons/dripstone_copper_ore.png" width="24" alt="Dripstone Copper Ore" title="Dripstone Copper Ore"> | <img src="docs/images/icons/dripstone_gold_ore.png" width="24" alt="Dripstone Gold Ore" title="Dripstone Gold Ore"> | <img src="docs/images/icons/dripstone_redstone_ore.png" width="24" alt="Dripstone Redstone Ore" title="Dripstone Redstone Ore"> | <img src="docs/images/icons/dripstone_lapis_ore.png" width="24" alt="Dripstone Lapis Ore" title="Dripstone Lapis Ore"> | <img src="docs/images/icons/dripstone_diamond_ore.png" width="24" alt="Dripstone Diamond Ore" title="Dripstone Diamond Ore"> | <img src="docs/images/icons/dripstone_emerald_ore.png" width="24" alt="Dripstone Emerald Ore" title="Dripstone Emerald Ore"> |  | <img src="docs/images/icons/dripstone_obsidian_ore.png" width="24" alt="Dripstone Obsidian Ore" title="Dripstone Obsidian Ore"> | <img src="docs/images/icons/dripstone_uranium_ore.png" width="24" alt="Dripstone Uranium Ore" title="Dripstone Uranium Ore"> | <img src="docs/images/icons/dripstone_xp_ore.png" width="24" alt="Dripstone Experience Ore" title="Dripstone Experience Ore"> | <img src="docs/images/icons/dripstone_enderite_ore.png" width="24" alt="Dripstone Enderite Ore" title="Dripstone Enderite Ore"> |
+| <img src="docs/images/icons/sulfur.png" width="20" alt="Sulfur" title="Sulfur"><br>Sulfur | <img src="docs/images/icons/sulfur_coal_ore.png" width="24" alt="Sulfur Coal Ore" title="Sulfur Coal Ore"> | <img src="docs/images/icons/sulfur_iron_ore.png" width="24" alt="Sulfur Iron Ore" title="Sulfur Iron Ore"> | <img src="docs/images/icons/sulfur_copper_ore.png" width="24" alt="Sulfur Copper Ore" title="Sulfur Copper Ore"> | <img src="docs/images/icons/sulfur_gold_ore.png" width="24" alt="Sulfur Gold Ore" title="Sulfur Gold Ore"> | <img src="docs/images/icons/sulfur_redstone_ore.png" width="24" alt="Sulfur Redstone Ore" title="Sulfur Redstone Ore"> | <img src="docs/images/icons/sulfur_lapis_ore.png" width="24" alt="Sulfur Lapis Ore" title="Sulfur Lapis Ore"> | <img src="docs/images/icons/sulfur_diamond_ore.png" width="24" alt="Sulfur Diamond Ore" title="Sulfur Diamond Ore"> | <img src="docs/images/icons/sulfur_emerald_ore.png" width="24" alt="Sulfur Emerald Ore" title="Sulfur Emerald Ore"> |  | <img src="docs/images/icons/sulfur_obsidian_ore.png" width="24" alt="Sulfur Obsidian Ore" title="Sulfur Obsidian Ore"> | <img src="docs/images/icons/sulfur_uranium_ore.png" width="24" alt="Sulfur Uranium Ore" title="Sulfur Uranium Ore"> | <img src="docs/images/icons/sulfur_xp_ore.png" width="24" alt="Sulfur Experience Ore" title="Sulfur Experience Ore"> | <img src="docs/images/icons/sulfur_enderite_ore.png" width="24" alt="Sulfur Enderite Ore" title="Sulfur Enderite Ore"> |
+| <img src="docs/images/icons/cinnabar.png" width="20" alt="Cinnabar" title="Cinnabar"><br>Cinnabar | <img src="docs/images/icons/cinnabar_coal_ore.png" width="24" alt="Cinnabar Coal Ore" title="Cinnabar Coal Ore"> | <img src="docs/images/icons/cinnabar_iron_ore.png" width="24" alt="Cinnabar Iron Ore" title="Cinnabar Iron Ore"> | <img src="docs/images/icons/cinnabar_copper_ore.png" width="24" alt="Cinnabar Copper Ore" title="Cinnabar Copper Ore"> | <img src="docs/images/icons/cinnabar_gold_ore.png" width="24" alt="Cinnabar Gold Ore" title="Cinnabar Gold Ore"> | <img src="docs/images/icons/cinnabar_redstone_ore.png" width="24" alt="Cinnabar Redstone Ore" title="Cinnabar Redstone Ore"> | <img src="docs/images/icons/cinnabar_lapis_ore.png" width="24" alt="Cinnabar Lapis Ore" title="Cinnabar Lapis Ore"> | <img src="docs/images/icons/cinnabar_diamond_ore.png" width="24" alt="Cinnabar Diamond Ore" title="Cinnabar Diamond Ore"> | <img src="docs/images/icons/cinnabar_emerald_ore.png" width="24" alt="Cinnabar Emerald Ore" title="Cinnabar Emerald Ore"> |  | <img src="docs/images/icons/cinnabar_obsidian_ore.png" width="24" alt="Cinnabar Obsidian Ore" title="Cinnabar Obsidian Ore"> | <img src="docs/images/icons/cinnabar_uranium_ore.png" width="24" alt="Cinnabar Uranium Ore" title="Cinnabar Uranium Ore"> | <img src="docs/images/icons/cinnabar_xp_ore.png" width="24" alt="Cinnabar Experience Ore" title="Cinnabar Experience Ore"> | <img src="docs/images/icons/cinnabar_enderite_ore.png" width="24" alt="Cinnabar Enderite Ore" title="Cinnabar Enderite Ore"> |
+| **Nether** |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| <img src="docs/images/icons/netherrack.png" width="20" alt="Netherrack" title="Netherrack"><br>Netherrack | <img src="docs/images/icons/netherrack_coal_ore.png" width="24" alt="Netherrack Coal Ore" title="Netherrack Coal Ore"> | <img src="docs/images/icons/netherrack_iron_ore.png" width="24" alt="Netherrack Iron Ore" title="Netherrack Iron Ore"> | <img src="docs/images/icons/netherrack_copper_ore.png" width="24" alt="Netherrack Copper Ore" title="Netherrack Copper Ore"> | V | <img src="docs/images/icons/netherrack_redstone_ore.png" width="24" alt="Netherrack Redstone Ore" title="Netherrack Redstone Ore"> | <img src="docs/images/icons/netherrack_lapis_ore.png" width="24" alt="Netherrack Lapis Ore" title="Netherrack Lapis Ore"> | <img src="docs/images/icons/netherrack_diamond_ore.png" width="24" alt="Netherrack Diamond Ore" title="Netherrack Diamond Ore"> | <img src="docs/images/icons/netherrack_emerald_ore.png" width="24" alt="Netherrack Emerald Ore" title="Netherrack Emerald Ore"> | V | <img src="docs/images/icons/netherrack_obsidian_ore.png" width="24" alt="Netherrack Obsidian Ore" title="Netherrack Obsidian Ore"> | <img src="docs/images/icons/netherrack_uranium_ore.png" width="24" alt="Netherrack Uranium Ore" title="Netherrack Uranium Ore"> | <img src="docs/images/icons/netherrack_xp_ore.png" width="24" alt="Netherrack Experience Ore" title="Netherrack Experience Ore"> | <img src="docs/images/icons/netherrack_enderite_ore.png" width="24" alt="Netherrack Enderite Ore" title="Netherrack Enderite Ore"> |
+| <img src="docs/images/icons/basalt.png" width="20" alt="Basalt" title="Basalt"><br>Basalt | <img src="docs/images/icons/basalt_coal_ore.png" width="24" alt="Basalt Coal Ore" title="Basalt Coal Ore"> | <img src="docs/images/icons/basalt_iron_ore.png" width="24" alt="Basalt Iron Ore" title="Basalt Iron Ore"> | <img src="docs/images/icons/basalt_copper_ore.png" width="24" alt="Basalt Copper Ore" title="Basalt Copper Ore"> | <img src="docs/images/icons/basalt_gold_ore.png" width="24" alt="Basalt Gold Ore" title="Basalt Gold Ore"> | <img src="docs/images/icons/basalt_redstone_ore.png" width="24" alt="Basalt Redstone Ore" title="Basalt Redstone Ore"> | <img src="docs/images/icons/basalt_lapis_ore.png" width="24" alt="Basalt Lapis Ore" title="Basalt Lapis Ore"> | <img src="docs/images/icons/basalt_diamond_ore.png" width="24" alt="Basalt Diamond Ore" title="Basalt Diamond Ore"> | <img src="docs/images/icons/basalt_emerald_ore.png" width="24" alt="Basalt Emerald Ore" title="Basalt Emerald Ore"> | <img src="docs/images/icons/basalt_quartz_ore.png" width="24" alt="Basalt Quartz Ore" title="Basalt Quartz Ore"> | <img src="docs/images/icons/basalt_obsidian_ore.png" width="24" alt="Basalt Obsidian Ore" title="Basalt Obsidian Ore"> | <img src="docs/images/icons/basalt_uranium_ore.png" width="24" alt="Basalt Uranium Ore" title="Basalt Uranium Ore"> | <img src="docs/images/icons/basalt_xp_ore.png" width="24" alt="Basalt Experience Ore" title="Basalt Experience Ore"> | <img src="docs/images/icons/basalt_enderite_ore.png" width="24" alt="Basalt Enderite Ore" title="Basalt Enderite Ore"> |
+| <img src="docs/images/icons/blackstone.png" width="20" alt="Blackstone" title="Blackstone"><br>Blackstone | <img src="docs/images/icons/blackstone_coal_ore.png" width="24" alt="Blackstone Coal Ore" title="Blackstone Coal Ore"> | <img src="docs/images/icons/blackstone_iron_ore.png" width="24" alt="Blackstone Iron Ore" title="Blackstone Iron Ore"> | <img src="docs/images/icons/blackstone_copper_ore.png" width="24" alt="Blackstone Copper Ore" title="Blackstone Copper Ore"> | <img src="docs/images/icons/blackstone_gold_ore.png" width="24" alt="Blackstone Gold Ore" title="Blackstone Gold Ore"> | <img src="docs/images/icons/blackstone_redstone_ore.png" width="24" alt="Blackstone Redstone Ore" title="Blackstone Redstone Ore"> | <img src="docs/images/icons/blackstone_lapis_ore.png" width="24" alt="Blackstone Lapis Ore" title="Blackstone Lapis Ore"> | <img src="docs/images/icons/blackstone_diamond_ore.png" width="24" alt="Blackstone Diamond Ore" title="Blackstone Diamond Ore"> | <img src="docs/images/icons/blackstone_emerald_ore.png" width="24" alt="Blackstone Emerald Ore" title="Blackstone Emerald Ore"> | <img src="docs/images/icons/blackstone_quartz_ore.png" width="24" alt="Blackstone Quartz Ore" title="Blackstone Quartz Ore"> | <img src="docs/images/icons/blackstone_obsidian_ore.png" width="24" alt="Blackstone Obsidian Ore" title="Blackstone Obsidian Ore"> | <img src="docs/images/icons/blackstone_uranium_ore.png" width="24" alt="Blackstone Uranium Ore" title="Blackstone Uranium Ore"> | <img src="docs/images/icons/blackstone_xp_ore.png" width="24" alt="Blackstone Experience Ore" title="Blackstone Experience Ore"> | <img src="docs/images/icons/blackstone_enderite_ore.png" width="24" alt="Blackstone Enderite Ore" title="Blackstone Enderite Ore"> |
+| **End** |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| <img src="docs/images/icons/end_stone.png" width="20" alt="End Stone" title="End Stone"><br>End Stone |  |  |  | <img src="docs/images/icons/endstone_gold_ore.png" width="24" alt="Endstone Gold Ore" title="Endstone Gold Ore"> |  |  | <img src="docs/images/icons/endstone_diamond_ore.png" width="24" alt="Endstone Diamond Ore" title="Endstone Diamond Ore"> | <img src="docs/images/icons/endstone_emerald_ore.png" width="24" alt="Endstone Emerald Ore" title="Endstone Emerald Ore"> |  | <img src="docs/images/icons/endstone_obsidian_ore.png" width="24" alt="Endstone Obsidian Ore" title="Endstone Obsidian Ore"> |  |  | <img src="docs/images/icons/endstone_enderite_ore.png" width="24" alt="Endstone Enderite Ore" title="Endstone Enderite Ore"> |
 
 Ancient Debris also generates in the End.
 
@@ -109,6 +115,15 @@ The new ore variants need the same tool as their stone counterparts. **Obsidian 
 
 Every set has a **shovel, pickaxe, axe, hoe, hammer and sword**.
 
+| Set | Shovel<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Pickaxe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Axe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Hoe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Hammer<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Sword<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Steel | <img src="docs/images/icons/steel_shovel.png" width="32" alt="Steel Shovel" title="Steel Shovel"> | <img src="docs/images/icons/steel_pickaxe.png" width="32" alt="Steel Pickaxe" title="Steel Pickaxe"> | <img src="docs/images/icons/steel_axe.png" width="32" alt="Steel Axe" title="Steel Axe"> | <img src="docs/images/icons/steel_hoe.png" width="32" alt="Steel Hoe" title="Steel Hoe"> | <img src="docs/images/icons/steel_hammer.png" width="32" alt="Steel Hammer" title="Steel Hammer"> | <img src="docs/images/icons/steel_sword.png" width="32" alt="Steel Sword" title="Steel Sword"> |
+| Emerald | <img src="docs/images/icons/emerald_shovel.png" width="32" alt="Emerald Shovel" title="Emerald Shovel"> | <img src="docs/images/icons/emerald_pickaxe.png" width="32" alt="Emerald Pickaxe" title="Emerald Pickaxe"> | <img src="docs/images/icons/emerald_axe.png" width="32" alt="Emerald Axe" title="Emerald Axe"> | <img src="docs/images/icons/emerald_hoe.png" width="32" alt="Emerald Hoe" title="Emerald Hoe"> | <img src="docs/images/icons/emerald_hammer.png" width="32" alt="Emerald Hammer" title="Emerald Hammer"> | <img src="docs/images/icons/emerald_sword.png" width="32" alt="Emerald Sword" title="Emerald Sword"> |
+| Molten | <img src="docs/images/icons/molten_shovel.png" width="32" alt="Molten Shovel" title="Molten Shovel"> | <img src="docs/images/icons/molten_pickaxe.png" width="32" alt="Molten Pickaxe" title="Molten Pickaxe"> | <img src="docs/images/icons/molten_axe.png" width="32" alt="Molten Axe" title="Molten Axe"> | <img src="docs/images/icons/molten_hoe.png" width="32" alt="Molten Hoe" title="Molten Hoe"> | <img src="docs/images/icons/molten_hammer.png" width="32" alt="Molten Hammer" title="Molten Hammer"> | <img src="docs/images/icons/molten_sword.png" width="32" alt="Molten Sword" title="Molten Sword"> |
+| Hardened Diamond | <img src="docs/images/icons/hardened_diamond_shovel.png" width="32" alt="Hardened Diamond Shovel" title="Hardened Diamond Shovel"> | <img src="docs/images/icons/hardened_diamond_pickaxe.png" width="32" alt="Hardened Diamond Pickaxe" title="Hardened Diamond Pickaxe"> | <img src="docs/images/icons/hardened_diamond_axe.png" width="32" alt="Hardened Diamond Axe" title="Hardened Diamond Axe"> | <img src="docs/images/icons/hardened_diamond_hoe.png" width="32" alt="Hardened Diamond Hoe" title="Hardened Diamond Hoe"> | <img src="docs/images/icons/hardened_diamond_hammer.png" width="32" alt="Hardened Diamond Hammer" title="Hardened Diamond Hammer"> | <img src="docs/images/icons/hardened_diamond_sword.png" width="32" alt="Hardened Diamond Sword" title="Hardened Diamond Sword"> |
+| Obsidian | <img src="docs/images/icons/obsidian_shovel.png" width="32" alt="Obsidian Shovel" title="Obsidian Shovel"> | <img src="docs/images/icons/obsidian_pickaxe.png" width="32" alt="Obsidian Pickaxe" title="Obsidian Pickaxe"> | <img src="docs/images/icons/obsidian_axe.png" width="32" alt="Obsidian Axe" title="Obsidian Axe"> | <img src="docs/images/icons/obsidian_hoe.png" width="32" alt="Obsidian Hoe" title="Obsidian Hoe"> | <img src="docs/images/icons/obsidian_hammer.png" width="32" alt="Obsidian Hammer" title="Obsidian Hammer"> | <img src="docs/images/icons/obsidian_sword.png" width="32" alt="Obsidian Sword" title="Obsidian Sword"> |
+| Enderite | <img src="docs/images/icons/enderite_shovel.png" width="32" alt="Enderite Shovel" title="Enderite Shovel"> | <img src="docs/images/icons/enderite_pickaxe.png" width="32" alt="Enderite Pickaxe" title="Enderite Pickaxe"> | <img src="docs/images/icons/enderite_axe.png" width="32" alt="Enderite Axe" title="Enderite Axe"> | <img src="docs/images/icons/enderite_hoe.png" width="32" alt="Enderite Hoe" title="Enderite Hoe"> | <img src="docs/images/icons/enderite_hammer.png" width="32" alt="Enderite Hammer" title="Enderite Hammer"> | <img src="docs/images/icons/enderite_sword.png" width="32" alt="Enderite Sword" title="Enderite Sword"> |
+
 | Set | Durability | Mining speed | Attack bonus | Enchantability | Mining level | Made from |
 |---|--:|--:|--:|--:|---|---|
 | Steel | 500 | 6.5 | 2.5 | 12 | Iron | Steel Ingot |
@@ -122,6 +137,8 @@ Every set has a **shovel, pickaxe, axe, hoe, hammer and sword**.
 
 Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the six sets above there are **Wooden, Stone, Copper, Iron, Golden, Diamond and Netherite** hammers.
 
+<img src="docs/images/icons/wooden_hammer.png" width="32" alt="Wooden Hammer" title="Wooden Hammer"> <img src="docs/images/icons/stone_hammer.png" width="32" alt="Stone Hammer" title="Stone Hammer"> <img src="docs/images/icons/copper_hammer.png" width="32" alt="Copper Hammer" title="Copper Hammer"> <img src="docs/images/icons/iron_hammer.png" width="32" alt="Iron Hammer" title="Iron Hammer"> <img src="docs/images/icons/golden_hammer.png" width="32" alt="Golden Hammer" title="Golden Hammer"> <img src="docs/images/icons/diamond_hammer.png" width="32" alt="Diamond Hammer" title="Diamond Hammer"> <img src="docs/images/icons/netherite_hammer.png" width="32" alt="Netherite Hammer" title="Netherite Hammer">
+
 ### Molten tools
 
 - **Auto-smelt:** mined blocks drop their furnace result, with a puff of flames. Sneak or use Silk Touch to turn it off.
@@ -129,6 +146,15 @@ Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the 
 - They don't burn in lava.
 
 ## Armor
+
+| Set | Helmet<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Chestplate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Leggings<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Boots<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|:-:|:-:|:-:|:-:|
+| Steel | <img src="docs/images/icons/steel_helmet.png" width="32" alt="Steel Helmet" title="Steel Helmet"> | <img src="docs/images/icons/steel_chestplate.png" width="32" alt="Steel Chestplate" title="Steel Chestplate"> | <img src="docs/images/icons/steel_leggings.png" width="32" alt="Steel Leggings" title="Steel Leggings"> | <img src="docs/images/icons/steel_boots.png" width="32" alt="Steel Boots" title="Steel Boots"> |
+| Emerald | <img src="docs/images/icons/emerald_helmet.png" width="32" alt="Emerald Helmet" title="Emerald Helmet"> | <img src="docs/images/icons/emerald_chestplate.png" width="32" alt="Emerald Chestplate" title="Emerald Chestplate"> | <img src="docs/images/icons/emerald_leggings.png" width="32" alt="Emerald Leggings" title="Emerald Leggings"> | <img src="docs/images/icons/emerald_boots.png" width="32" alt="Emerald Boots" title="Emerald Boots"> |
+| Molten | <img src="docs/images/icons/molten_helmet.png" width="32" alt="Molten Helmet" title="Molten Helmet"> | <img src="docs/images/icons/molten_chestplate.png" width="32" alt="Molten Chestplate" title="Molten Chestplate"> | <img src="docs/images/icons/molten_leggings.png" width="32" alt="Molten Leggings" title="Molten Leggings"> | <img src="docs/images/icons/molten_boots.png" width="32" alt="Molten Boots" title="Molten Boots"> |
+| Hardened Diamond | <img src="docs/images/icons/hardened_diamond_helmet.png" width="32" alt="Hardened Diamond Helmet" title="Hardened Diamond Helmet"> | <img src="docs/images/icons/hardened_diamond_chestplate.png" width="32" alt="Hardened Diamond Chestplate" title="Hardened Diamond Chestplate"> | <img src="docs/images/icons/hardened_diamond_leggings.png" width="32" alt="Hardened Diamond Leggings" title="Hardened Diamond Leggings"> | <img src="docs/images/icons/hardened_diamond_boots.png" width="32" alt="Hardened Diamond Boots" title="Hardened Diamond Boots"> |
+| Obsidian | <img src="docs/images/icons/obsidian_helmet.png" width="32" alt="Obsidian Helmet" title="Obsidian Helmet"> | <img src="docs/images/icons/obsidian_chestplate.png" width="32" alt="Obsidian Chestplate" title="Obsidian Chestplate"> | <img src="docs/images/icons/obsidian_leggings.png" width="32" alt="Obsidian Leggings" title="Obsidian Leggings"> | <img src="docs/images/icons/obsidian_boots.png" width="32" alt="Obsidian Boots" title="Obsidian Boots"> |
+| Enderite | <img src="docs/images/icons/enderite_helmet.png" width="32" alt="Enderite Helmet" title="Enderite Helmet"> | <img src="docs/images/icons/enderite_chestplate.png" width="32" alt="Enderite Chestplate" title="Enderite Chestplate"> | <img src="docs/images/icons/enderite_leggings.png" width="32" alt="Enderite Leggings" title="Enderite Leggings"> | <img src="docs/images/icons/enderite_boots.png" width="32" alt="Enderite Boots" title="Enderite Boots"> |
 
 | Set | Armor points (helmet / chest / legs / boots) | Total | Toughness per piece | Knockback resistance per piece | Chestplate durability | Enchantability |
 |---|:-:|--:|--:|--:|--:|--:|
@@ -152,52 +178,53 @@ Wear all four pieces to get the bonus. Both can be turned off in the config.
 
 ## Special gear
 
-| Item | What it does |
-|---|---|
-| **Shulker Backpack** | A portable inventory with 54 slots, opened by using the item. It can't be put into shulker boxes and doesn't burn. |
-| **Enderite Chest** | A chest with 54 slots; two side by side form a Large Enderite Chest with 108 slots. |
-| **Enderite Chest Upgrade** | Use it on a wooden or copper chest to turn it into an Enderite Chest, keeping its contents and name. A double chest needs two upgrades. |
-| **Enderite Bow** | Durability 3225, arrows fly 10 % faster and hit a bit harder than from a normal bow. |
-| **Obsidian Shield** | Durability 1250. Also blocks magic damage from the front, isn't worn down by blocking explosions and recovers a bit faster after being disabled, but takes longer to raise. Can be decorated with banners. |
-| **Dragon's Apple** | Always edible. Gives Fire Resistance II for 90 seconds. |
-| **Improvised Reactor** | A furnace fuel which lasts for 1024 items. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Item | What it does |
+|:-:|---|---|
+| <img src="docs/images/icons/shulker_backpack.png" width="32" alt="Shulker Backpack" title="Shulker Backpack"> | **Shulker Backpack** | A portable inventory with 54 slots, opened by using the item. It can't be put into shulker boxes and doesn't burn. |
+| <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | **Enderite Chest** | A chest with 54 slots; two side by side form a Large Enderite Chest with 108 slots. |
+| <img src="docs/images/icons/enderite_chest_upgrade.png" width="32" alt="Enderite Chest Upgrade" title="Enderite Chest Upgrade"> | **Enderite Chest Upgrade** | Use it on a wooden or copper chest to turn it into an Enderite Chest, keeping its contents and name. A double chest needs two upgrades. |
+| <img src="docs/images/icons/enderite_bow.png" width="32" alt="Enderite Bow" title="Enderite Bow"> | **Enderite Bow** | Durability 3225, arrows fly 10 % faster and hit a bit harder than from a normal bow. |
+| <img src="docs/images/icons/obsidian_shield.png" width="32" alt="Obsidian Shield" title="Obsidian Shield"> | **Obsidian Shield** | Durability 1250. Also blocks magic damage from the front, isn't worn down by blocking explosions and recovers a bit faster after being disabled, but takes longer to raise. Can be decorated with banners. |
+| <img src="docs/images/icons/dragons_apple.png" width="32" alt="Dragon's Apple" title="Dragon's Apple"> | **Dragon's Apple** | Always edible. Gives Fire Resistance II for 90 seconds. |
+| <img src="docs/images/icons/improvised_reactor.png" width="32" alt="Improvised Reactor" title="Improvised Reactor"> | **Improvised Reactor** | A furnace fuel which lasts for 1024 items. |
 
 ## Blocks
 
 Besides the ores:
 
-| Block | Notes |
-|---|---|
-| Block of Steel | Storage block, can be used for beacons |
-| Block of Hardened Diamond | Storage block, can be used for beacons |
-| Block of Enderite | Storage block, can be used for beacons |
-| Enderite Chest | See [Special gear](#special-gear) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Block | Notes |
+|:-:|---|---|
+| <img src="docs/images/icons/steel_block.png" width="32" alt="Block of Steel" title="Block of Steel"> | Block of Steel | Storage block, can be used for beacons |
+| <img src="docs/images/icons/hardened_diamond_block.png" width="32" alt="Block of Hardened Diamond" title="Block of Hardened Diamond"> | Block of Hardened Diamond | Storage block, can be used for beacons |
+| <img src="docs/images/icons/enderite_block.png" width="32" alt="Block of Enderite" title="Block of Enderite"> | Block of Enderite | Storage block, can be used for beacons |
+| <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | Enderite Chest | See [Special gear](#special-gear) |
 
 ## Recipes
 
-Tools and armor use the vanilla shapes with the material of their set. In the patterns below, each group of letters is one row of the crafting grid and `_` is an empty slot.
+Animated pictures cycle through the materials or items which use the same recipe.
 
 ### Materials
 
-| Result | Pattern | Ingredients |
-|---|---|---|
-| 2 Steel Chunks | `CI` `IC` | C = coal or charcoal, I = raw iron |
-| 1 Steel Chunk | `III` `ICI` `III` | I = iron nugget, C = coal or charcoal |
-| Steel Ingot | blast furnace | Steel Chunk |
-| Hardened Diamond | `ODO` `DOD` `ODO` | O = obsidian, D = diamond |
-| Enderite Ingot | `DDD` `DSD` `DDD` | D = Enderite Dust, S = Steel Ingot |
-| Enderite Leather | `DDD` `DLD` `DDD` | D = Enderite Dust, L = leather |
-| Uranium Ingot | furnace or blast furnace | Raw Uranium |
-| 9 Obsidian Shards | shapeless | Obsidian |
-| Obsidian | `SSS` `SSS` `SSS` | S = Obsidian Shard |
-| Crying Obsidian | `SSS` `SOS` `SSS` | S = Obsidian Shard, O = obsidian |
-| 2 Enderite Upgrade Templates | `T` `E` `N` | T = Enderite Upgrade Template, E = end stone, N = netherite ingot |
-
-Uranium nuggets and ingots, diamond shards and diamonds, emerald shards and emeralds, and the storage blocks convert 9 : 1 in both directions.
+| Result | Ingredients | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|
+| **2 Steel Chunks** | Raw iron, coal or charcoal | <img src="docs/images/recipes/steel_chunk_from_raw_iron.gif" width="268" alt="Recipe: 2 Steel Chunks"> |
+| **Steel Chunk** | Iron nuggets, coal or charcoal | <img src="docs/images/recipes/steel_chunk_from_nuggets.gif" width="268" alt="Recipe: Steel Chunk"> |
+| **Steel Ingot** | Steel Chunk<br>**Blast furnace only** | <img src="docs/images/recipes/steel_ingot.png" width="196" alt="Recipe: Steel Ingot"> |
+| **Hardened Diamond** | Obsidian, diamonds | <img src="docs/images/recipes/hardened_diamond.png" width="268" alt="Recipe: Hardened Diamond"> |
+| **Enderite Ingot** | Enderite Dust, Steel Ingot | <img src="docs/images/recipes/enderite_ingot.png" width="268" alt="Recipe: Enderite Ingot"> |
+| **Enderite Leather** | Enderite Dust, leather | <img src="docs/images/recipes/enderite_leather.png" width="268" alt="Recipe: Enderite Leather"> |
+| **Uranium Ingot** | Raw Uranium<br>Furnace or blast furnace | <img src="docs/images/recipes/uranium_ingot.png" width="196" alt="Recipe: Uranium Ingot"> |
+| **9 Obsidian Shards** | Obsidian (shapeless) | <img src="docs/images/recipes/obsidian_shards.png" width="268" alt="Recipe: 9 Obsidian Shards"> |
+| **Crying Obsidian** | Obsidian Shards, obsidian | <img src="docs/images/recipes/crying_obsidian.png" width="268" alt="Recipe: Crying Obsidian"> |
+| **2 Enderite Upgrade Templates** | Enderite Upgrade Template, end stone, netherite ingot | <img src="docs/images/recipes/template_copy.png" width="268" alt="Recipe: 2 Enderite Upgrade Templates"> |
+| **Storage blocks, ingots and gems** | 9 of the smaller item: blocks of Steel, Hardened Diamond and Enderite, Uranium Ingot, diamond, emerald, obsidian | <img src="docs/images/recipes/compact.gif" width="268" alt="Recipe: Storage blocks, ingots and gems"> |
+| **And back again** | 1 of the bigger item gives 9 of the smaller one (shapeless) | <img src="docs/images/recipes/split.gif" width="268" alt="Recipe: And back again"> |
 
 ### Molten Ingot
 
-The Molten Ingot isn't crafted:
+The Molten Ingot isn't crafted, you heat a Netherite Ingot in lava:
+
+<img src="docs/images/recipes/lava_process.png" width="332" alt="A Netherite Ingot heats up in lava in three stages until it is a Molten Ingot">
 
 1. **Throw** a Netherite Ingot into lava (drop it, don't place it in a furnace).
 2. Leave it there while it heats up. This takes 15 seconds, and it can't be picked up in the meantime.
@@ -207,28 +234,46 @@ If it leaves the lava before it is done, it cools down to a Netherite Ingot agai
 
 ### Smithing table
 
-| Result | Template | Base | Addition |
-|---|---|---|---|
-| Molten tool or armor | Netherite Upgrade | Diamond tool or armor, including the Diamond Hammer | Molten Ingot |
-| Netherite Hammer | Netherite Upgrade | Diamond Hammer | Netherite Ingot |
-| Enderite tool or armor | Enderite Upgrade | Netherite tool or armor, including the Netherite Hammer | Enderite Ingot |
+| Result | Template, base, addition | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|
+| **Molten tools and armor** | Netherite Upgrade, diamond tool or armor (including the Diamond Hammer), Molten Ingot | <img src="docs/images/recipes/smithing_molten.gif" width="268" alt="Smithing recipes for Molten gear"> |
+| **Netherite Hammer** | Netherite Upgrade, Diamond Hammer, netherite ingot | <img src="docs/images/recipes/smithing_netherite_hammer.png" width="268" alt="Smithing recipe for the Netherite Hammer"> |
+| **Enderite tools and armor** | Enderite Upgrade, netherite tool or armor (including the Netherite Hammer), Enderite Ingot | <img src="docs/images/recipes/smithing_enderite.gif" width="268" alt="Smithing recipes for Enderite gear"> |
+
+### Tools and armor
+
+Steel, Emerald, Hardened Diamond and Obsidian gear is crafted in the vanilla shapes.
+
+| Pickaxe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Axe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Shovel<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|:-:|:-:|:-:|
+| <img src="docs/images/recipes/shape_pickaxe.gif" width="228" alt="Recipe: pickaxe"> | <img src="docs/images/recipes/shape_axe.gif" width="228" alt="Recipe: axe"> | <img src="docs/images/recipes/shape_shovel.gif" width="228" alt="Recipe: shovel"> |
+
+| Hoe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Sword<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Helmet<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|:-:|:-:|:-:|
+| <img src="docs/images/recipes/shape_hoe.gif" width="228" alt="Recipe: hoe"> | <img src="docs/images/recipes/shape_sword.gif" width="228" alt="Recipe: sword"> | <img src="docs/images/recipes/shape_helmet.gif" width="228" alt="Recipe: helmet"> |
+
+| Chestplate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Leggings<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Boots<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|:-:|:-:|:-:|
+| <img src="docs/images/recipes/shape_chestplate.gif" width="228" alt="Recipe: chestplate"> | <img src="docs/images/recipes/shape_leggings.gif" width="228" alt="Recipe: leggings"> | <img src="docs/images/recipes/shape_boots.gif" width="228" alt="Recipe: boots"> |
 
 ### Hammers
 
-`MMM` `MMM` `_S_` with M = material and S = stick.
+The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Emerald, Hardened Diamond and Obsidian.
+
+<img src="docs/images/recipes/hammer.gif" width="268" alt="Recipe: hammers">
 
 ### Special gear
 
-| Result | Pattern | Ingredients |
-|---|---|---|
-| Shulker Backpack | `LSL` `IEI` `LSL` | L = Enderite Leather, S = shulker box, I = Enderite Ingot, E = eye of ender |
-| Enderite Chest | `SVS` `SCS` `SSS` | S = Steel Ingot, V = Enderite Ingot, C = chest |
-| Enderite Chest Upgrade | `SVS` `S_S` `SSS` | S = Steel Ingot, V = Enderite Ingot |
-| Enderite Bow | `_VS` `V_S` `_VS` | V = Enderite Ingot, S = string |
-| Obsidian Shield | `ONO` `OOO` `_O_` | O = obsidian, N = netherite ingot |
-| Decorated Obsidian Shield | shapeless | Obsidian Shield + banner |
-| Dragon's Apple | `DSD` `SAS` `DSD` | D = Enderite Dust, S = Obsidian Shard, A = apple |
-| Improvised Reactor | `C` `U` `W` | C = coal or charcoal, U = Uranium Ingot, W = water bucket |
+| Result | Ingredients | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|
+| **Shulker Backpack** | Enderite Leather, shulker boxes, Enderite Ingots, eye of ender | <img src="docs/images/recipes/shulker_backpack.png" width="268" alt="Recipe: Shulker Backpack"> |
+| **Enderite Chest** | Steel Ingots, Enderite Ingot, chest | <img src="docs/images/recipes/enderite_chest.png" width="268" alt="Recipe: Enderite Chest"> |
+| **Enderite Chest Upgrade** | Steel Ingots, Enderite Ingot | <img src="docs/images/recipes/enderite_chest_upgrade.png" width="268" alt="Recipe: Enderite Chest Upgrade"> |
+| **Enderite Bow** | Enderite Ingots, string | <img src="docs/images/recipes/enderite_bow.png" width="268" alt="Recipe: Enderite Bow"> |
+| **Obsidian Shield** | Obsidian, netherite ingot | <img src="docs/images/recipes/obsidian_shield.png" width="268" alt="Recipe: Obsidian Shield"> |
+| **Decorated Obsidian Shield** | Obsidian Shield, any banner (shapeless) | <img src="docs/images/recipes/decorated_shield.png" width="268" alt="Recipe: Decorated Obsidian Shield"> |
+| **Dragon's Apple** | Enderite Dust, Obsidian Shards, apple | <img src="docs/images/recipes/dragons_apple.png" width="268" alt="Recipe: Dragon's Apple"> |
+| **Improvised Reactor** | Coal or charcoal, Uranium Ingot, water bucket | <img src="docs/images/recipes/improvised_reactor.gif" width="268" alt="Recipe: Improvised Reactor"> |
 
 ## Configuration
 
@@ -262,8 +307,10 @@ git checkout neoforge-26.3
 ./gradlew runData    # regenerate recipes, loot tables, models, tags, ...
 ```
 
-The ore textures are generated from existing textures with `python3 tools/generate_textures.py` (needs [Pillow](https://pypi.org/project/pillow/), and a Gradle build beforehand so the Minecraft files are downloaded).
+The ore textures are generated from existing textures with `python3 tools/generate_textures.py`. The pictures in this README are drawn from the textures and recipe files with `python3 tools/generate_readme_images.py`, so run it again after changing recipes. Both scripts need [Pillow](https://pypi.org/project/pillow/) and a Gradle build beforehand, so that the Minecraft files are downloaded.
 
 ## Credits
 
 Made by **The Don**. License: MIT.
+
+The pictures contain textures from Minecraft, which belong to Mojang.
