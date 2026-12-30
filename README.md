@@ -338,7 +338,7 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 
 ## Configuration
 
-The settings are in `config/oresandtools-common.toml`.
+The settings can be changed in game with the **Config** button in the mod list, or in `config/oresandtools-common.toml`. On a server, the gameplay follows the server's file.
 
 | Setting | Default | Description |
 |---|--:|---|
