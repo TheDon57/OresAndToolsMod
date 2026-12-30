@@ -291,6 +291,14 @@ public class ModRecipeProvider extends RecipeProvider {
         enderiteSmithing(ModItems.NETHERITE_HAMMER.get(), RecipeCategory.TOOLS, ModItems.ENDERITE_HAMMER.get());
         enderiteSmithing(Items.NETHERITE_SWORD, RecipeCategory.COMBAT, ModItems.ENDERITE_SWORD.get());
 
+        spearBuilder(ModItems.STEEL_SPEAR.get(), ModTags.Items.STEEL_TOOL_MATERIALS).save(output);
+        spearBuilder(ModItems.EMERALD_SPEAR.get(), ModTags.Items.EMERALD_TOOL_MATERIALS).save(output);
+        spearBuilder(ModItems.HARDENED_DIAMOND_SPEAR.get(), ModTags.Items.H_DIAMOND_TOOL_MATERIALS).save(output);
+        spearBuilder(ModItems.OBSIDIAN_SPEAR.get(), ModTags.Items.OBSIDIAN_TOOL_MATERIALS).save(output);
+        uraniumSmithing(ModItems.STEEL_SPEAR.get(), RecipeCategory.COMBAT, ModItems.URANIUM_SPEAR.get());
+        moltenSmithing(Items.DIAMOND_SPEAR, RecipeCategory.COMBAT, ModItems.MOLTEN_SPEAR.get());
+        enderiteSmithing(Items.NETHERITE_SPEAR, RecipeCategory.COMBAT, ModItems.ENDERITE_SPEAR.get());
+
         /* ARMOR */
         armorSetRecipes(output, ModTags.Items.EMERALD_TOOL_MATERIALS,
                 ModItems.EMERALD_HELMET.get(),
@@ -459,6 +467,16 @@ public class ModRecipeProvider extends RecipeProvider {
         chestplateBuilder(chestplate, material).save(recipeOutput);
         leggingsBuilder(leggings, material).save(recipeOutput);
         bootsBuilder(boots, material).save(recipeOutput);
+    }
+
+    protected RecipeBuilder spearBuilder(ItemLike spear, TagKey<Item> material) {
+        return shaped(RecipeCategory.COMBAT, spear)
+                .define('#', material)
+                .define('S', Items.STICK)
+                .pattern("  #")
+                .pattern(" S ")
+                .pattern("S  ")
+                .unlockedBy(getHasName(material), has(material));
     }
 
     protected RecipeBuilder axeBuilder(ItemLike axe, TagKey<Item> material) {

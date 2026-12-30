@@ -90,6 +90,15 @@ public class ModItems {
     public static final DeferredItem<Item> URANIUM_HAMMER = ITEMS.registerItem("uranium_hammer", properties -> new HammerItem(ModToolMaterials.URANIUM, 7f, -3.6f, properties, true));
     public static final DeferredItem<Item> URANIUM_SWORD = ITEMS.registerItem("uranium_sword", properties -> new ModSwordItem(ModToolMaterials.URANIUM, properties, true));
 
+    /* SPEARS */
+    public static final DeferredItem<Item> STEEL_SPEAR = ITEMS.registerItem("steel_spear", properties -> new ModSpearItem(ModToolMaterials.STEEL, ModSpearItem.Timing.IRON, properties));
+    public static final DeferredItem<Item> EMERALD_SPEAR = ITEMS.registerItem("emerald_spear", properties -> new ModSpearItem(ModToolMaterials.EMERALD, ModSpearItem.Timing.DIAMOND, properties));
+    public static final DeferredItem<Item> URANIUM_SPEAR = ITEMS.registerItem("uranium_spear", properties -> new ModSpearItem(ModToolMaterials.URANIUM, ModSpearItem.Timing.DIAMOND, properties, true));
+    public static final DeferredItem<Item> MOLTEN_SPEAR = ITEMS.registerItem("molten_spear", properties -> new ModSpearItem(ModToolMaterials.MOLTEN, ModSpearItem.Timing.NETHERITE, properties.fireResistant(), true));
+    public static final DeferredItem<Item> HARDENED_DIAMOND_SPEAR = ITEMS.registerItem("hardened_diamond_spear", properties -> new ModSpearItem(ModToolMaterials.H_DIAMOND, ModSpearItem.Timing.DIAMOND, properties));
+    public static final DeferredItem<Item> OBSIDIAN_SPEAR = ITEMS.registerItem("obsidian_spear", properties -> new ModSpearItem(ModToolMaterials.OBSIDIAN, ModSpearItem.Timing.IRON, properties));
+    public static final DeferredItem<Item> ENDERITE_SPEAR = ITEMS.registerItem("enderite_spear", properties -> new ModSpearItem(ModToolMaterials.ENDERITE, ModSpearItem.Timing.NETHERITE, properties.fireResistant()));
+
     /* ARMOR */
     public static final DeferredItem<Item> STEEL_HELMET = ITEMS.registerItem("steel_helmet", properties -> new ModArmorItem(ModArmorMaterials.STEEL, ArmorType.HELMET, properties));
     public static final DeferredItem<Item> STEEL_CHESTPLATE = ITEMS.registerItem("steel_chestplate", properties -> new ModArmorItem(ModArmorMaterials.STEEL, ArmorType.CHESTPLATE, properties));

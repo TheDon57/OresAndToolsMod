@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.event;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import de.thedon.oresandtools.effect.RadiationEffect;
@@ -128,13 +129,35 @@ public class ModEvents {
         }
 
         @SubscribeEvent
-        public static void onUraniumWeaponHit(LivingDamageEvent.Post event) {
+        public static void onMeleeHit(LivingDamageEvent.Post event) {
             DamageSource source = event.getSource();
-            ItemStack weapon = source.getWeaponItem();
-            // Only melee hits, not for example the thorns of someone holding such a weapon
-            if (weapon != null && weapon.is(ModTags.Items.IRRADIATING_WEAPONS)
-                    && (source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK))) {
-                RadiationEffect.contaminate(event.getEntity());
+            ItemStack weapon = meleeWeapon(source);
+            LivingEntity target = event.getEntity();
+            if (weapon.is(ModTags.Items.IRRADIATING_WEAPONS)) {
+                RadiationEffect.contaminate(target);
+            }
+            // Spears don't fire AttackEntityEvent, which lights up the undead for the other weapons
+            if (source.is(DamageTypes.SPEAR) && weapon.is(ModTags.Items.IGNITION_ITEMS)) {
+                igniteUndead(target);
+            }
+        }
+
+        /** The weapon which dealt melee damage, empty for any other damage like thorns or arrows. */
+        private static ItemStack meleeWeapon(DamageSource source) {
+            if (!(source.getDirectEntity() instanceof LivingEntity attacker)) {
+                return ItemStack.EMPTY;
+            }
+            if (source.is(DamageTypes.SPEAR)) {
+                // A charging spear can be held in either hand
+                return attacker.isUsingItem() ? attacker.getUseItem() : attacker.getMainHandItem();
+            }
+            return source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK) ? attacker.getMainHandItem() : ItemStack.EMPTY;
+        }
+
+        private static void igniteUndead(Entity target) {
+            if (!Config.disableMoltenFireAspect && target.isAlive()
+                    && (target instanceof Zombie || target instanceof AbstractSkeleton)) {
+                target.setRemainingFireTicks(Config.moltenFireAspectDuration);
             }
         }
 
@@ -171,16 +194,11 @@ public class ModEvents {
     
         @SubscribeEvent
         public static void onAttackEntity(AttackEntityEvent event) {
-            ItemStack item = event.getEntity().getMainHandItem();
-            if (item.is(ModTags.Items.IGNITION_ITEMS) && !Config.disableMoltenFireAspect) {
-                if (event.getTarget().isAlive() && event.getTarget() instanceof LivingEntity target) {
-                    if (target instanceof Zombie || target instanceof AbstractSkeleton) {
-                        target.setRemainingFireTicks(Config.moltenFireAspectDuration);
-                    }
-                }
+            if (event.getEntity().getMainHandItem().is(ModTags.Items.IGNITION_ITEMS)) {
+                igniteUndead(event.getTarget());
             }
         }
-    
+
         @SubscribeEvent
         public static void onSmeltingToolDrops(BlockDropsEvent event) {
             if (!(event.getBreaker() instanceof Player player) || player.isShiftKeyDown()) {

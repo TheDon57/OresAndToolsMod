@@ -370,5 +370,15 @@
   "tooltip.oresandtools.uranium_leggings": "Set bonus: Immune to radiation, irradiates nearby monsters.",
   "tooltip.oresandtools.uranium_boots": "Set bonus: Immune to radiation, irradiates nearby monsters.",
   "oresandtools.configuration.radiation_aura_range": "Radiation Aura Range",
-  "oresandtools.configuration.radiation_aura_range.tooltip": "How far in blocks the full uranium armor irradiates hostile mobs. 0 turns the aura off"
+  "oresandtools.configuration.radiation_aura_range.tooltip": "How far in blocks the full uranium armor irradiates hostile mobs. 0 turns the aura off",
+
+  "item.oresandtools.steel_spear": "Steel Spear",
+  "item.oresandtools.emerald_spear": "Emerald Spear",
+  "item.oresandtools.uranium_spear": "Uranium Spear",
+  "item.oresandtools.molten_spear": "Molten Spear",
+  "item.oresandtools.hardened_diamond_spear": "Hardened Diamond Spear",
+  "item.oresandtools.obsidian_spear": "Obsidian Spear",
+  "item.oresandtools.enderite_spear": "Enderite Spear",
+  "tooltip.oresandtools.molten_spear": "Lights up undead when hitting them.",
+  "tooltip.oresandtools.uranium_spear": "Irradiates whatever you hit with it."
 }

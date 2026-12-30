@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear and armor trim textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear and armor trim textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -298,6 +298,47 @@ def uranium_gear(steel):
     return result
 
 
+SPEAR_SETS = ["steel", "emerald", "uranium", "molten", "hardened_diamond", "obsidian", "enderite"]
+WOOD = [(40, 30, 11), (73, 54, 21), (104, 78, 30), (137, 103, 39)]
+
+
+def is_gray(pixel):
+    return max(pixel[:3]) - min(pixel[:3]) <= 8
+
+
+def sprite_of(colors):
+    """A sprite holding the colors, to recolor another one with."""
+    sprite = Image.new("RGBA", (len(colors), 1))
+    sprite.putdata(sorted(colors))
+    return sprite
+
+
+def set_colors(jar, material):
+    """The colors of the head and of the handle of a set's tools. The handle is empty if it is the usual wood."""
+    head, handle = set(), set()
+    for tool in ["shovel", "pickaxe"]:
+        shape = jar.texture(f"item/iron_{tool}").get_flattened_data()
+        for vanilla, pixel in zip(shape, mod_texture(f"item/{material}_{tool}").get_flattened_data()):
+            if pixel[3] == 255:
+                (handle if vanilla[:3] in WOOD else head).add(pixel)
+    return head, set() if any(pixel[:3] in WOOD for pixel in handle) else handle
+
+
+def spear(jar, material, suffix):
+    """Vanilla's iron spear, whose head is its gray part, in the colors of a set's tools."""
+    shape = jar.texture(f"item/iron_spear{suffix}")
+    head_colors, handle_colors = set_colors(jar, material)
+
+    def part(gray):
+        sprite = shape.copy()
+        sprite.putdata([p if p[3] and is_gray(p) == gray else (0, 0, 0, 0) for p in shape.get_flattened_data()])
+        return sprite
+
+    result = recolor(part(True), sprite_of(head_colors))
+    result.alpha_composite(recolor(part(False), sprite_of(handle_colors)) if handle_colors else part(False))
+    return result
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -354,13 +395,16 @@ def main():
             top.save(TEXTURES / f"block/{name}.png")
     (TEXTURES / "mob_effect").mkdir(exist_ok=True)
     radiation_icon().save(TEXTURES / "mob_effect/radiation.png")
+    for material in SPEAR_SETS:
+        for suffix in ["", "_in_hand"]:
+            spear(jar, material, suffix).save(TEXTURES / f"item/{material}_spear{suffix}.png")
     for path in URANIUM_GEAR:
         uranium_gear(mod_texture(path.format("steel"))).save(TEXTURES / f"{path.format('uranium')}.png")
     (TEXTURES / "palettes/trim").mkdir(parents=True, exist_ok=True)
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears and the trim palettes")
 
 
 if __name__ == "__main__":

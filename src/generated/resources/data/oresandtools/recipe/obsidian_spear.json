@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "#oresandtools:obsidian_tool_materials",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  #",
+    " S ",
+    "S  "
+  ],
+  "result": {
+    "id": "oresandtools:obsidian_spear"
+  }
+}

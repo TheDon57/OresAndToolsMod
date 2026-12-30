@@ -105,6 +105,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.MOLTEN_HAMMER.get()));
 
         tag(ModTags.Items.IGNITION_ITEMS)
+                .add(key(ModItems.MOLTEN_SPEAR.get()))
                 .add(key(ModItems.MOLTEN_INGOT.get()))
                 .addTag(ModTags.Items.SMELTING_TOOLS);
 
@@ -133,6 +134,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.URANIUM_BOOTS.get()));
 
         tag(ModTags.Items.IRRADIATING_WEAPONS)
+                .add(key(ModItems.URANIUM_SPEAR.get()))
                 .add(key(ModItems.URANIUM_SHOVEL.get()))
                 .add(key(ModItems.URANIUM_PICKAXE.get()))
                 .add(key(ModItems.URANIUM_AXE.get()))
@@ -243,6 +245,15 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.HARDENED_DIAMOND_HOE.get()))
                 .add(key(ModItems.OBSIDIAN_HOE.get()))
                 .add(key(ModItems.ENDERITE_HOE.get()));
+
+        tag(ItemTags.SPEARS)
+                .add(key(ModItems.STEEL_SPEAR.get()))
+                .add(key(ModItems.EMERALD_SPEAR.get()))
+                .add(key(ModItems.URANIUM_SPEAR.get()))
+                .add(key(ModItems.MOLTEN_SPEAR.get()))
+                .add(key(ModItems.HARDENED_DIAMOND_SPEAR.get()))
+                .add(key(ModItems.OBSIDIAN_SPEAR.get()))
+                .add(key(ModItems.ENDERITE_SPEAR.get()));
 
         tag(ItemTags.SWORDS)
                 .add(key(ModItems.URANIUM_SWORD.get()))

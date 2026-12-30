@@ -115,6 +115,13 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.HARDENED_DIAMOND_SWORD);
                 output.accept(ModItems.OBSIDIAN_SWORD);
                 output.accept(ModItems.ENDERITE_SWORD);
+                output.accept(ModItems.STEEL_SPEAR);
+                output.accept(ModItems.EMERALD_SPEAR);
+                output.accept(ModItems.URANIUM_SPEAR);
+                output.accept(ModItems.MOLTEN_SPEAR);
+                output.accept(ModItems.HARDENED_DIAMOND_SPEAR);
+                output.accept(ModItems.OBSIDIAN_SPEAR);
+                output.accept(ModItems.ENDERITE_SPEAR);
                 output.accept(ModItems.STEEL_AXE);
                 output.accept(ModItems.EMERALD_AXE);
                 output.accept(ModItems.URANIUM_AXE);

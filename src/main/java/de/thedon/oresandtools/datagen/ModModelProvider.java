@@ -160,6 +160,15 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.URANIUM_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.URANIUM_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
+        /* SPEARS */
+        itemModels.generateSpear(ModItems.STEEL_SPEAR.get());
+        itemModels.generateSpear(ModItems.EMERALD_SPEAR.get());
+        itemModels.generateSpear(ModItems.URANIUM_SPEAR.get());
+        itemModels.generateSpear(ModItems.MOLTEN_SPEAR.get());
+        itemModels.generateSpear(ModItems.HARDENED_DIAMOND_SPEAR.get());
+        itemModels.generateSpear(ModItems.OBSIDIAN_SPEAR.get());
+        itemModels.generateSpear(ModItems.ENDERITE_SPEAR.get());
+
         /* ARMOR */
         generateTrimmableArmor(itemModels, ModItems.STEEL_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, STEEL_TRIM);
         generateTrimmableArmor(itemModels, ModItems.STEEL_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, STEEL_TRIM);

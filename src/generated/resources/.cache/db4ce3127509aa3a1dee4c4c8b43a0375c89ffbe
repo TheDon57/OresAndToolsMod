@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T17:07:13.283770295	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-30T18:07:34.661789052	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
 85741b0d01e709b9a6fbda7bb0e3c8b8bb061258 data/minecraft/tags/item/axes.json
@@ -20,6 +20,7 @@ c0b0a4771724bdbf45991909ebf395a8d12fe9cc data/minecraft/tags/item/lapis_ores.jso
 dcc95207c777a45645e6ca4f92b014487a3dbb4d data/minecraft/tags/item/pickaxes.json
 a2e25d4eee0475265353295f02a7c600ab624304 data/minecraft/tags/item/redstone_ores.json
 ab52090a55bc5174568465bba4d18745bbe276d0 data/minecraft/tags/item/shovels.json
+505d01c6bec33163af449144e68f305dfbf9acae data/minecraft/tags/item/spears.json
 764681e149d264bb94645a26ed23ac08a61b4a45 data/minecraft/tags/item/swords.json
 049b3f8e9190d46f501535581d1d0f3acfd95e3b data/minecraft/tags/item/trim_materials.json
 cfc1e662169128866a8cbab8b3a83c01bb835054 data/minecraft/tags/item/trimmable_armor.json
@@ -33,9 +34,9 @@ b077321915cf731c7e978ee31296bd70b115753d data/oresandtools/tags/item/enderite_ch
 5f1e5ed2a538363f17777d45d64e399caac11a5d data/oresandtools/tags/item/enderite_tool_materials.json
 56a844b602b08d2dcccc1d21202fd37437d59b16 data/oresandtools/tags/item/hardened_diamond_materials.json
 93454ac82cf355b0fabc2316a220b5e2d36a5867 data/oresandtools/tags/item/hardened_diamond_tool_materials.json
-b2efe108dffec51859164489b1a1618173d9d683 data/oresandtools/tags/item/ignition_items.json
+34fa17582b5864b76ff95726850697113cf250a5 data/oresandtools/tags/item/ignition_items.json
 e93b49d68ba8eb20850ae91d2134beaecb560a17 data/oresandtools/tags/item/improvised_reactor_materials.json
-a3d3ea18b44100c19c3c11e1155200dcaed20758 data/oresandtools/tags/item/irradiating_weapons.json
+ac875a5a820221dd3f0a8f80e9d65978851c5e7a data/oresandtools/tags/item/irradiating_weapons.json
 101052ad87eee319fc50a00d55651d9a7718c45f data/oresandtools/tags/item/molten_armor_set.json
 a9fbd9353a3569dc1365779c9edb1013be22d717 data/oresandtools/tags/item/molten_tool_materials.json
 2d88cd0ab2c7ccc22a16e8dc99bdd01ba6b32c4d data/oresandtools/tags/item/obsidian_shield_materials.json

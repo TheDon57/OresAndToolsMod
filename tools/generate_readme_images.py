@@ -36,7 +36,7 @@ VANILLA_TAGS = {
 
 SETS = ["steel", "emerald", "uranium", "molten", "hardened_diamond", "obsidian", "enderite"]
 CRAFTED_SETS = ["steel", "emerald", "hardened_diamond", "obsidian"]
-TOOLS = ["shovel", "pickaxe", "axe", "hoe", "hammer", "sword"]
+TOOLS = ["shovel", "pickaxe", "axe", "hoe", "hammer", "sword", "spear"]
 ARMOR = ["helmet", "chestplate", "leggings", "boots"]
 HAMMERS = ["wooden", "stone", "copper", "iron", "golden", "diamond"]
 
@@ -510,7 +510,7 @@ def draw_recipes():
                  "dragons_apple", "improvised_reactor"]:
         single(name, name)
 
-    for shape in ["shovel", "pickaxe", "axe", "hoe", "sword", *ARMOR]:
+    for shape in ["shovel", "pickaxe", "axe", "hoe", "sword", "spear", *ARMOR]:
         single(f"shape_{shape}", *[f"{material}_{shape}" for material in CRAFTED_SETS])
     single("hammer", *[f"{material}_hammer" for material in [*HAMMERS, *CRAFTED_SETS]])
 
