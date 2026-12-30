@@ -15,6 +15,13 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 - [x] **Better arrows** from shards: Obsidian knocks back further, Diamond hits harder, a kill with Emerald gives double experience
 - [ ] **Experience storage (tome)**: stores levels so they aren't lost on a risky trip
   - Decide: item or block, capacity, recipe (suggestion: a lapis based book without a limit, kept as an item)
+- [ ] **Infinity II and III**: further levels of Infinity, which also keep special arrows from being used up
+  - II: all special arrows except the overpowered ones
+  - III: all arrows
+  - Decide: which arrows are only covered by III (suggestion: Emerald Arrows and all tipped arrows, so II covers
+    Obsidian, Diamond and spectral arrows)
+  - Decide: how to get them (suggestion: II by combining two Infinity I books in an anvil, III only from the advanced
+    enchanting table, so that it stays an endgame reward)
 
 ## Endgame
 
