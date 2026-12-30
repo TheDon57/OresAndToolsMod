@@ -441,6 +441,39 @@ def wolf_armor(jar):
     yield "item/steel_wolf_armor_overlay", jar.texture("item/wolf_armor_overlay")
 
 
+# A horseshoe magnet: O outline, L, S and D light to dark steel, R and r its red tips
+MAGNET = [
+    "................",
+    "................",
+    "..OOOO....OOOO..",
+    "..ORRO....ORRO..",
+    "..OrRO....OrRO..",
+    "..OrRO....OrRO..",
+    "..OLSO....OSDO..",
+    "..OLSO....OSDO..",
+    "..OLSO....OSDO..",
+    "..OLSSO..OSSDO..",
+    "..OLSSSOOSSSDO..",
+    "...OLSSSSSSDO...",
+    "....OLSSSSDO....",
+    ".....ODDDDO.....",
+    "......OOOO......",
+    "................",
+]
+MAGNET_STEEL = {"O": (29, 29, 29), "L": (185, 185, 185), "S": (111, 111, 111), "D": (81, 81, 81)}
+
+
+def magnet(tips):
+    """The magnet's icon with the given colors of the tips, R and r."""
+    colors = MAGNET_STEEL | tips
+    icon = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(MAGNET):
+        for x, key in enumerate(row):
+            if key != ".":
+                icon.putpixel((x, y), colors[key] + (255,))
+    return icon
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -509,11 +542,14 @@ def main():
     for path, texture in wolf_armor(jar):
         (TEXTURES / path).parent.mkdir(parents=True, exist_ok=True)
         texture.save(TEXTURES / f"{path}.png")
+    magnet({"R": (184, 24, 16), "r": (255, 96, 72)}).save(TEXTURES / "item/magnet.png")
+    # Switched off the tips lose their color
+    magnet({"R": (74, 58, 58), "r": (104, 88, 88)}).save(TEXTURES / "item/magnet_off.png")
     (TEXTURES / "palettes/trim").mkdir(parents=True, exist_ok=True)
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet and the trim palettes")
 
 
 if __name__ == "__main__":

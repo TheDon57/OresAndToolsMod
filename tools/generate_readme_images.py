@@ -508,7 +508,7 @@ def draw_recipes():
     save_recipe("crying_obsidian", crafting_frames(recipe("crying_obsidian", "minecraft")))
 
     for name in ["shulker_backpack", "enderite_chest", "enderite_chest_upgrade", "enderite_bow", "obsidian_shield",
-                 "dragons_apple", "improvised_reactor"]:
+                 "dragons_apple", "improvised_reactor", "magnet"]:
         single(name, name)
 
     for shape in ["shovel", "pickaxe", "axe", "hoe", "sword", "spear", *ARMOR, *ANIMAL_ARMOR]:
@@ -553,7 +553,7 @@ def draw_icons():
                  "uranium_nugget", "uranium_ingot", "enderite_dust", "enderite_ingot", "enderite_leather",
                  "enderite_upgrade_smithing_template", "diamond_shard", "emerald_shard", "shulker_backpack",
                  "enderite_chest_upgrade", "enderite_bow", "obsidian_shield", "dragons_apple", "improvised_reactor",
-                 "steel_wolf_armor",
+                 "steel_wolf_armor", "magnet",
                  *[f"{material}_{piece}" for material in SETS for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]],
                  *[f"{material}_hammer" for material in [*HAMMERS, "netherite"]]]:
         save_icon(f"{MOD}:{name}")

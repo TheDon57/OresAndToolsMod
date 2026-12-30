@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.datagen;
 
+import de.thedon.oresandtools.item.ModDataComponents;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
@@ -108,6 +109,9 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.ENDERITE_LEATHER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.DRAGONS_APPLE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SHULKER_BACKPACK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateBooleanDispatch(ModItems.MAGNET.get(), ItemModelUtils.hasComponent(ModDataComponents.MAGNET_OFF.get()),
+                ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.MAGNET.get(), "_off", ModelTemplates.FLAT_ITEM)),
+                ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.MAGNET.get(), ModelTemplates.FLAT_ITEM)));
 
         /* TOOLS */
         itemModels.generateFlatItem(ModItems.WOODEN_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);

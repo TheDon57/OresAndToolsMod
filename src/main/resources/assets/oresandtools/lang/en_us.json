@@ -19,6 +19,7 @@
   "item.oresandtools.enderite_upgrade_smithing_template": "Enderite Upgrade",
   "item.oresandtools.enderite_chest_upgrade": "Enderite Chest Upgrade",
   "item.oresandtools.dragons_apple" : "Dragon's Apple",
+  "item.oresandtools.magnet": "Magnet",
   "item.oresandtools.shulker_backpack" : "Shulker Backpack",
 
   "item.oresandtools.smithing_template.enderite_upgrade.additions_slot_description": "Add Enderite Ingot",
@@ -284,6 +285,9 @@
   "itemGroup.oresandtools.oat_ores_tab": "OAT Ores",
 
   "tooltip.oresandtools.hold_shift": "Hold SHIFT for more info",
+  "tooltip.oresandtools.magnet": "Pulls items to you while you hold it. Sneak and use it to switch it off.",
+  "message.oresandtools.magnet_on": "Magnet on",
+  "message.oresandtools.magnet_off": "Magnet off",
   "tooltip.oresandtools.auto_smelt": "Auto-smelt: mined blocks drop their furnace result.",
   "tooltip.oresandtools.auto_smelt_off": "Sneak or use Silk Touch to turn it off.",
   "tooltip.oresandtools.netherite_ingot": "It would be ridiculous to throw it in lava, or? OR?",
@@ -384,6 +388,8 @@
   "tooltip.oresandtools.uranium_chestplate": "Set bonus: Immune to radiation, irradiates nearby monsters.",
   "tooltip.oresandtools.uranium_leggings": "Set bonus: Immune to radiation, irradiates nearby monsters.",
   "tooltip.oresandtools.uranium_boots": "Set bonus: Immune to radiation, irradiates nearby monsters.",
+  "oresandtools.configuration.magnet_range": "Magnet Range",
+  "oresandtools.configuration.magnet_range.tooltip": "How far in blocks a held magnet pulls items to you. 0 turns it off",
   "oresandtools.configuration.radiation_aura_range": "Radiation Aura Range",
   "oresandtools.configuration.radiation_aura_range.tooltip": "How far in blocks the full uranium armor irradiates hostile mobs. 0 turns the aura off",
 

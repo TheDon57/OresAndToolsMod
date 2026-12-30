@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "component": "oresandtools:magnet_off",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "oresandtools:item/magnet"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "oresandtools:item/magnet_off"
+    },
+    "property": "minecraft:has_component"
+  }
+}

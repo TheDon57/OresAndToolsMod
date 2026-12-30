@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T19:51:00.748735254	Registries for Ores and Tools reloadable registries
+// 26.3	2026-12-30T20:29:55.681813533	Registries for Ores and Tools reloadable registries
 d78a76d89acfcd9997a4655d6628ecdaeec1b050 data/minecraft/advancement/recipes/building_blocks/crying_obsidian.json
 547d351a2a7fe4659a9577f8c18226220bc83bbd data/minecraft/advancement/recipes/combat/enderite_boots_smithing.json
 88b5644207fe3aaf397901871bf1588d23f2cc1b data/minecraft/advancement/recipes/combat/enderite_chestplate_smithing.json
@@ -433,6 +433,7 @@ aca8508923dadf2f116d7dcaf188d38b6bae9e33 data/oresandtools/advancement/recipes/t
 8942b70ecfb04f4bd82f236c943aff22129d130b data/oresandtools/advancement/recipes/tools/hardened_diamond_pickaxe.json
 f5f291cc0f804d5cb8eeadb93645d200c124a961 data/oresandtools/advancement/recipes/tools/hardened_diamond_shovel.json
 6cdc9a8091b2f4cc89b933cd2822b307410b6acd data/oresandtools/advancement/recipes/tools/iron_hammer.json
+9aa24fa556b7693e05e0fc9d401bd5e55d67ec5c data/oresandtools/advancement/recipes/tools/magnet.json
 5e13a269ed09e6c71932c4a4db04be777b01c4a8 data/oresandtools/advancement/recipes/tools/obsidian_axe.json
 30e0af91f76680c91905dcfe11841f86d7ceefff data/oresandtools/advancement/recipes/tools/obsidian_hammer.json
 10015cfba504d6c81612bccee18c9b632ab37200 data/oresandtools/advancement/recipes/tools/obsidian_hoe.json
@@ -836,6 +837,7 @@ e6c07c7772189b300c36e4c9aee403c38e83ea4b data/oresandtools/recipe/lapis_lazuli_f
 75a3cfc6b51997fc80336a3fcdf783fcdce381b1 data/oresandtools/recipe/lapis_lazuli_from_smelting_netherrack_lapis_ore.json
 2fe76f2fbb4ea99d94640a955d40ea49eaa51f5e data/oresandtools/recipe/lapis_lazuli_from_smelting_sulfur_lapis_ore.json
 b05a434ccbc14f3fb9c6f3737dc0d2092aa40215 data/oresandtools/recipe/lapis_lazuli_from_smelting_tuff_lapis_ore.json
+8acf57231594dbb671e943d5e3c699c746f2f947 data/oresandtools/recipe/magnet.json
 a59c85cdb88fcda1c6f07ee46953e113ac30c519 data/oresandtools/recipe/netherrack_from_blasting_netherrack_xp_ore.json
 0fb5379e26bb754a652ebe15ad23d5aab0ba691b data/oresandtools/recipe/netherrack_from_smelting_netherrack_xp_ore.json
 a0989c6abc07ce328a87a96a951e41f320407fb8 data/oresandtools/recipe/obsidian.json

@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T19:50:42.418387355	Model Definitions - oresandtools
+// 26.3	2026-12-30T20:29:55.689090313	Model Definitions - oresandtools
 560afe2c48452cc18b97eafd30d27121c1241d4d assets/oresandtools/blockstates/andesite_coal_ore.json
 86ef85215cc9ef7068d50272b0a4f687b24f2391 assets/oresandtools/blockstates/andesite_copper_ore.json
 a612c86bd5a6dbae04139fb67f80d2e18b693a9b assets/oresandtools/blockstates/andesite_diamond_ore.json
@@ -317,6 +317,7 @@ c6e7d98070177346d71690efd8dfd1d7953cfb10 assets/oresandtools/items/heating_ingot
 cdfce879220b0f511e34354c4be734ff2d6e8dd2 assets/oresandtools/items/heating_ingot_3.json
 8c5388b8aef81d666ea40ed084c7002c63647708 assets/oresandtools/items/improvised_reactor.json
 680ab5eb64c934ba264a394cc00276965296fe2b assets/oresandtools/items/iron_hammer.json
+c68e63c30bec3f82d731a571b4f2c4fcaa5f97f9 assets/oresandtools/items/magnet.json
 7e800526d344cdd2dd6b9270c7f00673c3333343 assets/oresandtools/items/molten_axe.json
 86893a9105749092a67e45e2351df4378e1ff59d assets/oresandtools/items/molten_boots.json
 f807ba74c3034446d1189ed76e52a5f95590a3fb assets/oresandtools/items/molten_chestplate.json
@@ -644,6 +645,8 @@ d762d0b6579f41c39e4907818a17e0044b67ab0f assets/oresandtools/models/item/hardene
 4113a7bc3d58f74d0d12c47d22db9875fb765daf assets/oresandtools/models/item/heating_ingot_3.json
 8a11bec0a99beee3a133ddbacd2e7c4035f7e98c assets/oresandtools/models/item/improvised_reactor.json
 4d89bc3b7ec40dee4b9e1cdf638d033aad80dd00 assets/oresandtools/models/item/iron_hammer.json
+845611a11fad4e2f454086e6ff96e0a11c4b3dce assets/oresandtools/models/item/magnet.json
+5430a5d074e7e8d15ff71f1f21fc4181645d7992 assets/oresandtools/models/item/magnet_off.json
 9db62f8d676476581e779210befce66701ea47e6 assets/oresandtools/models/item/molten_axe.json
 604fa3972636a8a7a8f7550e6fa38247d755d3c4 assets/oresandtools/models/item/molten_boots.json
 0a9e641f6869b9c95c817d62d006c015cb1044e2 assets/oresandtools/models/item/molten_chestplate.json

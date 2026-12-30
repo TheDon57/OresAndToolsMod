@@ -153,6 +153,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("VVV")
                 .unlockedBy(getHasMaterials(ModItems.ENDERITE_LEATHER.get()), has(ModTags.Items.ENDERITE_LEATHER_MATERIALS))
                 .save(output);
+        // The shape of a horseshoe magnet with red tips
+        shaped(RecipeCategory.TOOLS, ModItems.MAGNET.get())
+                .define('#', ModTags.Items.STEEL_TOOL_MATERIALS)
+                .define('R', Items.REDSTONE)
+                .pattern("R R")
+                .pattern("# #")
+                .pattern("###")
+                .unlockedBy(getHasName(ModItems.STEEL_INGOT), has(ModTags.Items.STEEL_TOOL_MATERIALS))
+                .save(output);
+
         shaped(RecipeCategory.MISC, ModItems.SHULKER_BACKPACK.get())
                 .define('L', ModItems.ENDERITE_LEATHER.get())
                 .define('I', ModItems.ENDERITE_INGOT.get())

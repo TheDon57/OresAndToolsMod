@@ -250,6 +250,7 @@ Six of the new materials work as armor trim materials in the smithing table, tog
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Item | What it does |
 |:-:|---|---|
+| <img src="docs/images/icons/magnet.png" width="32" alt="Magnet" title="Magnet"> | **Magnet** | While you hold it, in either hand, items within 5 blocks fly to you, so keep it in your off hand while mining. Sneak and use it to switch it off and on. It leaves alone what you throw away yourself, and it never wears out. |
 | <img src="docs/images/icons/shulker_backpack.png" width="32" alt="Shulker Backpack" title="Shulker Backpack"> | **Shulker Backpack** | A portable inventory with 54 slots, opened by using the item. It can't be put into shulker boxes and doesn't burn. |
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | **Enderite Chest** | A chest with 54 slots; two side by side form a Large Enderite Chest with 108 slots. |
 | <img src="docs/images/icons/enderite_chest_upgrade.png" width="32" alt="Enderite Chest Upgrade" title="Enderite Chest Upgrade"> | **Enderite Chest Upgrade** | Use it on a wooden or copper chest to turn it into an Enderite Chest, keeping its contents and name. A double chest needs two upgrades. |
@@ -366,6 +367,7 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 
 | Result | Ingredients | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|
+| **Magnet** | Redstone, Steel Ingots | <img src="docs/images/recipes/magnet.png" width="268" alt="Recipe: Magnet"> |
 | **Shulker Backpack** | Enderite Leather, shulker boxes, Enderite Ingots, eye of ender | <img src="docs/images/recipes/shulker_backpack.png" width="268" alt="Recipe: Shulker Backpack"> |
 | **Enderite Chest** | Steel Ingots, Enderite Ingot, chest | <img src="docs/images/recipes/enderite_chest.png" width="268" alt="Recipe: Enderite Chest"> |
 | **Enderite Chest Upgrade** | Steel Ingots, Enderite Ingot | <img src="docs/images/recipes/enderite_chest_upgrade.png" width="268" alt="Recipe: Enderite Chest Upgrade"> |
@@ -394,6 +396,7 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | `radiation_level_3_damage` | 12 | Damage of Radiation III each time |
 | `radiation_level_3_duration` | 4800 | How long Radiation III lasts, in ticks |
 | `radiation_aura_range` | 3 | How far in blocks full uranium armor irradiates monsters, 0 turns it off |
+| `magnet_range` | 5 | How far in blocks a held Magnet pulls items to you, 0 turns it off |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |
 | `molten_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |
 | `molten_fire_reflect_duration` | 50 | How long attackers burn, in ticks (Molten set) |

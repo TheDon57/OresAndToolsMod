@@ -11,8 +11,7 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 
 ## New gear and gadgets
 
-- [ ] **Magnet** (Steel and redstone): pulls nearby drops to the player
-  - Decide: range, on/off switch, wear (suggestion: switchable, range in the config, never wears out)
+- [x] **Magnet** (Steel and redstone): pulls nearby drops to the player while held
 - [ ] **Better arrows** from obsidian, diamond and/or emerald shards
   - Decide: which arrows and what each does (suggestion: Obsidian knocks back further, Diamond hits harder)
 - [ ] **Experience storage (tome)**: stores levels so they aren't lost on a risky trip

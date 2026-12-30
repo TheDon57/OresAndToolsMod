@@ -39,6 +39,8 @@ public class ModItems {
     public static final DeferredItem<Item> ENDERITE_LEATHER = ITEMS.registerItem("enderite_leather", Item::new);
     public static final DeferredItem<Item> SHULKER_BACKPACK = ITEMS.registerItem("shulker_backpack", properties -> new BackpackItem(properties.fireResistant(), false));
 
+    public static final DeferredItem<Item> MAGNET = ITEMS.registerItem("magnet", MagnetItem::new);
+
     /* TOOLS */
     public static final DeferredItem<Item> WOODEN_HAMMER = ITEMS.registerItem("wooden_hammer", properties -> new HammerItem(ToolMaterial.WOOD, 8f, -3.7f, properties));
     public static final DeferredItem<Item> COPPER_HAMMER = ITEMS.registerItem("copper_hammer", properties -> new HammerItem(ToolMaterial.COPPER, 9f, -3.7f, properties));

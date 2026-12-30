@@ -7,6 +7,7 @@ import de.thedon.oresandtools.render.RadiationHeartType;
 import de.thedon.oresandtools.effect.ModEffects;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.item.custom.ModTooltips;
+import de.thedon.oresandtools.item.ModDataComponents;
 import net.neoforged.neoforge.common.tooltip.TooltipLocation;
 import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
 import com.mojang.logging.LogUtils;
@@ -53,6 +54,7 @@ public class OresAndToolsMod {
         ModCreativeModeTabs.register(modEventBus);
 
         ModItems.register(modEventBus);
+        ModDataComponents.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
 
