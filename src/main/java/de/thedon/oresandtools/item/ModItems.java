@@ -42,6 +42,10 @@ public class ModItems {
 
     public static final DeferredItem<Item> MAGNET = ITEMS.registerItem("magnet", MagnetItem::new);
 
+    /* TOMES */
+    public static final DeferredItem<Item> TOME = ITEMS.registerItem("tome", TomeItem::new);
+    public static final DeferredItem<Item> ENDER_TOME = ITEMS.registerItem("ender_tome", EnderTomeItem::new);
+
     /* TOOLS */
     public static final DeferredItem<Item> WOODEN_HAMMER = ITEMS.registerItem("wooden_hammer", properties -> new HammerItem(ToolMaterial.WOOD, 8f, -3.7f, properties));
     public static final DeferredItem<Item> COPPER_HAMMER = ITEMS.registerItem("copper_hammer", properties -> new HammerItem(ToolMaterial.COPPER, 9f, -3.7f, properties));

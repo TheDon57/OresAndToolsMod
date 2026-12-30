@@ -256,6 +256,8 @@ Six of the new materials work as armor trim materials in the smithing table, tog
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Item | What it does |
 |:-:|---|---|
 | <img src="docs/images/icons/magnet.png" width="32" alt="Magnet" title="Magnet"> | **Magnet** | While you hold it, in either hand, items within 5 blocks fly to you, so keep it in your off hand while mining. Sneak and use it to switch it off and on. It leaves alone what you throw away yourself, and it never wears out. |
+| <img src="docs/images/icons/tome.png" width="32" alt="Tome" title="Tome"> | **Tome** | Keeps experience, without a limit. See [Tomes](#tomes). |
+| <img src="docs/images/icons/ender_tome.png" width="32" alt="Ender Tome" title="Ender Tome"> | **Ender Tome** | Keeps your experience like an Ender Chest keeps your items. See [Tomes](#tomes). |
 | <img src="docs/images/icons/shulker_backpack.png" width="32" alt="Shulker Backpack" title="Shulker Backpack"> | **Shulker Backpack** | A portable inventory with 54 slots, opened by using the item. It can't be put into shulker boxes and doesn't burn. |
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | **Enderite Chest** | A chest with 54 slots; two side by side form a Large Enderite Chest with 108 slots. |
 | <img src="docs/images/icons/enderite_chest_upgrade.png" width="32" alt="Enderite Chest Upgrade" title="Enderite Chest Upgrade"> | **Enderite Chest Upgrade** | Use it on a wooden or copper chest to turn it into an Enderite Chest, keeping its contents and name. A double chest needs two upgrades. |
@@ -268,6 +270,15 @@ Six of the new materials work as armor trim materials in the smithing table, tog
 | <img src="docs/images/icons/improvised_reactor.png" width="32" alt="Improvised Reactor" title="Improvised Reactor"> | **Improvised Reactor** | A furnace fuel which lasts for 1024 items. |
 
 The three arrows work with bows, crossbows, the Enderite Bow and dispensers, and can be picked up again like normal arrows. Infinity doesn't apply to them.
+
+### Tomes
+
+Put a tome on a **lectern** and use the lectern to open it: your experience is on the left page, the tome's on the right one. **Store** takes your bar down to the start of your level (or one whole level if it is empty), **Take** fills it up to your next level, and **Store All** and **Take All** move everything. With **Shift**, Store and Take move **5 levels** at once, with **Ctrl** **10**: your level changes by exactly that much and the bar is left empty, or everything there is if it is less. Both pages show it like the experience bar, and the tome's tooltip names the level. It is kept as experience points, so nothing is gained or lost: a book holding "level 1" lifts a level 30 player only a little, not to level 31.
+
+- A **Tome** holds the experience itself. Anyone who has the book gets it, and if the book is destroyed it is gone.
+- An **Ender Tome** holds nothing itself. Everybody finds their own experience in any Ender Tome, and it survives your death and the loss of the book. To craft one, the Tome has to be empty.
+
+A tome with experience in it (for an Ender Tome: yours) shimmers like an enchanted item and has a cyan name. On a lectern, both tomes look different from other books and from each other.
 
 ## Blocks
 
@@ -378,6 +389,8 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 | Result | Ingredients | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|
 | **Magnet** | Redstone, Steel Ingots | <img src="docs/images/recipes/magnet.png" width="268" alt="Recipe: Magnet"> |
+| **Tome** | Book, emeralds, lapis lazuli | <img src="docs/images/recipes/tome.png" width="268" alt="Recipe: Tome"> |
+| **Ender Tome** | Empty Tome, Enderite Leather, eyes of ender, Obsidian Shards | <img src="docs/images/recipes/ender_tome.png" width="268" alt="Recipe: Ender Tome"> |
 | **Shulker Backpack** | Enderite Leather, shulker boxes, Enderite Ingots, eye of ender | <img src="docs/images/recipes/shulker_backpack.png" width="268" alt="Recipe: Shulker Backpack"> |
 | **Enderite Chest** | Steel Ingots, Enderite Ingot, chest | <img src="docs/images/recipes/enderite_chest.png" width="268" alt="Recipe: Enderite Chest"> |
 | **Enderite Chest Upgrade** | Steel Ingots, Enderite Ingot | <img src="docs/images/recipes/enderite_chest_upgrade.png" width="268" alt="Recipe: Enderite Chest Upgrade"> |

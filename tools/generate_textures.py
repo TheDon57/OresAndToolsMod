@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor, arrow and armor trim textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor, tome, arrow and armor trim textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -476,6 +476,87 @@ def arrow(shape, shard, head):
     return image
 
 
+def tome(jar, cover, gem):
+    """Vanilla's book with another cover and a gem set into it."""
+    image = jar.texture("item/book")
+    # The cover and its outline are the brown pixels, the pages are gray
+    pixels = [(x, y) for y in range(16) for x in range(16)
+              if image.getpixel((x, y))[3] and not is_gray(image.getpixel((x, y)))]
+    shades = sorted({image.getpixel(pos) for pos in pixels}, key=luminance)
+    for pos in pixels:
+        image.putpixel(pos, (*cover[shades.index(image.getpixel(pos))], 255))
+    for pos, color in zip([(8, 4), (7, 5), (8, 5), (9, 5), (8, 6)], [gem[1], gem[1], gem[2], gem[0], gem[0]]):
+        image.putpixel(pos, (*color, 255))
+    return image
+
+
+def shade(color, pixel, reference):
+    """The colour as much darker or lighter as the pixel is than the reference."""
+    return scale((*color, 255), luminance(pixel) / luminance(reference))
+
+
+def tome_gui(jar, cover, stitches, metal):
+    """An open book made of two of vanilla's book pages, in another cover and with metal corners."""
+    # One page of vanilla's book without the edge of the cover at its spine
+    page = jar.texture("gui/book").crop((26, 1, 166, 181))
+    width, height = page.width * 2, page.height
+    book = Image.new("RGBA", (width, height))
+    book.paste(page.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (0, 0))
+    book.paste(page, (page.width, 0))
+    for y in range(height):
+        for x in range(width):
+            pixel = book.getpixel((x, y))
+            r, g, b, a = pixel
+            if not a:
+                continue
+            spine = abs(x - (page.width - 0.5))
+            if spine < 12 and r > 2 * g:
+                book.putpixel((x, y), shade(stitches, pixel, (170, 30, 22)))
+            elif r > 1.5 * g and b < 80:
+                corner = min(x, width - 1 - x) + min(y, height - 1 - y)
+                color = metal if corner < 19 else cover
+                if corner in (19, 20):
+                    color = tuple(c // 2 for c in cover)
+                book.putpixel((x, y), shade(color, pixel, (101, 40, 22)))
+            elif spine < 3:
+                # The fold between the pages
+                book.putpixel((x, y), scale(pixel, 0.82 if spine < 1 else 0.9))
+    canvas = Image.new("RGBA", (512, 256))
+    canvas.paste(book, (0, 0))
+    return canvas
+
+
+# Where the pages are on the texture of the book model, each 5 pixels wide and 8 high
+BOOK_PAGES = [(1, 11), (7, 11), (13, 11), (19, 11), (24, 10), (29, 10)]
+
+
+def lectern_book(jar, cover, metal, binding, emblem, paper=None):
+    """The texture of the book on a lectern: another cover and something drawn onto the pages."""
+    image = jar.texture("entity/enchantment/enchanting_table_book")
+    for y in range(10):
+        for x in range(28):
+            pixel = image.getpixel((x, y))
+            r, g, b, a = pixel
+            if not a or r + g + b == 0:
+                continue
+            if r > 250 and g > 150:
+                image.putpixel((x, y), shade(metal, pixel, (255, 200, 0)))
+            elif g > 200:
+                image.putpixel((x, y), shade(binding, pixel, (240, 228, 215)))
+            else:
+                image.putpixel((x, y), shade(cover, pixel, (135, 86, 34)))
+    if paper:
+        for y in range(10, 19):
+            for x in range(34):
+                pixel = image.getpixel((x, y))
+                if pixel[3] and sum(pixel[:3]) > 100:
+                    image.putpixel((x, y), shade(paper, pixel, (223, 211, 166)))
+    for left, top in BOOK_PAGES:
+        for (x, y), color in emblem.items():
+            image.putpixel((left + x, top + y), (*color, 255))
+    return image
+
+
 def magnet(tips):
     """The magnet's icon with the given colors of the tips, R and r."""
     colors = MAGNET_STEEL | tips
@@ -558,6 +639,27 @@ def main():
     magnet({"R": (184, 24, 16), "r": (255, 96, 72)}).save(TEXTURES / "item/magnet.png")
     # Switched off the tips lose their color
     magnet({"R": (74, 58, 58), "r": (104, 88, 88)}).save(TEXTURES / "item/magnet_off.png")
+    # Emerald green with a lapis, and the dark teal of the Ender Chest with an ender eye
+    tome(jar, [(0, 26, 8), (2, 59, 17), (6, 92, 30), (10, 122, 40), (14, 140, 46), (23, 166, 58)],
+         [(16, 52, 130), (38, 86, 190), (116, 160, 240)]).save(TEXTURES / "item/tome.png")
+    tome(jar, [(6, 12, 14), (13, 26, 30), (21, 40, 45), (28, 52, 58), (34, 63, 69), (46, 82, 88)],
+         [(20, 110, 84), (52, 180, 130), (190, 255, 210)]).save(TEXTURES / "item/ender_tome.png")
+    (TEXTURES / "gui").mkdir(exist_ok=True)
+    tome_gui(jar, (20, 98, 44), (44, 92, 196), (206, 164, 62)).save(TEXTURES / "gui/tome.png")
+    tome_gui(jar, (34, 62, 70), (40, 160, 118), (104, 196, 160)).save(TEXTURES / "gui/ender_tome.png")
+    (TEXTURES / "entity/enchantment").mkdir(parents=True, exist_ok=True)
+    # A green gem with a lapis on each page
+    leaf, lapis = (16, 134, 46), (44, 92, 196)
+    gem = {(2, 2): leaf, (1, 3): leaf, (2, 3): lapis, (3, 3): leaf, (1, 4): leaf, (2, 4): lapis, (3, 4): leaf,
+           (2, 5): leaf}
+    lectern_book(jar, (20, 98, 44), (206, 164, 62), (44, 92, 196), gem).save(
+        TEXTURES / "entity/enchantment/tome_book.png")
+    # Dark pages with an ender eye between two lines of script
+    glow, deep = (110, 232, 170), (8, 40, 34)
+    eye = {(1, 1): glow, (2, 1): glow, (2, 3): glow, (1, 4): glow, (2, 4): deep, (3, 4): glow, (2, 5): glow,
+           (2, 6): glow, (3, 6): glow}
+    lectern_book(jar, (34, 62, 70), (104, 196, 160), (40, 160, 118), eye, paper=(46, 44, 72)).save(
+        TEXTURES / "entity/enchantment/ender_tome_book.png")
     (TEXTURES / "entity/projectiles").mkdir(parents=True, exist_ok=True)
     for material in ["obsidian", "diamond", "emerald"]:
         shard = mod_texture(f"item/{material}_shard")
@@ -570,7 +672,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet, the arrows and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet, the tomes, the arrows and the trim palettes")
 
 
 if __name__ == "__main__":

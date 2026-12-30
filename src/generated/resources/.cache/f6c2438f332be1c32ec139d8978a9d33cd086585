@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T20:55:52.297900022	Model Definitions - oresandtools
+// 26.3	2026-12-30T23:32:59.113233898	Model Definitions - oresandtools
 560afe2c48452cc18b97eafd30d27121c1241d4d assets/oresandtools/blockstates/andesite_coal_ore.json
 86ef85215cc9ef7068d50272b0a4f687b24f2391 assets/oresandtools/blockstates/andesite_copper_ore.json
 a612c86bd5a6dbae04139fb67f80d2e18b693a9b assets/oresandtools/blockstates/andesite_diamond_ore.json
@@ -257,6 +257,7 @@ b75f6d07b2eb1f650295c1d40de36123f52b7c50 assets/oresandtools/items/emerald_nauti
 e8ba1dd5ac2c9fab11398c50974b475570592546 assets/oresandtools/items/emerald_shovel.json
 bbec6f309b7adc1c1464d5dc825dcba8d6104c23 assets/oresandtools/items/emerald_spear.json
 1ce75199fee1bfce6f272a58e96c01e3273419ae assets/oresandtools/items/emerald_sword.json
+07ccb8a3df20c10f8ecc12bb147816fc84d7ec18 assets/oresandtools/items/ender_tome.json
 35c6694f64170676facce7c2ce2fba6dfdc198b2 assets/oresandtools/items/enderite_anvil.json
 7f7693da4e992bc1963d15bcce721ead793f30b8 assets/oresandtools/items/enderite_axe.json
 3e9e0681e9ca7e286e987e8f111119ce54ef6dd2 assets/oresandtools/items/enderite_block.json
@@ -399,6 +400,7 @@ cc0c13174e3809170a19a018b5fd78044a2c41a9 assets/oresandtools/items/sulfur_quartz
 a5ee021f5def5910a46adc23ca451c309ef8aa47 assets/oresandtools/items/sulfur_redstone_ore.json
 243f0d325623c75b4accd4a01972c263beec8457 assets/oresandtools/items/sulfur_uranium_ore.json
 365e50ade2b0f5b33b9efa8cedae56261563a710 assets/oresandtools/items/sulfur_xp_ore.json
+4c62cd7d66ebbedb329d876b308802e2a4c77be5 assets/oresandtools/items/tome.json
 df8d25d12b50f94b74afdad5dd6964f01e02f2b5 assets/oresandtools/items/tuff_coal_ore.json
 42209d75f3ebbf7d20ee20be29ef9c0492379992 assets/oresandtools/items/tuff_copper_ore.json
 f0aebf52d3987eb7a53b46c319245f859ef1d09c assets/oresandtools/items/tuff_diamond_ore.json
@@ -605,6 +607,7 @@ f7f1d05eeeb056400c39268ba1d4ad254886f56c assets/oresandtools/models/item/emerald
 9f69e62ee5b237eb892547292dce8819976fdbc3 assets/oresandtools/models/item/emerald_spear.json
 3a09767e68b6daf37409abf4cc1614201f72621a assets/oresandtools/models/item/emerald_spear_in_hand.json
 99601a2593150752f87552ad9ff156b1a6a79cc6 assets/oresandtools/models/item/emerald_sword.json
+f48266feb7a62043561ce26b4134d9839d2f952f assets/oresandtools/models/item/ender_tome.json
 90199b3175717635582fd34383ed9e87926df636 assets/oresandtools/models/item/enderite_axe.json
 a36a25f3fbc1467954902da844b626eaef8f79ae assets/oresandtools/models/item/enderite_boots.json
 0cdc4698f9826dce028e8163c3a1dcdd315e915e assets/oresandtools/models/item/enderite_bow.json
@@ -705,6 +708,7 @@ a50f0ed7ff68a8b5299a95b6edf9c4651879ea22 assets/oresandtools/models/item/steel_s
 61ae4221a2a6bbcc8b701c0cd4ed83ad73d7ab49 assets/oresandtools/models/item/steel_wolf_armor.json
 6dc51a7b956c99e03a748b3172fea76c60d32627 assets/oresandtools/models/item/steel_wolf_armor_dyed.json
 ffff2baf77eedf9ee7ce0039d67640b440165190 assets/oresandtools/models/item/stone_hammer.json
+9fad79bbb597fac0a07ee930bf335683751a2337 assets/oresandtools/models/item/tome.json
 700904fa319162a57d67d25c56f62871ea34239c assets/oresandtools/models/item/uranium_axe.json
 db2ebf3a338683058f85edfb2a63738de82826aa assets/oresandtools/models/item/uranium_boots.json
 adcd0d59abc21acdabc740e12e02c3c0076f1fff assets/oresandtools/models/item/uranium_chestplate.json

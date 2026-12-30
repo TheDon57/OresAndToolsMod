@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.screen;
 
+import de.thedon.oresandtools.screen.custom.TomeMenu;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.screen.custom.BackpackMenu;
 import de.thedon.oresandtools.screen.custom.EnderiteChestMenu;
@@ -22,6 +23,8 @@ public class ModMenuTypes {
     public static final Supplier<MenuType<EnderiteChestMenu>> ENDERITE_CHEST_MENU_9x12 = registerMenuType("enderite_chest_menu_9x12", EnderiteChestMenu::menu9x12);
 
     public static final Supplier<MenuType<ModAnvilMenu>> ENDERITE_ANVIL_MENU = registerMenuType("enderite_anvil_menu", ModAnvilMenu::enderite);
+
+    public static final Supplier<MenuType<TomeMenu>> TOME_MENU = registerMenuType("tome_menu", TomeMenu::new);
 
     private static <T extends AbstractContainerMenu> Supplier<MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory) {
         return MENUS.register(name, () -> IMenuTypeExtension.create(factory));

@@ -318,6 +318,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.OBSIDIAN_BOOTS.get()))
                 .add(key(ModItems.ENDERITE_BOOTS.get()));
 
+        // Lets them be put on a lectern
+        tag(ItemTags.LECTERN_BOOKS)
+                .add(key(ModItems.TOME.get()))
+                .add(key(ModItems.ENDER_TOME.get()));
+
         // What bows and crossbows accept
         tag(ItemTags.ARROWS)
                 .add(key(ModItems.OBSIDIAN_ARROW.get()))

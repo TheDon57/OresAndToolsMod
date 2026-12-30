@@ -1,5 +1,9 @@
 package de.thedon.oresandtools;
 
+import de.thedon.oresandtools.render.TomeLecternRenderer;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import de.thedon.oresandtools.attachment.ModAttachments;
+import de.thedon.oresandtools.screen.custom.TomeScreen;
 import de.thedon.oresandtools.render.ArmorOverlayLayer;
 import net.neoforged.neoforge.client.event.PlayerHeartTypeEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -61,6 +65,7 @@ public class OresAndToolsMod {
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModAttachments.register(modEventBus);
 
         ModLootModifiers.register(modEventBus);
         ModFuels.register(modEventBus);
@@ -114,6 +119,8 @@ public class OresAndToolsMod {
         @SubscribeEvent
         public static void onRegisterEntityRenderers(final EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModBlockEntities.ENDERITE_CHEST.get(), EnderiteChestRenderer::new);
+            // Replaces vanilla's, to give tomes their own look
+            event.registerBlockEntityRenderer(BlockEntityTypes.LECTERN, TomeLecternRenderer::new);
             event.registerEntityRenderer(ModEntities.OBSIDIAN_ARROW.get(), context -> new ShardArrowRenderer(context, "obsidian_arrow"));
             event.registerEntityRenderer(ModEntities.DIAMOND_ARROW.get(), context -> new ShardArrowRenderer(context, "diamond_arrow"));
             event.registerEntityRenderer(ModEntities.EMERALD_ARROW.get(), context -> new ShardArrowRenderer(context, "emerald_arrow"));
@@ -122,6 +129,7 @@ public class OresAndToolsMod {
         @SubscribeEvent
         public static void onRegisterMenuScreens(final RegisterMenuScreensEvent event) {
             event.register(ModMenuTypes.BACKPACK_MENU.get(), BackpackScreen::new);
+            event.register(ModMenuTypes.TOME_MENU.get(), TomeScreen::new);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_6x9.get(), EnderiteChestScreen::screen6x9);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_9x12.get(), EnderiteChestScreen::screen9x12);
             event.register(ModMenuTypes.ENDERITE_ANVIL_MENU.get(), AnvilScreen::new);

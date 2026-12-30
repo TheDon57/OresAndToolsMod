@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T22:59:22.126439019	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-30T23:32:59.112274013	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
 57704dbe3c9cb41c0ff41d27be41a740597dcdfa data/minecraft/tags/item/arrows.json
@@ -18,6 +18,7 @@ ead6d575afab48e03c20d1b91df28191c463fc17 data/minecraft/tags/item/head_armor.jso
 676399bf509b099cacf9d84a9be4cf15b1799bb3 data/minecraft/tags/item/hoes.json
 ceab5442ab8388cc8f0cb5e6971a45acbff3b9e5 data/minecraft/tags/item/iron_ores.json
 c0b0a4771724bdbf45991909ebf395a8d12fe9cc data/minecraft/tags/item/lapis_ores.json
+c9df1ea83b613544141013e2ae9839cdc222ee11 data/minecraft/tags/item/lectern_books.json
 639061794e3a9304180d5b82b19121accba04b8d data/minecraft/tags/item/leg_armor.json
 dcc95207c777a45645e6ca4f92b014487a3dbb4d data/minecraft/tags/item/pickaxes.json
 a2e25d4eee0475265353295f02a7c600ab624304 data/minecraft/tags/item/redstone_ores.json

@@ -1,5 +1,11 @@
 package de.thedon.oresandtools.event;
 
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import de.thedon.oresandtools.item.custom.TomeItem;
+import de.thedon.oresandtools.screen.custom.TomeMenu;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -125,6 +131,28 @@ public class ModEvents {
             double boosted = experience * (1 + bonus);
             int points = Mth.floor(boosted);
             return random.nextDouble() < boosted - points ? points + 1 : points;
+        }
+
+        /* A tome on a lectern opens its own screen instead of the one for reading */
+        @SubscribeEvent
+        public static void onTomeOnLectern(PlayerInteractEvent.RightClickBlock event) {
+            Player player = event.getEntity();
+            // The server alone knows what lies on a lectern
+            if (!(player instanceof ServerPlayer) || player.isSpectator()
+                    || !(event.getLevel().getBlockEntity(event.getPos()) instanceof LecternBlockEntity lectern)
+                    || !(lectern.getBook().getItem() instanceof TomeItem)) {
+                return;
+            }
+            // As with any block, sneaking with something in hand uses the item instead
+            if (player.isSecondaryUseActive()
+                    && !(player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty())) {
+                return;
+            }
+
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            player.openMenu(new SimpleMenuProvider((id, inventory, opener) -> new TomeMenu(id, lectern),
+                    lectern.getBook().getHoverName()));
         }
 
         @SubscribeEvent

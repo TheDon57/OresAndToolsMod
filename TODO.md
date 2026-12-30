@@ -13,8 +13,7 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 
 - [x] **Magnet** (Steel and redstone): pulls nearby drops to the player while held
 - [x] **Better arrows** from shards: Obsidian knocks back further, Diamond hits harder, a kill with Emerald gives double experience
-- [ ] **Experience storage (tome)**: stores levels so they aren't lost on a risky trip
-  - Decide: item or block, capacity, recipe (suggestion: a lapis based book without a limit, kept as an item)
+- [x] **Experience storage**: a Tome and an Ender Tome, used on a lectern
 - [ ] **Infinity II and III**: further levels of Infinity, which also keep special arrows from being used up
   - II: all special arrows except the overpowered ones
   - III: all arrows

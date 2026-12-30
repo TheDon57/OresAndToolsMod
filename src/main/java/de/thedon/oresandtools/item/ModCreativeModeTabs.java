@@ -42,6 +42,8 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.ENDERITE_LEATHER);
                 output.accept(ModItems.SHULKER_BACKPACK);
                 output.accept(ModItems.MAGNET);
+                output.accept(ModItems.TOME);
+                output.accept(ModItems.ENDER_TOME);
                 output.accept(ModItems.DRAGONS_APPLE);
 
                 output.accept(ModBlocks.STEEL_BLOCK);

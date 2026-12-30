@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:book",
+    "E": "minecraft:emerald",
+    "L": "minecraft:lapis_lazuli"
+  },
+  "pattern": [
+    "LEL",
+    "EBE",
+    "LEL"
+  ],
+  "result": {
+    "id": "oresandtools:tome"
+  }
+}

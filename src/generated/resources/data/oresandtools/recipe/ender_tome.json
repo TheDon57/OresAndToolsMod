@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "minecraft:ender_eye",
+    "L": "oresandtools:enderite_leather",
+    "S": "oresandtools:obsidian_shard",
+    "T": {
+      "neoforge:ingredient_type": "oresandtools:empty_tome"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "ETE",
+    "SLS"
+  ],
+  "result": {
+    "id": "oresandtools:ender_tome"
+  }
+}

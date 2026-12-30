@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "oresandtools:entity/enchantment/tome_book"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oresandtools:entity/enchantment/ender_tome_book"
+    }
+  ]
+}

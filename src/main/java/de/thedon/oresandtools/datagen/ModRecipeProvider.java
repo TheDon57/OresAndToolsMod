@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.datagen;
 
+import de.thedon.oresandtools.recipe.EmptyTomeIngredient;
 import net.minecraft.world.item.ItemStackTemplate;
 import java.util.Optional;
 import net.minecraft.advancements.Advancement;
@@ -182,6 +183,27 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("#")
                 .pattern("Y")
                 .unlockedBy(getHasName(ModItems.EMERALD_SHARD), has(ModItems.EMERALD_SHARD.get()))
+                .save(output);
+
+        shaped(RecipeCategory.TOOLS, ModItems.TOME.get())
+                .define('B', Items.BOOK)
+                .define('E', Items.EMERALD)
+                .define('L', Items.LAPIS_LAZULI)
+                .pattern("LEL")
+                .pattern("EBE")
+                .pattern("LEL")
+                .unlockedBy(getHasName(Items.BOOK), has(Items.EMERALD))
+                .save(output);
+
+        shaped(RecipeCategory.TOOLS, ModItems.ENDER_TOME.get())
+                .define('T', EmptyTomeIngredient.INSTANCE.toVanilla())
+                .define('L', ModItems.ENDERITE_LEATHER.get())
+                .define('E', Items.ENDER_EYE)
+                .define('S', ModItems.OBSIDIAN_SHARD.get())
+                .pattern("SLS")
+                .pattern("ETE")
+                .pattern("SLS")
+                .unlockedBy(getHasName(ModItems.TOME), has(ModItems.TOME.get()))
                 .save(output);
 
         // The shape of a horseshoe magnet with red tips

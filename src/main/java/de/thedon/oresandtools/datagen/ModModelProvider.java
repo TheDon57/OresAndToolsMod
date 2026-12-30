@@ -102,6 +102,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.HEATING_INGOT_3.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.MOLTEN_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.OBSIDIAN_SHARD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.TOME.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ENDER_TOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.OBSIDIAN_ARROW.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.DIAMOND_ARROW.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.EMERALD_ARROW.get(), ModelTemplates.FLAT_ITEM);

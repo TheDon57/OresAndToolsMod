@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.item.custom;
 
+import de.thedon.oresandtools.util.ExperiencePoints;
+import net.minecraft.ChatFormatting;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.util.ModTags;
@@ -20,6 +22,16 @@ public final class ModTooltips {
 
     public static void append(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Player player,
                               TooltipFlag flag, Consumer<Component> tooltipAdder) {
+        // The content of a tome is always shown, without having to hold shift
+        if (stack.getItem() instanceof TomeItem tome && player != null) {
+            long stored = tome.getStored(player, stack);
+            int level = ExperiencePoints.levelOf(stored);
+            // "Level 0" would read like an empty tome
+            String amount = level == 0 && stored > 0 ? ".stored_below_one" : ".stored_experience";
+            tooltipAdder.accept(Component.translatable("tooltip." + OresAndToolsMod.MOD_ID + amount, level)
+                    .withStyle(ChatFormatting.GREEN));
+        }
+
         String key = tooltipName(stack);
         if (key == null) {
             return;
