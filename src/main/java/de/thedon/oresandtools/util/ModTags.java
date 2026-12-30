@@ -30,6 +30,8 @@ public class ModTags {
         public static final TagKey<Block> NEEDS_EMERALD_TOOL = createTag("needs_emerald_tool");
         public static final TagKey<Block> INCORRECT_FOR_EMERALD_TOOL = createTag("incorrect_for_emerald_tool");
 
+        public static final TagKey<Block> INCORRECT_FOR_URANIUM_TOOL = createTag("incorrect_for_uranium_tool");
+
         public static final TagKey<Block> NEEDS_OBSIDIAN_TOOL = createTag("needs_obsidian_tool");
         public static final TagKey<Block> INCORRECT_FOR_OBSIDIAN_TOOL = createTag("incorrect_for_obsidian_tool");
 
@@ -52,6 +54,7 @@ public class ModTags {
 
         public static final TagKey<Item> STEEL_TOOL_MATERIALS = createTag("steel_tool_materials");
         public static final TagKey<Item> EMERALD_TOOL_MATERIALS = createTag("emerald_tool_materials");
+        public static final TagKey<Item> URANIUM_TOOL_MATERIALS = createTag("uranium_tool_materials");
         public static final TagKey<Item> MOLTEN_TOOL_MATERIALS = createTag("molten_tool_materials");
         public static final TagKey<Item> H_DIAMOND_TOOL_MATERIALS = createTag("hardened_diamond_tool_materials");
         public static final TagKey<Item> OBSIDIAN_TOOL_MATERIALS = createTag("obsidian_tool_materials");
@@ -61,6 +64,9 @@ public class ModTags {
         public static final TagKey<Item> SMELTING_TOOLS = createTag("smelting_tools");
         public static final TagKey<Item> ENDERITE_ARMOR_SET = createTag("enderite_armor_set");
         public static final TagKey<Item> MOLTEN_ARMOR_SET = createTag("molten_armor_set");
+        public static final TagKey<Item> URANIUM_ARMOR_SET = createTag("uranium_armor_set");
+        /* Weapons and tools which give what they hit a dose of radiation */
+        public static final TagKey<Item> IRRADIATING_WEAPONS = createTag("irradiating_weapons");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, name));

@@ -29,6 +29,10 @@ public class Config
     private static final ModConfigSpec.IntValue RADIATION_LEVEL_3_DAMAGE = radiationDamage(3, 12);
     private static final ModConfigSpec.IntValue RADIATION_LEVEL_3_DURATION = radiationDuration(3, 4800);
 
+    private static final ModConfigSpec.IntValue RADIATION_AURA_RANGE = BUILDER
+            .comment("How far in blocks the full uranium armor irradiates hostile mobs. 0 turns the aura off")
+            .defineInRange("radiation_aura_range", 3, 0, 16);
+
     private static final ModConfigSpec.BooleanValue DISABLE_SET_BONUSES = BUILDER
             .comment("Disables all armor set bonuses")
             .define("disable_set_bonuses", false);
@@ -73,6 +77,7 @@ public class Config
     public static int radiationDamageInterval;
     public static int radiationLevel2After;
     public static int radiationLevel3After;
+    public static int radiationAuraRange;
     /* Indexed by the effect's amplifier, so level 1 comes first */
     public static int[] radiationDamage;
     public static int[] radiationDuration;
@@ -89,6 +94,7 @@ public class Config
         radiationDamageInterval = RADIATION_DAMAGE_INTERVAL.get();
         radiationLevel2After = RADIATION_LEVEL_2_AFTER.get();
         radiationLevel3After = RADIATION_LEVEL_3_AFTER.get();
+        radiationAuraRange = RADIATION_AURA_RANGE.get();
         radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
         radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
         disableSetBonuses = DISABLE_SET_BONUSES.get();

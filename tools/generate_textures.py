@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil and armor trim textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear and armor trim textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -257,7 +257,7 @@ TRIMS = {
     "obsidian": "4f25bd 37208f 2b1a6a 22154c 1b1138 150e29 100b1d 09060f",
 }
 # Materials with an armor set of their own get a darker trim on it, so the trim stays visible
-DARKER_TRIMS = ["steel", "emerald", "molten", "hardened_diamond", "enderite", "obsidian"]
+DARKER_TRIMS = ["steel", "uranium", "emerald", "molten", "hardened_diamond", "enderite", "obsidian"]
 
 
 def trim_palette(colors):
@@ -278,6 +278,23 @@ def trim_palettes(jar):
         # Two shades down, like vanilla's darker palettes
         darker = palette[2:] + [tuple(int(value * factor) for value in palette[-1]) for factor in (0.8, 0.6)]
         result[f"oresandtools_{name}_darker"] = trim_palette(darker)
+    return result
+
+
+# The uranium gear is upgraded steel gear: its gray metal takes on the colors of the uranium ingot
+URANIUM_METAL = [(28, (30, 39, 16)), (50, (50, 64, 30)), (70, (73, 87, 32)), (97, (85, 109, 85)),
+                 (111, (105, 133, 109)), (140, (125, 156, 133)), (185, (163, 185, 173)), (235, (237, 241, 239))]
+URANIUM_GEAR = [f"item/{{}}_{name}" for name in ["sword", "pickaxe", "axe", "shovel", "hoe", "hammer",
+                                                 "helmet", "chestplate", "leggings", "boots"]]
+URANIUM_GEAR += [f"entity/equipment/{layer}/{{}}" for layer in ["humanoid", "humanoid_leggings"]]
+
+
+def uranium_gear(steel):
+    """Recolors the metal of a steel texture, which is the gray part, and leaves handles as they are."""
+    recolored = ramp(steel, URANIUM_METAL)
+    result = steel.copy()
+    result.putdata([new if old[0] == old[1] == old[2] else old
+                    for old, new in zip(steel.get_flattened_data(), recolored.get_flattened_data())])
     return result
 
 
@@ -337,11 +354,13 @@ def main():
             top.save(TEXTURES / f"block/{name}.png")
     (TEXTURES / "mob_effect").mkdir(exist_ok=True)
     radiation_icon().save(TEXTURES / "mob_effect/radiation.png")
+    for path in URANIUM_GEAR:
+        uranium_gear(mod_texture(path.format("steel"))).save(TEXTURES / f"{path.format('uranium')}.png")
     (TEXTURES / "palettes/trim").mkdir(parents=True, exist_ok=True)
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear and the trim palettes")
 
 
 if __name__ == "__main__":

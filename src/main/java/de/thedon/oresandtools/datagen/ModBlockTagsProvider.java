@@ -108,6 +108,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL)
                 .remove(ModTags.Blocks.NEEDS_STEEL_TOOL);
 
+        // Mines what steel does, the material it is made from
+        tag(ModTags.Blocks.INCORRECT_FOR_URANIUM_TOOL)
+                .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL);
+
         tag(ModTags.Blocks.NEEDS_EMERALD_TOOL)
                 .addTag(BlockTags.NEEDS_DIAMOND_TOOL);
         tag(ModTags.Blocks.INCORRECT_FOR_EMERALD_TOOL)

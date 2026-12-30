@@ -11,6 +11,7 @@ public interface ModEquipmentAssets {
     ResourceKey<EquipmentAsset> H_DIAMOND = createId("hardened_diamond");
     ResourceKey<EquipmentAsset> MOLTEN = createId("molten");
     ResourceKey<EquipmentAsset> EMERALD = createId("emerald");
+    ResourceKey<EquipmentAsset> URANIUM = createId("uranium");
     ResourceKey<EquipmentAsset> OBSIDIAN = createId("obsidian");
 
     static ResourceKey<EquipmentAsset> createId(String id) {

@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.datagen;
 
+import net.minecraft.world.item.ItemStackTemplate;
+import java.util.Optional;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Registry;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -320,6 +322,18 @@ public class ModRecipeProvider extends RecipeProvider {
         enderiteSmithing(Items.NETHERITE_CHESTPLATE, RecipeCategory.COMBAT, ModItems.ENDERITE_CHESTPLATE.get());
         enderiteSmithing(Items.NETHERITE_LEGGINGS, RecipeCategory.COMBAT, ModItems.ENDERITE_LEGGINGS.get());
         enderiteSmithing(Items.NETHERITE_BOOTS, RecipeCategory.COMBAT, ModItems.ENDERITE_BOOTS.get());
+
+        /* Steel gear is upgraded with uranium, without a template */
+        uraniumSmithing(ModItems.STEEL_SHOVEL.get(), RecipeCategory.TOOLS, ModItems.URANIUM_SHOVEL.get());
+        uraniumSmithing(ModItems.STEEL_PICKAXE.get(), RecipeCategory.TOOLS, ModItems.URANIUM_PICKAXE.get());
+        uraniumSmithing(ModItems.STEEL_AXE.get(), RecipeCategory.TOOLS, ModItems.URANIUM_AXE.get());
+        uraniumSmithing(ModItems.STEEL_HOE.get(), RecipeCategory.TOOLS, ModItems.URANIUM_HOE.get());
+        uraniumSmithing(ModItems.STEEL_HAMMER.get(), RecipeCategory.TOOLS, ModItems.URANIUM_HAMMER.get());
+        uraniumSmithing(ModItems.STEEL_SWORD.get(), RecipeCategory.COMBAT, ModItems.URANIUM_SWORD.get());
+        uraniumSmithing(ModItems.STEEL_HELMET.get(), RecipeCategory.COMBAT, ModItems.URANIUM_HELMET.get());
+        uraniumSmithing(ModItems.STEEL_CHESTPLATE.get(), RecipeCategory.COMBAT, ModItems.URANIUM_CHESTPLATE.get());
+        uraniumSmithing(ModItems.STEEL_LEGGINGS.get(), RecipeCategory.COMBAT, ModItems.URANIUM_LEGGINGS.get());
+        uraniumSmithing(ModItems.STEEL_BOOTS.get(), RecipeCategory.COMBAT, ModItems.URANIUM_BOOTS.get());
     }
     
     /** Smelting a silk touched ore gives the same as smelting its stone counterpart. */
@@ -391,6 +405,18 @@ public class ModRecipeProvider extends RecipeProvider {
                     .unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike))));
         }
+    }
+
+    protected void uraniumSmithing(Item ingredientItem, RecipeCategory category, Item resultItem) {
+        // The builder of vanilla asks for a template, the recipe itself doesn't
+        ResourceKey<Recipe<?>> id = ResourceKey.create(Registries.RECIPE,
+                Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(resultItem) + "_smithing"));
+        SmithingTransformRecipe recipe = new SmithingTransformRecipe(new Recipe.CommonInfo(true), Optional.empty(),
+                Ingredient.of(ingredientItem), Optional.of(this.tag(ModTags.Items.URANIUM_TOOL_MATERIALS)),
+                new ItemStackTemplate(resultItem));
+        RecipeUnlockAdvancementBuilder advancement = new RecipeUnlockAdvancementBuilder();
+        advancement.unlockedBy(getHasName(ModItems.URANIUM_INGOT), this.has(ModTags.Items.URANIUM_TOOL_MATERIALS));
+        this.output.accept(id, recipe, advancement.build(this.output, id, category));
     }
 
     protected void moltenSmithing(Item ingredientItem, RecipeCategory category, Item resultItem) {

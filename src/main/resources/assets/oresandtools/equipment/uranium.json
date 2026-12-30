@@ -1,0 +1,22 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "oresandtools:uranium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "oresandtools:uranium"
+      }
+    ]
+  },
+  "trim_overrides": [
+    {
+      "palette": "oresandtools:trim/oresandtools_uranium_darker",
+      "when": {
+        "material": "oresandtools:uranium"
+      }
+    }
+  ]
+}

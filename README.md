@@ -43,7 +43,7 @@ The mod has four creative tabs: **OAT Mod**, **OAT Tools**, **OAT Combat** and *
 | <img src="docs/images/icons/hardened_diamond.png" width="32" alt="Hardened Diamond" title="Hardened Diamond"> | Hardened Diamond | Craft from diamonds and obsidian | Hardened Diamond gear |
 | <img src="docs/images/icons/molten_ingot.png" width="32" alt="Molten Ingot" title="Molten Ingot"> | Molten Ingot | [Heat a Netherite Ingot in lava](#molten-ingot) | Upgrading diamond gear to Molten |
 | <img src="docs/images/icons/obsidian_shard.png" width="32" alt="Obsidian Shard" title="Obsidian Shard"> | Obsidian Shard | Obsidian ore, or break obsidian down in the crafting grid | Obsidian, Crying Obsidian, Dragon's Apple |
-| <img src="docs/images/icons/raw_uranium.png" width="32" alt="Raw Uranium" title="Raw Uranium"> <img src="docs/images/icons/uranium_nugget.png" width="32" alt="Uranium Nugget" title="Uranium Nugget"> <img src="docs/images/icons/uranium_ingot.png" width="32" alt="Uranium Ingot" title="Uranium Ingot"> | Raw Uranium / Uranium Nugget / Uranium Ingot | Uranium ore | Improvised Reactor |
+| <img src="docs/images/icons/raw_uranium.png" width="32" alt="Raw Uranium" title="Raw Uranium"> <img src="docs/images/icons/uranium_nugget.png" width="32" alt="Uranium Nugget" title="Uranium Nugget"> <img src="docs/images/icons/uranium_ingot.png" width="32" alt="Uranium Ingot" title="Uranium Ingot"> | Raw Uranium / Uranium Nugget / Uranium Ingot | Uranium ore | Uranium gear, Improvised Reactor |
 | <img src="docs/images/icons/enderite_dust.png" width="32" alt="Enderite Dust" title="Enderite Dust"> <img src="docs/images/icons/enderite_ingot.png" width="32" alt="Enderite Ingot" title="Enderite Ingot"> | Enderite Dust / Enderite Ingot | Enderite ore; craft dust with a Steel Ingot | Enderite gear, anvil, chest, leather, bow |
 | <img src="docs/images/icons/enderite_leather.png" width="32" alt="Enderite Leather" title="Enderite Leather"> | Enderite Leather | Enderite Dust and leather | Shulker Backpack |
 | <img src="docs/images/icons/enderite_upgrade_smithing_template.png" width="32" alt="Enderite Upgrade" title="Enderite Upgrade"> | Enderite Upgrade Smithing Template | 50 % chance in End City chests | Upgrading netherite gear to Enderite |
@@ -59,9 +59,9 @@ The mod has four creative tabs: **OAT Mod**, **OAT Tools**, **OAT Combat** and *
 
 | | |
 |---|---|
-| You get it from | Holding a **Uranium Ingot** in your main hand, or standing on a **Block of Uranium** (sneaking protects) |
+| You get it from | Holding a **Uranium Ingot** in your main hand, standing on a **Block of Uranium** (sneaking protects), being hit with [uranium tools](#uranium-tools), and as a monster from being near [uranium armor](#set-bonuses) |
 | Damage | Every 5 seconds, armor doesn't reduce it |
-| Strength | Grows with the contact time, see below |
+| Strength | Grows with the contact time, see below. Uranium tools and armor only ever give Radiation I |
 | Cure | Milk |
 | Affects | All creatures, the undead included |
 
@@ -145,6 +145,7 @@ Every set has a **shovel, pickaxe, axe, hoe, hammer and sword**.
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | Steel | <img src="docs/images/icons/steel_shovel.png" width="32" alt="Steel Shovel" title="Steel Shovel"> | <img src="docs/images/icons/steel_pickaxe.png" width="32" alt="Steel Pickaxe" title="Steel Pickaxe"> | <img src="docs/images/icons/steel_axe.png" width="32" alt="Steel Axe" title="Steel Axe"> | <img src="docs/images/icons/steel_hoe.png" width="32" alt="Steel Hoe" title="Steel Hoe"> | <img src="docs/images/icons/steel_hammer.png" width="32" alt="Steel Hammer" title="Steel Hammer"> | <img src="docs/images/icons/steel_sword.png" width="32" alt="Steel Sword" title="Steel Sword"> |
 | Emerald | <img src="docs/images/icons/emerald_shovel.png" width="32" alt="Emerald Shovel" title="Emerald Shovel"> | <img src="docs/images/icons/emerald_pickaxe.png" width="32" alt="Emerald Pickaxe" title="Emerald Pickaxe"> | <img src="docs/images/icons/emerald_axe.png" width="32" alt="Emerald Axe" title="Emerald Axe"> | <img src="docs/images/icons/emerald_hoe.png" width="32" alt="Emerald Hoe" title="Emerald Hoe"> | <img src="docs/images/icons/emerald_hammer.png" width="32" alt="Emerald Hammer" title="Emerald Hammer"> | <img src="docs/images/icons/emerald_sword.png" width="32" alt="Emerald Sword" title="Emerald Sword"> |
+| Uranium | <img src="docs/images/icons/uranium_shovel.png" width="32" alt="Uranium Shovel" title="Uranium Shovel"> | <img src="docs/images/icons/uranium_pickaxe.png" width="32" alt="Uranium Pickaxe" title="Uranium Pickaxe"> | <img src="docs/images/icons/uranium_axe.png" width="32" alt="Uranium Axe" title="Uranium Axe"> | <img src="docs/images/icons/uranium_hoe.png" width="32" alt="Uranium Hoe" title="Uranium Hoe"> | <img src="docs/images/icons/uranium_hammer.png" width="32" alt="Uranium Hammer" title="Uranium Hammer"> | <img src="docs/images/icons/uranium_sword.png" width="32" alt="Uranium Sword" title="Uranium Sword"> |
 | Molten | <img src="docs/images/icons/molten_shovel.png" width="32" alt="Molten Shovel" title="Molten Shovel"> | <img src="docs/images/icons/molten_pickaxe.png" width="32" alt="Molten Pickaxe" title="Molten Pickaxe"> | <img src="docs/images/icons/molten_axe.png" width="32" alt="Molten Axe" title="Molten Axe"> | <img src="docs/images/icons/molten_hoe.png" width="32" alt="Molten Hoe" title="Molten Hoe"> | <img src="docs/images/icons/molten_hammer.png" width="32" alt="Molten Hammer" title="Molten Hammer"> | <img src="docs/images/icons/molten_sword.png" width="32" alt="Molten Sword" title="Molten Sword"> |
 | Hardened Diamond | <img src="docs/images/icons/hardened_diamond_shovel.png" width="32" alt="Hardened Diamond Shovel" title="Hardened Diamond Shovel"> | <img src="docs/images/icons/hardened_diamond_pickaxe.png" width="32" alt="Hardened Diamond Pickaxe" title="Hardened Diamond Pickaxe"> | <img src="docs/images/icons/hardened_diamond_axe.png" width="32" alt="Hardened Diamond Axe" title="Hardened Diamond Axe"> | <img src="docs/images/icons/hardened_diamond_hoe.png" width="32" alt="Hardened Diamond Hoe" title="Hardened Diamond Hoe"> | <img src="docs/images/icons/hardened_diamond_hammer.png" width="32" alt="Hardened Diamond Hammer" title="Hardened Diamond Hammer"> | <img src="docs/images/icons/hardened_diamond_sword.png" width="32" alt="Hardened Diamond Sword" title="Hardened Diamond Sword"> |
 | Obsidian | <img src="docs/images/icons/obsidian_shovel.png" width="32" alt="Obsidian Shovel" title="Obsidian Shovel"> | <img src="docs/images/icons/obsidian_pickaxe.png" width="32" alt="Obsidian Pickaxe" title="Obsidian Pickaxe"> | <img src="docs/images/icons/obsidian_axe.png" width="32" alt="Obsidian Axe" title="Obsidian Axe"> | <img src="docs/images/icons/obsidian_hoe.png" width="32" alt="Obsidian Hoe" title="Obsidian Hoe"> | <img src="docs/images/icons/obsidian_hammer.png" width="32" alt="Obsidian Hammer" title="Obsidian Hammer"> | <img src="docs/images/icons/obsidian_sword.png" width="32" alt="Obsidian Sword" title="Obsidian Sword"> |
@@ -154,6 +155,7 @@ Every set has a **shovel, pickaxe, axe, hoe, hammer and sword**.
 |---|--:|--:|--:|--:|---|---|
 | Steel | 500 | 6.5 | 2.5 | 12 | Iron | Steel Ingot |
 | Emerald | 991 | 9 | 3 | 12 | Diamond | Emerald |
+| Uranium | 1200 | 8 | 3 | 10 | Iron | Steel tool + Uranium Ingot |
 | Molten | 1422 | 10 | 5 | 15 | Diamond | Diamond tool + Molten Ingot |
 | Hardened Diamond | 2500 | 8.5 | 3.5 | 10 | Diamond | Hardened Diamond |
 | Obsidian | 3121 | 6 | 2 | 8 | Iron | Obsidian |
@@ -161,7 +163,7 @@ Every set has a **shovel, pickaxe, axe, hoe, hammer and sword**.
 
 ### Hammers
 
-Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the six sets above there are **Wooden, Stone, Copper, Iron, Golden, Diamond and Netherite** hammers.
+Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the seven sets above there are **Wooden, Stone, Copper, Iron, Golden, Diamond and Netherite** hammers.
 
 <img src="docs/images/icons/wooden_hammer.png" width="32" alt="Wooden Hammer" title="Wooden Hammer"> <img src="docs/images/icons/stone_hammer.png" width="32" alt="Stone Hammer" title="Stone Hammer"> <img src="docs/images/icons/copper_hammer.png" width="32" alt="Copper Hammer" title="Copper Hammer"> <img src="docs/images/icons/iron_hammer.png" width="32" alt="Iron Hammer" title="Iron Hammer"> <img src="docs/images/icons/golden_hammer.png" width="32" alt="Golden Hammer" title="Golden Hammer"> <img src="docs/images/icons/diamond_hammer.png" width="32" alt="Diamond Hammer" title="Diamond Hammer"> <img src="docs/images/icons/netherite_hammer.png" width="32" alt="Netherite Hammer" title="Netherite Hammer">
 
@@ -171,12 +173,17 @@ Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the 
 - Hitting zombies and skeletons sets them on fire.
 - They don't burn in lava.
 
+### Uranium tools
+
+Steel tools upgraded with uranium. Every hit gives the target **Radiation I**, and further hits renew it without making it stronger. The steel shields the uranium, so they are safe to hold. They mine what steel does.
+
 ## Armor
 
 | Set | Helmet<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Chestplate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Leggings<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Boots<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|:-:|:-:|:-:|:-:|
 | Steel | <img src="docs/images/icons/steel_helmet.png" width="32" alt="Steel Helmet" title="Steel Helmet"> | <img src="docs/images/icons/steel_chestplate.png" width="32" alt="Steel Chestplate" title="Steel Chestplate"> | <img src="docs/images/icons/steel_leggings.png" width="32" alt="Steel Leggings" title="Steel Leggings"> | <img src="docs/images/icons/steel_boots.png" width="32" alt="Steel Boots" title="Steel Boots"> |
 | Emerald | <img src="docs/images/icons/emerald_helmet.png" width="32" alt="Emerald Helmet" title="Emerald Helmet"> | <img src="docs/images/icons/emerald_chestplate.png" width="32" alt="Emerald Chestplate" title="Emerald Chestplate"> | <img src="docs/images/icons/emerald_leggings.png" width="32" alt="Emerald Leggings" title="Emerald Leggings"> | <img src="docs/images/icons/emerald_boots.png" width="32" alt="Emerald Boots" title="Emerald Boots"> |
+| Uranium | <img src="docs/images/icons/uranium_helmet.png" width="32" alt="Uranium Helmet" title="Uranium Helmet"> | <img src="docs/images/icons/uranium_chestplate.png" width="32" alt="Uranium Chestplate" title="Uranium Chestplate"> | <img src="docs/images/icons/uranium_leggings.png" width="32" alt="Uranium Leggings" title="Uranium Leggings"> | <img src="docs/images/icons/uranium_boots.png" width="32" alt="Uranium Boots" title="Uranium Boots"> |
 | Molten | <img src="docs/images/icons/molten_helmet.png" width="32" alt="Molten Helmet" title="Molten Helmet"> | <img src="docs/images/icons/molten_chestplate.png" width="32" alt="Molten Chestplate" title="Molten Chestplate"> | <img src="docs/images/icons/molten_leggings.png" width="32" alt="Molten Leggings" title="Molten Leggings"> | <img src="docs/images/icons/molten_boots.png" width="32" alt="Molten Boots" title="Molten Boots"> |
 | Hardened Diamond | <img src="docs/images/icons/hardened_diamond_helmet.png" width="32" alt="Hardened Diamond Helmet" title="Hardened Diamond Helmet"> | <img src="docs/images/icons/hardened_diamond_chestplate.png" width="32" alt="Hardened Diamond Chestplate" title="Hardened Diamond Chestplate"> | <img src="docs/images/icons/hardened_diamond_leggings.png" width="32" alt="Hardened Diamond Leggings" title="Hardened Diamond Leggings"> | <img src="docs/images/icons/hardened_diamond_boots.png" width="32" alt="Hardened Diamond Boots" title="Hardened Diamond Boots"> |
 | Obsidian | <img src="docs/images/icons/obsidian_helmet.png" width="32" alt="Obsidian Helmet" title="Obsidian Helmet"> | <img src="docs/images/icons/obsidian_chestplate.png" width="32" alt="Obsidian Chestplate" title="Obsidian Chestplate"> | <img src="docs/images/icons/obsidian_leggings.png" width="32" alt="Obsidian Leggings" title="Obsidian Leggings"> | <img src="docs/images/icons/obsidian_boots.png" width="32" alt="Obsidian Boots" title="Obsidian Boots"> |
@@ -186,6 +193,7 @@ Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the 
 |---|:-:|--:|--:|--:|--:|--:|
 | Steel | 3 / 7 / 5 / 2 | 17 | 0 | – | 320 | 9 |
 | Emerald | 3 / 8 / 6 / 3 | 20 | 2 | – | 448 | 12 |
+| Uranium | 3 / 7 / 5 / 3 | 18 | 1 | 10 % | 400 | 10 |
 | Molten | 3 / 8 / 6 / 3 | 20 | 3 | – | 528 | 15 |
 | Hardened Diamond | 3 / 8 / 6 / 3 | 20 | 2.5 | 10 % | 672 | 10 |
 | Obsidian | 3 / 7 / 6 / 3 | 19 | 2 | 15 % | 688 | 9 |
@@ -197,10 +205,11 @@ The vanilla armor bar ends at 20 points. Every point above that turns the bar di
 
 ### Set bonuses
 
-Wear all four pieces to get the bonus. Both can be turned off in the config.
+Wear all four pieces to get the bonus. They can all be turned off in the config.
 
 | Set | Bonus |
 |---|---|
+| Uranium | You are immune to Radiation, and monsters within 3 blocks get Radiation I. Villagers, animals and players are left alone |
 | Molten | Mobs which hit you take 25 % of the damage themselves and are set on fire |
 | Enderite | You take no damage from fire or from burning (lava still hurts) |
 
@@ -296,6 +305,7 @@ If it leaves the lava before it is done, it cools down to a Netherite Ingot agai
 | Result | Template, base, addition | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|
 | **Molten tools and armor** | Netherite Upgrade, diamond tool or armor (including the Diamond Hammer), Molten Ingot | <img src="docs/images/recipes/smithing_molten.gif" width="268" alt="Smithing recipes for Molten gear"> |
+| **Uranium tools and armor** | No template, Steel tool or armor (including the Steel Hammer), Uranium Ingot | <img src="docs/images/recipes/smithing_uranium.gif" width="268" alt="Smithing recipes for Uranium gear"> |
 | **Netherite Hammer** | Netherite Upgrade, Diamond Hammer, netherite ingot | <img src="docs/images/recipes/smithing_netherite_hammer.png" width="268" alt="Smithing recipe for the Netherite Hammer"> |
 | **Enderite tools and armor** | Enderite Upgrade, netherite tool or armor (including the Netherite Hammer), Enderite Ingot | <img src="docs/images/recipes/smithing_enderite.gif" width="268" alt="Smithing recipes for Enderite gear"> |
 
@@ -352,6 +362,7 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | `radiation_level_3_after` | 400 | Contact in ticks after which you get Radiation III |
 | `radiation_level_3_damage` | 12 | Damage of Radiation III each time |
 | `radiation_level_3_duration` | 4800 | How long Radiation III lasts, in ticks |
+| `radiation_aura_range` | 3 | How far in blocks full uranium armor irradiates monsters, 0 turns it off |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |
 | `molten_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |
 | `molten_fire_reflect_duration` | 50 | How long attackers burn, in ticks (Molten set) |

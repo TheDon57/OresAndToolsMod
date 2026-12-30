@@ -1,4 +1,4 @@
-// 26.3	2026-12-29T23:51:43.183858413	Tags for minecraft:block mod id oresandtools
+// 26.3	2026-12-30T17:07:13.283285489	Tags for minecraft:block mod id oresandtools
 5a71a994466454b9c61482cbdbf3abb4a77066ee data/c/tags/block/ores.json
 36523f04e434b46048a1f9a5ea1e694e6d51a5d9 data/c/tags/block/ores/quartz.json
 e3902273a7dfd5286a880b4d5a476de3ac61bcfa data/c/tags/block/ores_in_ground/netherrack.json
@@ -23,6 +23,7 @@ cbb26ab91695f4ed0dad5303e357562a6a768346 data/oresandtools/tags/block/incorrect_
 07f6ec97ff712f996992f7e722dc8384575c90b3 data/oresandtools/tags/block/incorrect_for_molten_tool.json
 78da8ccaf8c183d305d5ca7968303c34476fab18 data/oresandtools/tags/block/incorrect_for_obsidian_tool.json
 7bf8ced34f7d0fd48d91be0f9842b50ee932db1d data/oresandtools/tags/block/incorrect_for_steel_tool.json
+950a086f855d118e00d3fc9697663c7721c42db1 data/oresandtools/tags/block/incorrect_for_uranium_tool.json
 a249c46329a41538f49a564e1f14338aaf1be5a0 data/oresandtools/tags/block/needs_emerald_tool.json
 a249c46329a41538f49a564e1f14338aaf1be5a0 data/oresandtools/tags/block/needs_enderite_tool.json
 a249c46329a41538f49a564e1f14338aaf1be5a0 data/oresandtools/tags/block/needs_hardened_diamond_tool.json

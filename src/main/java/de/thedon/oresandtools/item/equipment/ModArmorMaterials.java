@@ -14,6 +14,7 @@ public class ModArmorMaterials {
     public static final ArmorMaterial H_DIAMOND;
     public static final ArmorMaterial MOLTEN;
     public static final ArmorMaterial EMERALD;
+    public static final ArmorMaterial URANIUM;
     public static final ArmorMaterial OBSIDIAN;
 
     private static Map<ArmorType, Integer> makeDefense(int boots, int leggings, int chestplate, int helmet, int body) {
@@ -34,6 +35,9 @@ public class ModArmorMaterials {
 
         EMERALD = new ArmorMaterial(28, makeDefense(3, 6, 8, 3, 11),
                 12, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0f, 0.0f, ModTags.Items.EMERALD_TOOL_MATERIALS, ModEquipmentAssets.EMERALD);
+
+        URANIUM = new ArmorMaterial(25, makeDefense(3, 5, 7, 3, 9),
+                10, SoundEvents.ARMOR_EQUIP_IRON, 1.0f, 0.1f, ModTags.Items.URANIUM_TOOL_MATERIALS, ModEquipmentAssets.URANIUM);
 
         MOLTEN = new ArmorMaterial(33, makeDefense(3, 6, 8, 3, 11),
                 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0f, 0.0f, ModTags.Items.MOLTEN_TOOL_MATERIALS, ModEquipmentAssets.MOLTEN);

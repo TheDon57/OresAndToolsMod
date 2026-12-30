@@ -1,28 +1,28 @@
-// 26.3	2026-12-30T00:54:51.15568722	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-30T17:07:13.283770295	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
-1e004c9bd326f1d597eeac8605f88236697650cd data/minecraft/tags/item/axes.json
+85741b0d01e709b9a6fbda7bb0e3c8b8bb061258 data/minecraft/tags/item/axes.json
 fe0de7a73a155f6727209ce3b4443d588da6933b data/minecraft/tags/item/beacon_payment_items.json
-27b666e754f3f83d65d641bed60a2b643db4e1f8 data/minecraft/tags/item/chest_armor.json
+0673fbeccde84eb51d2da722ea365c99b046406a data/minecraft/tags/item/chest_armor.json
 552d591554b06ca970836898833de07dd6598803 data/minecraft/tags/item/coal_ores.json
 a89046ac7a9af46b6ce66bd51e805952086eed51 data/minecraft/tags/item/copper_ores.json
 ecc2e28c4d09044a3801844dc55253798ffbaad5 data/minecraft/tags/item/diamond_ores.json
 177a302b550506287e522d3e729df801e884655d data/minecraft/tags/item/emerald_ores.json
 36e2d46defa8b715d6e757c51b8f035f5de6e118 data/minecraft/tags/item/enchantable/bow.json
 be9b089e552885fdd7029ab49db9cb8dee37cc2d data/minecraft/tags/item/enchantable/durability.json
-312a288e0d881d19f304614b3048f88011fd244c data/minecraft/tags/item/foot_armor.json
+6da359d828afda5ce977b3f2af52f49b187f2825 data/minecraft/tags/item/foot_armor.json
 24e6434829fc77132c38a0a34d08475eb883ff7c data/minecraft/tags/item/gold_ores.json
-772bfc4bb606c7d86bd40ef842ce2677de104cef data/minecraft/tags/item/head_armor.json
-c40ce799d699431c7dcdb335508d3ce4edc6be6f data/minecraft/tags/item/hoes.json
+ead6d575afab48e03c20d1b91df28191c463fc17 data/minecraft/tags/item/head_armor.json
+676399bf509b099cacf9d84a9be4cf15b1799bb3 data/minecraft/tags/item/hoes.json
 ceab5442ab8388cc8f0cb5e6971a45acbff3b9e5 data/minecraft/tags/item/iron_ores.json
 c0b0a4771724bdbf45991909ebf395a8d12fe9cc data/minecraft/tags/item/lapis_ores.json
-69364a4e862484f2d7ebe92bdcad9f37593d5483 data/minecraft/tags/item/leg_armor.json
-de8dae49580232412743fc72513a928436294801 data/minecraft/tags/item/pickaxes.json
+639061794e3a9304180d5b82b19121accba04b8d data/minecraft/tags/item/leg_armor.json
+dcc95207c777a45645e6ca4f92b014487a3dbb4d data/minecraft/tags/item/pickaxes.json
 a2e25d4eee0475265353295f02a7c600ab624304 data/minecraft/tags/item/redstone_ores.json
-308b26c5aa5a82353c53ab0cc70295b2adee4673 data/minecraft/tags/item/shovels.json
-1f70d2ddbb7591f26b8fad27f01d86d553039b03 data/minecraft/tags/item/swords.json
+ab52090a55bc5174568465bba4d18745bbe276d0 data/minecraft/tags/item/shovels.json
+764681e149d264bb94645a26ed23ac08a61b4a45 data/minecraft/tags/item/swords.json
 049b3f8e9190d46f501535581d1d0f3acfd95e3b data/minecraft/tags/item/trim_materials.json
-91d68a8dac3285e15910466ddf6b4e21b28897be data/minecraft/tags/item/trimmable_armor.json
+cfc1e662169128866a8cbab8b3a83c01bb835054 data/minecraft/tags/item/trimmable_armor.json
 6f336f15936d7586d0d9872e816543d3c163d2c4 data/oresandtools/tags/item/dragon_apple_materials.json
 8c4f379d97e2cd8c7f9297bf4fab7e60083ecb0d data/oresandtools/tags/item/emerald_tool_materials.json
 22a8ac2af5baa129e22c26107f473f4f9d5eed5c data/oresandtools/tags/item/enderite_armor_set.json
@@ -35,6 +35,7 @@ b077321915cf731c7e978ee31296bd70b115753d data/oresandtools/tags/item/enderite_ch
 93454ac82cf355b0fabc2316a220b5e2d36a5867 data/oresandtools/tags/item/hardened_diamond_tool_materials.json
 b2efe108dffec51859164489b1a1618173d9d683 data/oresandtools/tags/item/ignition_items.json
 e93b49d68ba8eb20850ae91d2134beaecb560a17 data/oresandtools/tags/item/improvised_reactor_materials.json
+a3d3ea18b44100c19c3c11e1155200dcaed20758 data/oresandtools/tags/item/irradiating_weapons.json
 101052ad87eee319fc50a00d55651d9a7718c45f data/oresandtools/tags/item/molten_armor_set.json
 a9fbd9353a3569dc1365779c9edb1013be22d717 data/oresandtools/tags/item/molten_tool_materials.json
 2d88cd0ab2c7ccc22a16e8dc99bdd01ba6b32c4d data/oresandtools/tags/item/obsidian_shield_materials.json
@@ -43,3 +44,5 @@ ade76195976499e514d5b73db436cc6362d54d8d data/oresandtools/tags/item/shulker_bac
 aac3a2a786cf6cadeb8e6f3f3bdaf09aaf3c058f data/oresandtools/tags/item/smelting_tools.json
 f380bcedce686229304f9e86b2de82b909a91391 data/oresandtools/tags/item/steel_chunk_materials.json
 3bca8d539c12a35e94feb15a81fcead1c3bc5038 data/oresandtools/tags/item/steel_tool_materials.json
+0e5099230718815044882867a6784387d9a07f3d data/oresandtools/tags/item/uranium_armor_set.json
+fceeeb160070b109dbabdc181b4a324be6a3f9fb data/oresandtools/tags/item/uranium_tool_materials.json

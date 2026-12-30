@@ -83,6 +83,12 @@ public class ModItems {
     public static final DeferredItem<Item> ENDERITE_HOE = ITEMS.registerItem("enderite_hoe", properties -> new ModHoeItem(ModToolMaterials.ENDERITE, -5f, 0f, properties.fireResistant()));
     public static final DeferredItem<Item> ENDERITE_HAMMER = ITEMS.registerItem("enderite_hammer", properties -> new HammerItem(ModToolMaterials.ENDERITE, 6f, -3.5f, properties.fireResistant()));
     public static final DeferredItem<Item> ENDERITE_SWORD = ITEMS.registerItem("enderite_sword", properties -> new ModSwordItem(ModToolMaterials.ENDERITE, properties.fireResistant()));
+    public static final DeferredItem<Item> URANIUM_SHOVEL = ITEMS.registerItem("uranium_shovel", properties -> new ModShovelItem(ModToolMaterials.URANIUM, properties, true));
+    public static final DeferredItem<Item> URANIUM_PICKAXE = ITEMS.registerItem("uranium_pickaxe", properties -> new ModPickaxeItem(ModToolMaterials.URANIUM, properties, true));
+    public static final DeferredItem<Item> URANIUM_AXE = ITEMS.registerItem("uranium_axe", properties -> new ModAxeItem(ModToolMaterials.URANIUM, 5f, -3.1f, properties, true));
+    public static final DeferredItem<Item> URANIUM_HOE = ITEMS.registerItem("uranium_hoe", properties -> new ModHoeItem(ModToolMaterials.URANIUM, -3f, -1f, properties, true));
+    public static final DeferredItem<Item> URANIUM_HAMMER = ITEMS.registerItem("uranium_hammer", properties -> new HammerItem(ModToolMaterials.URANIUM, 7f, -3.6f, properties, true));
+    public static final DeferredItem<Item> URANIUM_SWORD = ITEMS.registerItem("uranium_sword", properties -> new ModSwordItem(ModToolMaterials.URANIUM, properties, true));
 
     /* ARMOR */
     public static final DeferredItem<Item> STEEL_HELMET = ITEMS.registerItem("steel_helmet", properties -> new ModArmorItem(ModArmorMaterials.STEEL, ArmorType.HELMET, properties));
@@ -109,6 +115,10 @@ public class ModItems {
     public static final DeferredItem<Item> ENDERITE_CHESTPLATE = ITEMS.registerItem("enderite_chestplate", properties -> new ModArmorItem(ModArmorMaterials.ENDERITE, ArmorType.CHESTPLATE, properties.fireResistant(), true));
     public static final DeferredItem<Item> ENDERITE_LEGGINGS = ITEMS.registerItem("enderite_leggings", properties -> new ModArmorItem(ModArmorMaterials.ENDERITE, ArmorType.LEGGINGS, properties.fireResistant(), true));
     public static final DeferredItem<Item> ENDERITE_BOOTS = ITEMS.registerItem("enderite_boots", properties -> new ModArmorItem(ModArmorMaterials.ENDERITE, ArmorType.BOOTS, properties.fireResistant(), true));
+    public static final DeferredItem<Item> URANIUM_HELMET = ITEMS.registerItem("uranium_helmet", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.HELMET, properties, true));
+    public static final DeferredItem<Item> URANIUM_CHESTPLATE = ITEMS.registerItem("uranium_chestplate", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.CHESTPLATE, properties, true));
+    public static final DeferredItem<Item> URANIUM_LEGGINGS = ITEMS.registerItem("uranium_leggings", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.LEGGINGS, properties, true));
+    public static final DeferredItem<Item> URANIUM_BOOTS = ITEMS.registerItem("uranium_boots", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.BOOTS, properties, true));
 
     /* BOWS */
     public static final DeferredItem<Item> ENDERITE_BOW = ITEMS.registerItem("enderite_bow", properties -> new ModBowItem(ENDERITE_INGOT.get(), 1.1f, 60000, 20, properties.durability(3225).enchantable(ModToolMaterials.ENDERITE.enchantmentValue())));

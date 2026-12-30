@@ -1,5 +1,9 @@
 package de.thedon.oresandtools.effect;
 
+import de.thedon.oresandtools.util.ModTags;
+import net.minecraft.world.entity.EquipmentSlot;
+import org.jspecify.annotations.Nullable;
+import java.util.stream.Stream;
 import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.OresAndToolsMod;
 import net.minecraft.core.registries.Registries;
@@ -39,7 +43,7 @@ public class RadiationEffect extends MobEffect {
 
     /** What exposure to uranium does: gives the effect, renews it or makes it stronger. Called every tick of contact. */
     public static void irradiate(LivingEntity entity) {
-        if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) {
+        if (isImmune(entity)) {
             return;
         }
 
@@ -49,7 +53,41 @@ public class RadiationEffect extends MobEffect {
             // Never gets weaker while it lasts
             amplifier = Math.max(amplifier, current.getAmplifier());
         }
+        give(entity, current, amplifier);
+    }
 
+    /**
+     * A single dose, from a uranium weapon or the aura of uranium armor: gives or renews the effect.
+     * Unlike contact with uranium it never makes it stronger.
+     */
+    public static void contaminate(LivingEntity entity) {
+        if (isImmune(entity)) {
+            return;
+        }
+
+        MobEffectInstance current = entity.getEffect(ModEffects.RADIATION);
+        if (current == null) {
+            // Later contact counts from zero, not on top of an earlier exposure
+            entity.getPersistentData().putInt(CONTACT_KEY, 0);
+        }
+        give(entity, current, current == null ? 0 : current.getAmplifier());
+    }
+
+    /** Whether the entity wears the full uranium set, whose bonus keeps radiation off and spreads it. */
+    public static boolean wearsUraniumSet(LivingEntity entity) {
+        return !Config.disableSetBonuses
+                && Stream.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)
+                .allMatch(slot -> entity.getItemBySlot(slot).is(ModTags.Items.URANIUM_ARMOR_SET));
+    }
+
+    private static boolean isImmune(LivingEntity entity) {
+        if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) {
+            return true;
+        }
+        return wearsUraniumSet(entity);
+    }
+
+    private static void give(LivingEntity entity, @Nullable MobEffectInstance current, int amplifier) {
         int interval = Config.radiationDamageInterval;
         int duration = Mth.roundToward(Config.radiationDuration[levelIndex(amplifier)], interval);
         if (current != null) {

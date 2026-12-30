@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "neoforge:trimmed_armor",
+    "base_model": {
+      "type": "minecraft:model",
+      "model": "oresandtools:item/uranium_chestplate"
+    },
+    "base_trim_texture": "minecraft:trims/items/chestplate_trim",
+    "palette_replacement": {
+      "replacement": "oresandtools:trim/oresandtools_uranium_darker",
+      "target": "oresandtools:trim/oresandtools_uranium"
+    }
+  }
+}

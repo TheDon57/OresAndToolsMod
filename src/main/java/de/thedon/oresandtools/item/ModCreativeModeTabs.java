@@ -69,6 +69,11 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.EMERALD_AXE);
                 output.accept(ModItems.EMERALD_HOE);
                 output.accept(ModItems.EMERALD_HAMMER);
+                output.accept(ModItems.URANIUM_SHOVEL);
+                output.accept(ModItems.URANIUM_PICKAXE);
+                output.accept(ModItems.URANIUM_AXE);
+                output.accept(ModItems.URANIUM_HOE);
+                output.accept(ModItems.URANIUM_HAMMER);
                 output.accept(ModItems.MOLTEN_SHOVEL);
                 output.accept(ModItems.MOLTEN_PICKAXE);
                 output.accept(ModItems.MOLTEN_AXE);
@@ -105,18 +110,21 @@ public class ModCreativeModeTabs {
             .displayItems((itemDisplayParameters, output) -> {
                 output.accept(ModItems.STEEL_SWORD);
                 output.accept(ModItems.EMERALD_SWORD);
+                output.accept(ModItems.URANIUM_SWORD);
                 output.accept(ModItems.MOLTEN_SWORD);
                 output.accept(ModItems.HARDENED_DIAMOND_SWORD);
                 output.accept(ModItems.OBSIDIAN_SWORD);
                 output.accept(ModItems.ENDERITE_SWORD);
                 output.accept(ModItems.STEEL_AXE);
                 output.accept(ModItems.EMERALD_AXE);
+                output.accept(ModItems.URANIUM_AXE);
                 output.accept(ModItems.MOLTEN_AXE);
                 output.accept(ModItems.HARDENED_DIAMOND_AXE);
                 output.accept(ModItems.OBSIDIAN_AXE);
                 output.accept(ModItems.ENDERITE_AXE);
                 output.accept(ModItems.STEEL_HAMMER);
                 output.accept(ModItems.EMERALD_HAMMER);
+                output.accept(ModItems.URANIUM_HAMMER);
                 output.accept(ModItems.MOLTEN_HAMMER);
                 output.accept(ModItems.HARDENED_DIAMOND_HAMMER);
                 output.accept(ModItems.OBSIDIAN_HAMMER);
@@ -138,6 +146,10 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.EMERALD_CHESTPLATE);
                 output.accept(ModItems.EMERALD_LEGGINGS);
                 output.accept(ModItems.EMERALD_BOOTS);
+                output.accept(ModItems.URANIUM_HELMET);
+                output.accept(ModItems.URANIUM_CHESTPLATE);
+                output.accept(ModItems.URANIUM_LEGGINGS);
+                output.accept(ModItems.URANIUM_BOOTS);
                 output.accept(ModItems.MOLTEN_HELMET);
                 output.accept(ModItems.MOLTEN_CHESTPLATE);
                 output.accept(ModItems.MOLTEN_LEGGINGS);

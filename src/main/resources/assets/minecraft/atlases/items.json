@@ -15,7 +15,8 @@
         "oresandtools_molten_darker": "oresandtools:trim/oresandtools_molten_darker",
         "oresandtools_hardened_diamond_darker": "oresandtools:trim/oresandtools_hardened_diamond_darker",
         "oresandtools_enderite_darker": "oresandtools:trim/oresandtools_enderite_darker",
-        "oresandtools_obsidian_darker": "oresandtools:trim/oresandtools_obsidian_darker"
+        "oresandtools_obsidian_darker": "oresandtools:trim/oresandtools_obsidian_darker",
+        "oresandtools_uranium_darker": "oresandtools:trim/oresandtools_uranium_darker"
       },
       "textures": [
         "minecraft:trims/items/helmet_trim",

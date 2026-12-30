@@ -123,6 +123,23 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.STEEL_TOOL_MATERIALS)
                 .add(key(ModItems.STEEL_INGOT.get()));
 
+        tag(ModTags.Items.URANIUM_TOOL_MATERIALS)
+                .add(key(ModItems.URANIUM_INGOT.get()));
+
+        tag(ModTags.Items.URANIUM_ARMOR_SET)
+                .add(key(ModItems.URANIUM_HELMET.get()))
+                .add(key(ModItems.URANIUM_CHESTPLATE.get()))
+                .add(key(ModItems.URANIUM_LEGGINGS.get()))
+                .add(key(ModItems.URANIUM_BOOTS.get()));
+
+        tag(ModTags.Items.IRRADIATING_WEAPONS)
+                .add(key(ModItems.URANIUM_SHOVEL.get()))
+                .add(key(ModItems.URANIUM_PICKAXE.get()))
+                .add(key(ModItems.URANIUM_AXE.get()))
+                .add(key(ModItems.URANIUM_HOE.get()))
+                .add(key(ModItems.URANIUM_HAMMER.get()))
+                .add(key(ModItems.URANIUM_SWORD.get()));
+
         tag(ModTags.Items.EMERALD_TOOL_MATERIALS)
                 .add(key(Items.EMERALD));
 
@@ -147,6 +164,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.OBSIDIAN_SHARD.get()));
 
         tag(ItemTags.TRIMMABLE_ARMOR)
+                .add(key(ModItems.URANIUM_HELMET.get()))
+                .add(key(ModItems.URANIUM_CHESTPLATE.get()))
+                .add(key(ModItems.URANIUM_LEGGINGS.get()))
+                .add(key(ModItems.URANIUM_BOOTS.get()))
                 .add(key(ModItems.STEEL_HELMET.get()))
                 .add(key(ModItems.STEEL_CHESTPLATE.get()))
                 .add(key(ModItems.STEEL_LEGGINGS.get()))
@@ -173,6 +194,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_BOOTS.get()));
 
         tag(ItemTags.SHOVELS)
+                .add(key(ModItems.URANIUM_SHOVEL.get()))
                 .add(key(ModItems.STEEL_SHOVEL.get()))
                 .add(key(ModItems.EMERALD_SHOVEL.get()))
                 .add(key(ModItems.MOLTEN_SHOVEL.get()))
@@ -181,6 +203,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_SHOVEL.get()));
 
         tag(ItemTags.PICKAXES)
+                .add(key(ModItems.URANIUM_PICKAXE.get()))
+                .add(key(ModItems.URANIUM_HAMMER.get()))
                 .add(key(ModItems.STEEL_PICKAXE.get()))
                 .add(key(ModItems.EMERALD_PICKAXE.get()))
                 .add(key(ModItems.MOLTEN_PICKAXE.get()))
@@ -203,6 +227,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_HAMMER.get()));
 
         tag(ItemTags.AXES)
+                .add(key(ModItems.URANIUM_AXE.get()))
                 .add(key(ModItems.STEEL_AXE.get()))
                 .add(key(ModItems.EMERALD_AXE.get()))
                 .add(key(ModItems.MOLTEN_AXE.get()))
@@ -211,6 +236,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_AXE.get()));
 
         tag(ItemTags.HOES)
+                .add(key(ModItems.URANIUM_HOE.get()))
                 .add(key(ModItems.STEEL_HOE.get()))
                 .add(key(ModItems.EMERALD_HOE.get()))
                 .add(key(ModItems.MOLTEN_HOE.get()))
@@ -219,6 +245,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_HOE.get()));
 
         tag(ItemTags.SWORDS)
+                .add(key(ModItems.URANIUM_SWORD.get()))
                 .add(key(ModItems.STEEL_SWORD.get()))
                 .add(key(ModItems.EMERALD_SWORD.get()))
                 .add(key(ModItems.MOLTEN_SWORD.get()))
@@ -227,6 +254,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_SWORD.get()));
 
         tag(ItemTags.HEAD_ARMOR)
+                .add(key(ModItems.URANIUM_HELMET.get()))
                 .add(key(ModItems.STEEL_HELMET.get()))
                 .add(key(ModItems.EMERALD_HELMET.get()))
                 .add(key(ModItems.MOLTEN_HELMET.get()))
@@ -235,6 +263,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_HELMET.get()));
 
         tag(ItemTags.CHEST_ARMOR)
+                .add(key(ModItems.URANIUM_CHESTPLATE.get()))
                 .add(key(ModItems.STEEL_CHESTPLATE.get()))
                 .add(key(ModItems.EMERALD_CHESTPLATE.get()))
                 .add(key(ModItems.MOLTEN_CHESTPLATE.get()))
@@ -243,6 +272,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_CHESTPLATE.get()));
 
         tag(ItemTags.LEG_ARMOR)
+                .add(key(ModItems.URANIUM_LEGGINGS.get()))
                 .add(key(ModItems.STEEL_LEGGINGS.get()))
                 .add(key(ModItems.EMERALD_LEGGINGS.get()))
                 .add(key(ModItems.MOLTEN_LEGGINGS.get()))
@@ -251,6 +281,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.ENDERITE_LEGGINGS.get()));
 
         tag(ItemTags.FOOT_ARMOR)
+                .add(key(ModItems.URANIUM_BOOTS.get()))
                 .add(key(ModItems.STEEL_BOOTS.get()))
                 .add(key(ModItems.EMERALD_BOOTS.get()))
                 .add(key(ModItems.MOLTEN_BOOTS.get()))

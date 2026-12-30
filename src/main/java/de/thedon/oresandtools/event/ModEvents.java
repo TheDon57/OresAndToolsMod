@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.event;
 
+import net.minecraft.world.entity.monster.Enemy;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import de.thedon.oresandtools.effect.RadiationEffect;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.particles.ParticleTypes;
@@ -108,6 +110,31 @@ public class ModEvents {
             Player player = event.getEntity();
             if (!player.level().isClientSide() && player.getMainHandItem().is(ModItems.URANIUM_INGOT.get())) {
                 RadiationEffect.irradiate(player);
+            }
+        }
+
+        /* The aura of the uranium set: hostile mobs near the wearer get radiation */
+        @SubscribeEvent
+        public static void onUraniumAura(PlayerTickEvent.Post event) {
+            Player player = event.getEntity();
+            if (player.level().isClientSide() || player.tickCount % 10 != 0 || Config.radiationAuraRange == 0
+                    || !player.isAlive() || player.isSpectator() || !RadiationEffect.wearsUraniumSet(player)) {
+                return;
+            }
+
+            player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(Config.radiationAuraRange),
+                            mob -> mob instanceof Enemy && mob.isAlive())
+                    .forEach(RadiationEffect::contaminate);
+        }
+
+        @SubscribeEvent
+        public static void onUraniumWeaponHit(LivingDamageEvent.Post event) {
+            DamageSource source = event.getSource();
+            ItemStack weapon = source.getWeaponItem();
+            // Only melee hits, not for example the thorns of someone holding such a weapon
+            if (weapon != null && weapon.is(ModTags.Items.IRRADIATING_WEAPONS)
+                    && (source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK))) {
+                RadiationEffect.contaminate(event.getEntity());
             }
         }
 

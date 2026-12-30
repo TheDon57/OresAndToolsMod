@@ -34,7 +34,7 @@ VANILLA_TAGS = {
     "minecraft:diamond_tool_materials": ["minecraft:diamond"],
 }
 
-SETS = ["steel", "emerald", "molten", "hardened_diamond", "obsidian", "enderite"]
+SETS = ["steel", "emerald", "uranium", "molten", "hardened_diamond", "obsidian", "enderite"]
 CRAFTED_SETS = ["steel", "emerald", "hardened_diamond", "obsidian"]
 TOOLS = ["shovel", "pickaxe", "axe", "hoe", "hammer", "sword"]
 ARMOR = ["helmet", "chestplate", "leggings", "boots"]
@@ -520,17 +520,19 @@ def draw_recipes():
     save_recipe("decorated_shield", [decorated_shield()])
     save_recipe("lava_process", [lava_process()])
 
-    def smithing_frames(names):
+    def smithing_frames(names, namespace="minecraft"):
         frames = []
         for name in names:
-            data = recipe(name, "minecraft")
-            frames.append(smithing(*(alternatives(data[key])[0] for key in ["template", "base", "addition"]),
-                                   data["result"]["id"]))
+            data = recipe(name, namespace)
+            # Upgrading with uranium needs no template, its slot stays empty
+            frames.append(smithing(*(alternatives(data[key])[0] if key in data else None
+                                     for key in ["template", "base", "addition"]), data["result"]["id"]))
         return frames
 
     for material in ["molten", "enderite"]:
         save_recipe(f"smithing_{material}", smithing_frames(f"{material}_{piece}_smithing"
                                                             for piece in [*TOOLS, *ARMOR]))
+    save_recipe("smithing_uranium", smithing_frames((f"uranium_{piece}_smithing" for piece in [*TOOLS, *ARMOR]), MOD))
     save_recipe("smithing_netherite_hammer", smithing_frames(["netherite_hammer_smithing"]))
 
 

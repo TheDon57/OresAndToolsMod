@@ -33,6 +33,7 @@ public class ModModelProvider extends ModelProvider {
     // Each armor set shows the trim of its own material in a darker shade
     private static final TrimmedArmorModel.PaletteTransform STEEL_TRIM = darkerTrim(ModTrimMaterials.paletteId("steel"), "steel");
     private static final TrimmedArmorModel.PaletteTransform EMERALD_TRIM = darkerTrim(TrimMaterials.Palette.EMERALD.id(), "emerald");
+    private static final TrimmedArmorModel.PaletteTransform URANIUM_TRIM = darkerTrim(ModTrimMaterials.paletteId("uranium"), "uranium");
     private static final TrimmedArmorModel.PaletteTransform MOLTEN_TRIM = darkerTrim(ModTrimMaterials.paletteId("molten"), "molten");
     private static final TrimmedArmorModel.PaletteTransform HARDENED_DIAMOND_TRIM = darkerTrim(ModTrimMaterials.paletteId("hardened_diamond"), "hardened_diamond");
     private static final TrimmedArmorModel.PaletteTransform OBSIDIAN_TRIM = darkerTrim(ModTrimMaterials.paletteId("obsidian"), "obsidian");
@@ -152,6 +153,12 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.ENDERITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.ENDERITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.ENDERITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         /* ARMOR */
         generateTrimmableArmor(itemModels, ModItems.STEEL_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, STEEL_TRIM);
@@ -178,6 +185,10 @@ public class ModModelProvider extends ModelProvider {
         generateTrimmableArmor(itemModels, ModItems.ENDERITE_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, ENDERITE_TRIM);
         generateTrimmableArmor(itemModels, ModItems.ENDERITE_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, ENDERITE_TRIM);
         generateTrimmableArmor(itemModels, ModItems.ENDERITE_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, ENDERITE_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.URANIUM_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, URANIUM_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.URANIUM_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, URANIUM_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.URANIUM_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, URANIUM_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.URANIUM_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, URANIUM_TRIM);
 
         /* BOWS */
         itemModels.createFlatItemModel(ModItems.ENDERITE_BOW.get(), ModelTemplates.BOW);
