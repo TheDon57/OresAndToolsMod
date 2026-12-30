@@ -134,8 +134,8 @@ public class ModEvents {
                         DamageSource source = event.getSource();
                         if (source.getDirectEntity() instanceof LivingEntity living && source.is(DamageTypes.MOB_ATTACK)
                                 && living.level() instanceof ServerLevel level) {
-                            living.igniteForTicks(Config.hotDiaFireReflectDuration);
-                            living.hurtServer(level, event.getSource(), event.getAmount() * (float)Config.hotDiaDamageReflectPercentage);
+                            living.igniteForTicks(Config.moltenFireReflectDuration);
+                            living.hurtServer(level, event.getSource(), event.getAmount() * (float)Config.moltenDamageReflectPercentage);
                         }
                     }
                 }
@@ -145,10 +145,10 @@ public class ModEvents {
         @SubscribeEvent
         public static void onAttackEntity(AttackEntityEvent event) {
             ItemStack item = event.getEntity().getMainHandItem();
-            if (item.is(ModTags.Items.IGNITION_ITEMS) && !Config.disableHotDiaFireAspect) {
+            if (item.is(ModTags.Items.IGNITION_ITEMS) && !Config.disableMoltenFireAspect) {
                 if (event.getTarget().isAlive() && event.getTarget() instanceof LivingEntity target) {
                     if (target instanceof Zombie || target instanceof AbstractSkeleton) {
-                        target.setRemainingFireTicks(Config.hotDiaFireAspectDuration);
+                        target.setRemainingFireTicks(Config.moltenFireAspectDuration);
                     }
                 }
             }

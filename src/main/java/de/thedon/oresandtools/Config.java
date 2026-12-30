@@ -33,21 +33,21 @@ public class Config
             .comment("Disables all armor set bonuses")
             .define("disable_set_bonuses", false);
 
-    private static final ModConfigSpec.DoubleValue HOT_DIA_DAMAGE_REFLECT_PERCENTAGE = BUILDER
-            .comment("How much of the damage is reflected to the attacking enemy when you wear full hot diamond armor")
-            .defineInRange("hot_dia_damage_reflect_percentage", 0.25, 0, 1.0);
+    private static final ModConfigSpec.DoubleValue MOLTEN_DAMAGE_REFLECT_PERCENTAGE = BUILDER
+            .comment("How much of the damage is reflected to the attacking enemy when you wear full Molten armor")
+            .defineInRange("molten_damage_reflect_percentage", 0.25, 0, 1.0);
 
-    private static final ModConfigSpec.IntValue HOT_DIA_FIRE_REFLECT_DURATION = BUILDER
-            .comment("How long enemies will burn if they hit you when you wear full hot diamond armor")
-            .defineInRange("hot_dia_fire_reflect_duration", 50, 0, 100);
+    private static final ModConfigSpec.IntValue MOLTEN_FIRE_REFLECT_DURATION = BUILDER
+            .comment("How long enemies will burn if they hit you when you wear full Molten armor")
+            .defineInRange("molten_fire_reflect_duration", 50, 0, 100);
 
-    private static final ModConfigSpec.BooleanValue DISABLE_HOT_DIA_FIRE_ASPECT = BUILDER
-            .comment("Disables the fire aspect effect for hot dia tool or sword")
-            .define("disable_hot_dia_fire_aspect", false);
+    private static final ModConfigSpec.BooleanValue DISABLE_MOLTEN_FIRE_ASPECT = BUILDER
+            .comment("Disables the fire aspect effect for Molten tools and swords")
+            .define("disable_molten_fire_aspect", false);
 
-    private static final ModConfigSpec.IntValue HOT_DIA_FIRE_ASPECT_DURATION = BUILDER
-            .comment("How long enemies will burn if you them with hot dia tool or sword")
-            .defineInRange("hot_dia_fire_aspect_duration", 50, 1, Integer.MAX_VALUE);
+    private static final ModConfigSpec.IntValue MOLTEN_FIRE_ASPECT_DURATION = BUILDER
+            .comment("How long enemies will burn if you hit them with a Molten tool or sword")
+            .defineInRange("molten_fire_aspect_duration", 50, 1, Integer.MAX_VALUE);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 
@@ -77,10 +77,10 @@ public class Config
     public static int[] radiationDamage;
     public static int[] radiationDuration;
     public static boolean disableSetBonuses;
-    public static double hotDiaDamageReflectPercentage;
-    public static int hotDiaFireReflectDuration;
-    public static boolean disableHotDiaFireAspect;
-    public static int hotDiaFireAspectDuration;
+    public static double moltenDamageReflectPercentage;
+    public static int moltenFireReflectDuration;
+    public static boolean disableMoltenFireAspect;
+    public static int moltenFireAspectDuration;
 
     @SubscribeEvent
     static void onLoad(final ModConfigEvent event)
@@ -92,9 +92,9 @@ public class Config
         radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
         radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
         disableSetBonuses = DISABLE_SET_BONUSES.get();
-        hotDiaDamageReflectPercentage = HOT_DIA_DAMAGE_REFLECT_PERCENTAGE.get();
-        hotDiaFireReflectDuration = HOT_DIA_FIRE_REFLECT_DURATION.get();
-        disableHotDiaFireAspect = DISABLE_HOT_DIA_FIRE_ASPECT.get();
-        hotDiaFireAspectDuration = HOT_DIA_FIRE_ASPECT_DURATION.get();
+        moltenDamageReflectPercentage = MOLTEN_DAMAGE_REFLECT_PERCENTAGE.get();
+        moltenFireReflectDuration = MOLTEN_FIRE_REFLECT_DURATION.get();
+        disableMoltenFireAspect = DISABLE_MOLTEN_FIRE_ASPECT.get();
+        moltenFireAspectDuration = MOLTEN_FIRE_ASPECT_DURATION.get();
     }
 }

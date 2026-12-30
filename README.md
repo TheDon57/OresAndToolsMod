@@ -353,10 +353,10 @@ The settings are in `config/oresandtools-common.toml`.
 | `radiation_level_3_damage` | 12 | Damage of Radiation III each time |
 | `radiation_level_3_duration` | 4800 | How long Radiation III lasts, in ticks |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |
-| `hot_dia_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |
-| `hot_dia_fire_reflect_duration` | 50 | How long attackers burn, in ticks (Molten set) |
-| `disable_hot_dia_fire_aspect` | false | Molten tools no longer set undead on fire |
-| `hot_dia_fire_aspect_duration` | 50 | How long undead burn after a hit, in ticks |
+| `molten_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |
+| `molten_fire_reflect_duration` | 50 | How long attackers burn, in ticks (Molten set) |
+| `disable_molten_fire_aspect` | false | Molten tools no longer set undead on fire |
+| `molten_fire_aspect_duration` | 50 | How long undead burn after a hit, in ticks |
 
 ## Compatibility
 
