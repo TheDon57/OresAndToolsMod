@@ -10,5 +10,13 @@
         "texture": "oresandtools:obsidian"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "oresandtools:trim/oresandtools_obsidian_darker",
+      "when": {
+        "material": "oresandtools:obsidian"
+      }
+    }
+  ]
 }

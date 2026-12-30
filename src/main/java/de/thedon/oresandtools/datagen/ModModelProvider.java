@@ -21,12 +21,27 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
+import de.thedon.oresandtools.item.equipment.ModTrimMaterials;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
+import net.neoforged.neoforge.client.model.item.TrimmedArmorModel;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.stream.Stream;
 import net.minecraft.client.data.models.model.ModelTemplate;
 
 public class ModModelProvider extends ModelProvider {
+    // Each armor set shows the trim of its own material in a darker shade
+    private static final TrimmedArmorModel.PaletteTransform STEEL_TRIM = darkerTrim(ModTrimMaterials.paletteId("steel"), "steel");
+    private static final TrimmedArmorModel.PaletteTransform EMERALD_TRIM = darkerTrim(TrimMaterials.Palette.EMERALD.id(), "emerald");
+    private static final TrimmedArmorModel.PaletteTransform MOLTEN_TRIM = darkerTrim(ModTrimMaterials.paletteId("molten"), "molten");
+    private static final TrimmedArmorModel.PaletteTransform HARDENED_DIAMOND_TRIM = darkerTrim(ModTrimMaterials.paletteId("hardened_diamond"), "hardened_diamond");
+    private static final TrimmedArmorModel.PaletteTransform OBSIDIAN_TRIM = darkerTrim(ModTrimMaterials.paletteId("obsidian"), "obsidian");
+    private static final TrimmedArmorModel.PaletteTransform ENDERITE_TRIM = darkerTrim(ModTrimMaterials.paletteId("enderite"), "enderite");
+
+    private static TrimmedArmorModel.PaletteTransform darkerTrim(Identifier palette, String name) {
+        return new TrimmedArmorModel.PaletteTransform(palette, ModTrimMaterials.paletteId(name + "_darker"));
+    }
+
     public ModModelProvider(PackOutput output) {
         super(output, OresAndToolsMod.MOD_ID);
     }
@@ -139,30 +154,30 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.ENDERITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         /* ARMOR */
-        generateTrimmableArmor(itemModels, ModItems.STEEL_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-        generateTrimmableArmor(itemModels, ModItems.STEEL_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-        generateTrimmableArmor(itemModels, ModItems.STEEL_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-        generateTrimmableArmor(itemModels, ModItems.STEEL_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-        generateTrimmableArmor(itemModels, ModItems.EMERALD_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-        generateTrimmableArmor(itemModels, ModItems.EMERALD_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-        generateTrimmableArmor(itemModels, ModItems.EMERALD_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-        generateTrimmableArmor(itemModels, ModItems.EMERALD_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-        generateTrimmableArmor(itemModels, ModItems.MOLTEN_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-        generateTrimmableArmor(itemModels, ModItems.MOLTEN_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-        generateTrimmableArmor(itemModels, ModItems.MOLTEN_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-        generateTrimmableArmor(itemModels, ModItems.MOLTEN_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-        generateTrimmableArmor(itemModels, ModItems.ENDERITE_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-        generateTrimmableArmor(itemModels, ModItems.ENDERITE_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-        generateTrimmableArmor(itemModels, ModItems.ENDERITE_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-        generateTrimmableArmor(itemModels, ModItems.ENDERITE_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
+        generateTrimmableArmor(itemModels, ModItems.STEEL_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, STEEL_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.STEEL_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, STEEL_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.STEEL_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, STEEL_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.STEEL_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, STEEL_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.EMERALD_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, EMERALD_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.EMERALD_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, EMERALD_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.EMERALD_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, EMERALD_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.EMERALD_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, EMERALD_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.MOLTEN_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, MOLTEN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.MOLTEN_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, MOLTEN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.MOLTEN_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, MOLTEN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.MOLTEN_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, MOLTEN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, HARDENED_DIAMOND_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, HARDENED_DIAMOND_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, HARDENED_DIAMOND_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.HARDENED_DIAMOND_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, HARDENED_DIAMOND_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, OBSIDIAN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, OBSIDIAN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, OBSIDIAN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.OBSIDIAN_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, OBSIDIAN_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.ENDERITE_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, ENDERITE_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.ENDERITE_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, ENDERITE_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.ENDERITE_LEGGINGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, ENDERITE_TRIM);
+        generateTrimmableArmor(itemModels, ModItems.ENDERITE_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, ENDERITE_TRIM);
 
         /* BOWS */
         itemModels.createFlatItemModel(ModItems.ENDERITE_BOW.get(), ModelTemplates.BOW);
@@ -190,10 +205,11 @@ public class ModModelProvider extends ModelProvider {
         return ModItems.ITEMS.getEntries().stream();
     }
 
-    private void generateTrimmableArmor(ItemModelGenerators itemModels, Item armor, Identifier slotTrimPrefix) {
+    private void generateTrimmableArmor(ItemModelGenerators itemModels, Item armor, Identifier slotTrimPrefix,
+                                        TrimmedArmorModel.PaletteTransform ownMaterial) {
         // The base model, which the trim overlay gets added to at runtime
         itemModels.createFlatItemModel(armor, ModelTemplates.FLAT_ITEM);
-        itemModels.generateDynamicTrimmableItem(armor, slotTrimPrefix, null);
+        itemModels.generateDynamicTrimmableItem(armor, slotTrimPrefix, ownMaterial);
     }
 
     public void generateShield(ItemModelGenerators itemModels, Item shieldItem) {

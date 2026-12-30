@@ -306,5 +306,12 @@
   "tooltip.oresandtools.molten_helmet": "Set bonus: You'll reflect your taken damage.",
   "tooltip.oresandtools.molten_chestplate": "Set bonus: You'll reflect your taken damage.",
   "tooltip.oresandtools.molten_leggings": "Set bonus: You'll reflect your taken damage.",
-  "tooltip.oresandtools.molten_boots": "Set bonus: You'll reflect your taken damage."
+  "tooltip.oresandtools.molten_boots": "Set bonus: You'll reflect your taken damage.",
+
+  "trim_material.oresandtools.steel": "Steel Material",
+  "trim_material.oresandtools.uranium": "Uranium Material",
+  "trim_material.oresandtools.molten": "Molten Material",
+  "trim_material.oresandtools.hardened_diamond": "Hardened Diamond Material",
+  "trim_material.oresandtools.enderite": "Enderite Material",
+  "trim_material.oresandtools.obsidian": "Obsidian Material"
 }

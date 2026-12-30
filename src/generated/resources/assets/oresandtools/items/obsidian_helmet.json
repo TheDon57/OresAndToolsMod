@@ -5,6 +5,10 @@
       "type": "minecraft:model",
       "model": "oresandtools:item/obsidian_helmet"
     },
-    "base_trim_texture": "minecraft:trims/items/helmet_trim"
+    "base_trim_texture": "minecraft:trims/items/helmet_trim",
+    "palette_replacement": {
+      "replacement": "oresandtools:trim/oresandtools_obsidian_darker",
+      "target": "oresandtools:trim/oresandtools_obsidian"
+    }
   }
 }

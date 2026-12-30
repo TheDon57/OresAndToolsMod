@@ -1,4 +1,4 @@
-// 26.3	2026-12-29T20:27:19.160328584	Registries for Ores and Tools world registries
+// 26.3	2026-12-30T00:54:51.152201782	Registries for Ores and Tools world registries
 8040fc11411db8f85e78b25a8173ca2c9d3d5aec data/minecraft/worldgen/feature/ore_coal.json
 98c2157cdbc9a6e5b1c65ed9f39b3dcc96e4cf6e data/minecraft/worldgen/feature/ore_coal_buried.json
 8540d36495bd16dfafbc2880431873ee7adcb5eb data/minecraft/worldgen/feature/ore_copper_large.json
@@ -26,6 +26,12 @@ b1ff8e98bda9d0eb0aa5b2a7a0beb022999d03d2 data/oresandtools/neoforge/biome_modifi
 60cee5412856730a5d2a973b752dc375fd4ee8ac data/oresandtools/neoforge/biome_modifier/add_quartz_ore.json
 616ff782baeee280dac69596fb781038ec180c29 data/oresandtools/neoforge/biome_modifier/add_uranium_ore.json
 b20f3d59b1287cf6f68c740b0f5c439798d1bcca data/oresandtools/neoforge/biome_modifier/add_xp_ore.json
+4a20ff9d8360872ec7913699e0952a729e726d05 data/oresandtools/trim_material/enderite.json
+c460cee4b34ec5440d44f2cd24e9cb4838c5e977 data/oresandtools/trim_material/hardened_diamond.json
+cb988c4b2267538891c391b5cba3bbb3c82c52d6 data/oresandtools/trim_material/molten.json
+382f6eb5ac2163fc0c06b30f2321b2dfd152b61e data/oresandtools/trim_material/obsidian.json
+36d79dc61530234e1cc14dda727344ea9d52c3e1 data/oresandtools/trim_material/steel.json
+b80b36fe842bbafd53f5b20c2abe414eee6a8a33 data/oresandtools/trim_material/uranium.json
 b5ea2056fd9501c77e1e5b27a38de2c6d3487083 data/oresandtools/worldgen/feature/dripstone_ore_coal_lower.json
 e7c25e23e5db2292be78e611dfae7fbe6f9e738e data/oresandtools/worldgen/feature/dripstone_ore_coal_upper.json
 0e937ab1d1eef4cf142b26c468994bb2bbe78b7a data/oresandtools/worldgen/feature/dripstone_ore_copper.json

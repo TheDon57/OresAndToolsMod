@@ -5,6 +5,10 @@
       "type": "minecraft:model",
       "model": "oresandtools:item/hardened_diamond_chestplate"
     },
-    "base_trim_texture": "minecraft:trims/items/chestplate_trim"
+    "base_trim_texture": "minecraft:trims/items/chestplate_trim",
+    "palette_replacement": {
+      "replacement": "oresandtools:trim/oresandtools_hardened_diamond_darker",
+      "target": "oresandtools:trim/oresandtools_hardened_diamond"
+    }
   }
 }

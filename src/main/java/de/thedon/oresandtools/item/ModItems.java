@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item;
 
+import de.thedon.oresandtools.item.equipment.ModTrimMaterials;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.item.custom.*;
@@ -17,20 +18,20 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(OresAndToolsMod.MOD_ID);
 
     public static final DeferredItem<Item> STEEL_CHUNK = ITEMS.registerItem("steel_chunk", Item::new);
-    public static final DeferredItem<Item> STEEL_INGOT = ITEMS.registerItem("steel_ingot", Item::new);
-    public static final DeferredItem<Item> HARDENED_DIAMOND = ITEMS.registerItem("hardened_diamond", properties -> new ModItem(properties, false));
+    public static final DeferredItem<Item> STEEL_INGOT = ITEMS.registerItem("steel_ingot", properties -> new Item(properties.trimMaterial(ModTrimMaterials.STEEL)));
+    public static final DeferredItem<Item> HARDENED_DIAMOND = ITEMS.registerItem("hardened_diamond", properties -> new ModItem(properties.trimMaterial(ModTrimMaterials.H_DIAMOND), false));
     public static final DeferredItem<Item> HEATING_INGOT_1 = ITEMS.registerItem("heating_ingot_1",properties -> new Item(properties.fireResistant()));
     public static final DeferredItem<Item> HEATING_INGOT_2 = ITEMS.registerItem("heating_ingot_2",properties -> new Item(properties.fireResistant()));
     public static final DeferredItem<Item> HEATING_INGOT_3 = ITEMS.registerItem("heating_ingot_3",properties -> new Item(properties.fireResistant()));
-    public static final DeferredItem<Item> MOLTEN_INGOT = ITEMS.registerItem("molten_ingot", properties -> new Item(properties.fireResistant()));
-    public static final DeferredItem<Item> OBSIDIAN_SHARD = ITEMS.registerItem("obsidian_shard", Item::new);
+    public static final DeferredItem<Item> MOLTEN_INGOT = ITEMS.registerItem("molten_ingot", properties -> new Item(properties.fireResistant().trimMaterial(ModTrimMaterials.MOLTEN)));
+    public static final DeferredItem<Item> OBSIDIAN_SHARD = ITEMS.registerItem("obsidian_shard", properties -> new Item(properties.trimMaterial(ModTrimMaterials.OBSIDIAN)));
     public static final DeferredItem<Item> DRAGONS_APPLE = ITEMS.registerItem("dragons_apple", properties -> new ModItem(properties.food(ModFoodProperties.DRAGONS_APPLE, ModFoodProperties.DRAGONS_APPLE_EFFECT), true));
     public static final DeferredItem<Item> ENDERITE_DUST = ITEMS.registerItem("enderite_dust",properties -> new Item(properties.fireResistant()));
-    public static final DeferredItem<Item> ENDERITE_INGOT = ITEMS.registerItem("enderite_ingot",properties -> new Item(properties.fireResistant()));
+    public static final DeferredItem<Item> ENDERITE_INGOT = ITEMS.registerItem("enderite_ingot",properties -> new Item(properties.fireResistant().trimMaterial(ModTrimMaterials.ENDERITE)));
     public static final DeferredItem<Item> ENDERITE_UPGRADE_SMITHING_TEMPLATE = ITEMS.registerItem("enderite_upgrade_smithing_template", properties -> ModSmithingTemplateItem.createEnderiteUpgradeTemplate(properties.rarity(Rarity.RARE)));
     public static final DeferredItem<Item> ENDERITE_CHEST_UPGRADE = ITEMS.registerItem("enderite_chest_upgrade", ChestUpgradeItem::new);
     public static final DeferredItem<Item> RAW_URANIUM = ITEMS.registerItem("raw_uranium", properties -> new ModItem(properties, true));
-    public static final DeferredItem<Item> URANIUM_INGOT = ITEMS.registerItem("uranium_ingot", properties -> new ModItem(properties, true));
+    public static final DeferredItem<Item> URANIUM_INGOT = ITEMS.registerItem("uranium_ingot", properties -> new ModItem(properties.trimMaterial(ModTrimMaterials.URANIUM), true));
     public static final DeferredItem<Item> URANIUM_NUGGET = ITEMS.registerItem("uranium_nugget", properties -> new ModItem(properties, true));
     public static final DeferredItem<Item> DIAMOND_SHARD = ITEMS.registerItem("diamond_shard", Item::new);
     public static final DeferredItem<Item> EMERALD_SHARD = ITEMS.registerItem("emerald_shard", Item::new);

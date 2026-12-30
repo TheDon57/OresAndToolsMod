@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar and anvil textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil and armor trim textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -246,6 +246,41 @@ ANVILS = {
         "tops": ["anvil_top"],
     },
 }
+# Armor trim palettes, lightest to darkest as in vanilla. Each follows the color of its item while staying
+# clear of the vanilla materials, e.g. uranium is yellower than emerald and hardened diamond lighter than lapis
+TRIMS = {
+    "steel": "a9a9a9 8a8a8a 717171 5c5c5c 4a4a4a 404040 343434 1c1c1c",
+    "uranium": "c4f238 9ccc20 7fa61f 66861f 556d1f 46591c 34431a 212b10",
+    "molten": "ff9a14 ff6a08 ea4c04 bc3404 6a1c08 30100a 1c0a08 0a0707",
+    "hardened_diamond": "9cd0ff 62a4f4 4f82e0 4568d4 3f4cc4 3a33b0 332582 241a5c",
+    "enderite": "bc66b0 994a91 7c3a78 63305f 4c264b 3a1d3a 29152a 170c18",
+    "obsidian": "4f25bd 37208f 2b1a6a 22154c 1b1138 150e29 100b1d 09060f",
+}
+# Materials with an armor set of their own get a darker trim on it, so the trim stays visible
+DARKER_TRIMS = ["steel", "emerald", "molten", "hardened_diamond", "enderite", "obsidian"]
+
+
+def trim_palette(colors):
+    palette = Image.new("RGBA", (len(colors), 1))
+    for x, color in enumerate(colors):
+        palette.putpixel((x, 0), (*color, 255))
+    return palette
+
+
+def trim_palettes(jar):
+    """Name -> palette. The mod id prefix keeps the names apart from other mods' trim materials."""
+    colors = {name: [tuple(bytes.fromhex(color)) for color in line.split()] for name, line in TRIMS.items()}
+    result = {f"oresandtools_{name}": trim_palette(palette) for name, palette in colors.items()}
+    vanilla = jar.texture("palettes/trim/emerald")
+    colors["emerald"] = [vanilla.getpixel((x, 0))[:3] for x in range(vanilla.width)]
+    for name in DARKER_TRIMS:
+        palette = colors[name]
+        # Two shades down, like vanilla's darker palettes
+        darker = palette[2:] + [tuple(int(value * factor) for value in palette[-1]) for factor in (0.8, 0.6)]
+        result[f"oresandtools_{name}_darker"] = trim_palette(darker)
+    return result
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -302,8 +337,11 @@ def main():
             top.save(TEXTURES / f"block/{name}.png")
     (TEXTURES / "mob_effect").mkdir(exist_ok=True)
     radiation_icon().save(TEXTURES / "mob_effect/radiation.png")
+    (TEXTURES / "palettes/trim").mkdir(parents=True, exist_ok=True)
+    for name, palette in trim_palettes(jar).items():
+        palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts and the armor icons")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons and the trim palettes")
 
 
 if __name__ == "__main__":

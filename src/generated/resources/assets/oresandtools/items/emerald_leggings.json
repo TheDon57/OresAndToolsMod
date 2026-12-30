@@ -5,6 +5,10 @@
       "type": "minecraft:model",
       "model": "oresandtools:item/emerald_leggings"
     },
-    "base_trim_texture": "minecraft:trims/items/leggings_trim"
+    "base_trim_texture": "minecraft:trims/items/leggings_trim",
+    "palette_replacement": {
+      "replacement": "oresandtools:trim/oresandtools_emerald_darker",
+      "target": "minecraft:trim/emerald"
+    }
   }
 }

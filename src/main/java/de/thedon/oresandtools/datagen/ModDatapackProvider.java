@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.datagen;
 
+import de.thedon.oresandtools.item.equipment.ModTrimMaterials;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.worldgen.ModBiomeModifiers;
 import de.thedon.oresandtools.worldgen.ModConfiguredFeatures;
@@ -18,6 +19,7 @@ import java.util.Set;
 /** The datapack registry entries, split into the two layers the game loads them in. */
 public class ModDatapackProvider {
     public static final RegistrySetBuilder WORLD = new RegistrySetBuilder()
+            .add(Registries.TRIM_MATERIAL, ModTrimMaterials::bootstrap)
             .add(Registries.FEATURE, context -> {
                 ModConfiguredFeatures.bootstrap(context);
                 VanillaOreOverrides.bootstrap(context);

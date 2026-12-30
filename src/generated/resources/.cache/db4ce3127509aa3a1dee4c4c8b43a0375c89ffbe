@@ -1,4 +1,4 @@
-// 26.3	2026-12-29T20:27:19.161406998	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-30T00:54:51.15568722	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
 1e004c9bd326f1d597eeac8605f88236697650cd data/minecraft/tags/item/axes.json
@@ -21,6 +21,7 @@ de8dae49580232412743fc72513a928436294801 data/minecraft/tags/item/pickaxes.json
 a2e25d4eee0475265353295f02a7c600ab624304 data/minecraft/tags/item/redstone_ores.json
 308b26c5aa5a82353c53ab0cc70295b2adee4673 data/minecraft/tags/item/shovels.json
 1f70d2ddbb7591f26b8fad27f01d86d553039b03 data/minecraft/tags/item/swords.json
+049b3f8e9190d46f501535581d1d0f3acfd95e3b data/minecraft/tags/item/trim_materials.json
 91d68a8dac3285e15910466ddf6b4e21b28897be data/minecraft/tags/item/trimmable_armor.json
 6f336f15936d7586d0d9872e816543d3c163d2c4 data/oresandtools/tags/item/dragon_apple_materials.json
 8c4f379d97e2cd8c7f9297bf4fab7e60083ecb0d data/oresandtools/tags/item/emerald_tool_materials.json

@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "minecraft:trim_base",
+      "permutations": {
+        "oresandtools_steel": "oresandtools:trim/oresandtools_steel",
+        "oresandtools_uranium": "oresandtools:trim/oresandtools_uranium",
+        "oresandtools_molten": "oresandtools:trim/oresandtools_molten",
+        "oresandtools_hardened_diamond": "oresandtools:trim/oresandtools_hardened_diamond",
+        "oresandtools_enderite": "oresandtools:trim/oresandtools_enderite",
+        "oresandtools_obsidian": "oresandtools:trim/oresandtools_obsidian",
+        "oresandtools_steel_darker": "oresandtools:trim/oresandtools_steel_darker",
+        "oresandtools_emerald_darker": "oresandtools:trim/oresandtools_emerald_darker",
+        "oresandtools_molten_darker": "oresandtools:trim/oresandtools_molten_darker",
+        "oresandtools_hardened_diamond_darker": "oresandtools:trim/oresandtools_hardened_diamond_darker",
+        "oresandtools_enderite_darker": "oresandtools:trim/oresandtools_enderite_darker",
+        "oresandtools_obsidian_darker": "oresandtools:trim/oresandtools_obsidian_darker"
+      },
+      "textures": [
+        "minecraft:trims/items/helmet_trim",
+        "minecraft:trims/items/chestplate_trim",
+        "minecraft:trims/items/leggings_trim",
+        "minecraft:trims/items/boots_trim"
+      ]
+    }
+  ]
+}

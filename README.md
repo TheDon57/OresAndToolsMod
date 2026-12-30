@@ -204,6 +204,19 @@ Wear all four pieces to get the bonus. Both can be turned off in the config.
 | Molten | Mobs which hit you take 25 % of the damage themselves and are set on fire |
 | Enderite | You take no damage from fire or from burning (lava still hurts) |
 
+### Armor trims
+
+Six of the new materials work as armor trim materials in the smithing table, together with any of vanilla's trim templates. They fit vanilla armor as well as the armor of this mod. As in vanilla, a trim made of the armor's own material comes out darker so that it stays visible.
+
+| | Material | Trim color |
+|---|---|---|
+| <img src="docs/images/icons/steel_ingot.png" width="32" alt="Steel Ingot" title="Steel Ingot"> | Steel Ingot | Steel gray |
+| <img src="docs/images/icons/uranium_ingot.png" width="32" alt="Uranium Ingot" title="Uranium Ingot"> | Uranium Ingot | Yellowish green (no radiation) |
+| <img src="docs/images/icons/molten_ingot.png" width="32" alt="Molten Ingot" title="Molten Ingot"> | Molten Ingot | Glowing orange |
+| <img src="docs/images/icons/hardened_diamond.png" width="32" alt="Hardened Diamond" title="Hardened Diamond"> | Hardened Diamond | Sky blue to indigo |
+| <img src="docs/images/icons/enderite_ingot.png" width="32" alt="Enderite Ingot" title="Enderite Ingot"> | Enderite Ingot | Plum purple |
+| <img src="docs/images/icons/obsidian_shard.png" width="32" alt="Obsidian Shard" title="Obsidian Shard"> | Obsidian Shard | Near-black violet |
+
 ## Special gear
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Item | What it does |

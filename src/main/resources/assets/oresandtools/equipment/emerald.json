@@ -10,5 +10,13 @@
         "texture": "oresandtools:emerald"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "oresandtools:trim/oresandtools_emerald_darker",
+      "when": {
+        "material": "minecraft:emerald"
+      }
+    }
+  ]
 }

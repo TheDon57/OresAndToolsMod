@@ -10,5 +10,13 @@
         "texture": "oresandtools:molten"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "oresandtools:trim/oresandtools_molten_darker",
+      "when": {
+        "material": "oresandtools:molten"
+      }
+    }
+  ]
 }

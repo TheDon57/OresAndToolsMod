@@ -10,5 +10,13 @@
         "texture": "oresandtools:steel"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "oresandtools:trim/oresandtools_steel_darker",
+      "when": {
+        "material": "oresandtools:steel"
+      }
+    }
+  ]
 }

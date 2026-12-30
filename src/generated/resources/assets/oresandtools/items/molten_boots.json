@@ -5,6 +5,10 @@
       "type": "minecraft:model",
       "model": "oresandtools:item/molten_boots"
     },
-    "base_trim_texture": "minecraft:trims/items/boots_trim"
+    "base_trim_texture": "minecraft:trims/items/boots_trim",
+    "palette_replacement": {
+      "replacement": "oresandtools:trim/oresandtools_molten_darker",
+      "target": "oresandtools:trim/oresandtools_molten"
+    }
   }
 }

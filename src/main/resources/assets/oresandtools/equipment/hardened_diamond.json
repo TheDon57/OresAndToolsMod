@@ -10,5 +10,13 @@
         "texture": "oresandtools:hardened_diamond"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "oresandtools:trim/oresandtools_hardened_diamond_darker",
+      "when": {
+        "material": "oresandtools:hardened_diamond"
+      }
+    }
+  ]
 }

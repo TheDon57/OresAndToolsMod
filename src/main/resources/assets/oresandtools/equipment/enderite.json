@@ -10,5 +10,13 @@
         "texture": "oresandtools:enderite"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "oresandtools:trim/oresandtools_enderite_darker",
+      "when": {
+        "material": "oresandtools:enderite"
+      }
+    }
+  ]
 }

@@ -138,6 +138,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.ENDERITE_TOOL_MATERIALS)
                 .add(key(ModItems.ENDERITE_INGOT.get()));
 
+        tag(ItemTags.TRIM_MATERIALS)
+                .add(key(ModItems.STEEL_INGOT.get()))
+                .add(key(ModItems.URANIUM_INGOT.get()))
+                .add(key(ModItems.MOLTEN_INGOT.get()))
+                .add(key(ModItems.HARDENED_DIAMOND.get()))
+                .add(key(ModItems.ENDERITE_INGOT.get()))
+                .add(key(ModItems.OBSIDIAN_SHARD.get()));
+
         tag(ItemTags.TRIMMABLE_ARMOR)
                 .add(key(ModItems.STEEL_HELMET.get()))
                 .add(key(ModItems.STEEL_CHESTPLATE.get()))
