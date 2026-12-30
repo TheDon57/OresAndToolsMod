@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal armor and armor trim textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor and armor trim textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -395,6 +395,34 @@ def animal_armors(jar, material):
                animal_armor(jar.texture(f"item/diamond_{kind}_armor"), icon, BLANKETS[material]))
 
 
+# Brightness of vanilla's wolf armor -> gray of the worn Steel Wolf Armor. Its large flat plates catch a lot of
+# light in game, with the colors of the player's armor it looks like iron
+STEEL_WOLF = [(59, (52, 52, 52)), (87, (68, 68, 68)), (117, (84, 84, 84)), (141, (99, 99, 99)), (155, (118, 118, 118))]
+
+
+def wolf_armor(jar):
+    """(path, texture) of the Steel Wolf Armor: vanilla's with steel plates, the straps stay."""
+    for path, source, recolored in [
+            ("entity/equipment/wolf_body/steel", "entity/equipment/wolf_body/armadillo_scute",
+             lambda plates: ramp(plates, STEEL_WOLF)),
+            ("item/steel_wolf_armor", "item/wolf_armor",
+             lambda plates: recolor(plates, mod_texture("item/steel_chestplate")))]:
+        shape = jar.texture(source)
+        pixels = shape.get_flattened_data()
+
+        def part(plate):
+            # The plates are reddish, the straps tan
+            sprite = shape.copy()
+            sprite.putdata([p if p[3] and (p[1] - p[2] <= 10) == plate else (0, 0, 0, 0) for p in pixels])
+            return sprite
+
+        result = recolored(part(True))
+        result.alpha_composite(part(False))
+        yield path, result
+    # The dyed part of the icon
+    yield "item/steel_wolf_armor_overlay", jar.texture("item/wolf_armor_overlay")
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -460,11 +488,14 @@ def main():
         for path, texture in animal_armors(jar, material):
             (TEXTURES / path).parent.mkdir(parents=True, exist_ok=True)
             texture.save(TEXTURES / f"{path}.png")
+    for path, texture in wolf_armor(jar):
+        (TEXTURES / path).parent.mkdir(parents=True, exist_ok=True)
+        texture.save(TEXTURES / f"{path}.png")
     (TEXTURES / "palettes/trim").mkdir(parents=True, exist_ok=True)
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal armor and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor and the trim palettes")
 
 
 if __name__ == "__main__":

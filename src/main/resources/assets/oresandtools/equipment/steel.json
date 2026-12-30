@@ -19,6 +19,15 @@
       {
         "texture": "oresandtools:steel"
       }
+    ],
+    "wolf_body": [
+      {
+        "texture": "oresandtools:steel"
+      },
+      {
+        "dyeable": {},
+        "texture": "minecraft:armadillo_scute_overlay"
+      }
     ]
   },
   "trim_overrides": [

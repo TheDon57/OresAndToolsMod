@@ -129,6 +129,9 @@ public class ModItems {
     public static final DeferredItem<Item> URANIUM_LEGGINGS = ITEMS.registerItem("uranium_leggings", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.LEGGINGS, properties, true));
     public static final DeferredItem<Item> URANIUM_BOOTS = ITEMS.registerItem("uranium_boots", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.BOOTS, properties, true));
 
+    /* WOLF ARMOR */
+    public static final DeferredItem<Item> STEEL_WOLF_ARMOR = ITEMS.registerItem("steel_wolf_armor", properties -> new ModWolfArmorItem(ModArmorMaterials.STEEL_WOLF, properties));
+
     /* HORSE ARMOR */
     public static final DeferredItem<Item> STEEL_HORSE_ARMOR = ITEMS.registerItem("steel_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.STEEL, properties));
     public static final DeferredItem<Item> EMERALD_HORSE_ARMOR = ITEMS.registerItem("emerald_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.EMERALD, properties));

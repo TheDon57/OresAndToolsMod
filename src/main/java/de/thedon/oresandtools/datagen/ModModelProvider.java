@@ -170,6 +170,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateSpear(ModItems.ENDERITE_SPEAR.get());
 
         /* ANIMAL ARMOR */
+        itemModels.generateTwoLayerDyedItem(ModItems.STEEL_WOLF_ARMOR.get());
         itemModels.generateFlatItem(ModItems.STEEL_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.EMERALD_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.URANIUM_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);

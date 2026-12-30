@@ -313,6 +313,13 @@ public class ModRecipeProvider extends RecipeProvider {
         uraniumSmithing(ModItems.STEEL_NAUTILUS_ARMOR.get(), RecipeCategory.COMBAT, ModItems.URANIUM_NAUTILUS_ARMOR.get());
         moltenSmithing(Items.DIAMOND_NAUTILUS_ARMOR, RecipeCategory.COMBAT, ModItems.MOLTEN_NAUTILUS_ARMOR.get());
         enderiteSmithing(Items.NETHERITE_NAUTILUS_ARMOR, RecipeCategory.COMBAT, ModItems.ENDERITE_NAUTILUS_ARMOR.get());
+        steelSmithing(Items.WOLF_ARMOR, RecipeCategory.COMBAT, ModItems.STEEL_WOLF_ARMOR.get());
+        Item wolfArmor = ModItems.STEEL_WOLF_ARMOR.get();
+        CustomCraftingRecipeBuilder.customCrafting(RecipeCategory.MISC, (commonInfo, bookInfo) ->
+                        new DyeRecipe(commonInfo, bookInfo, Ingredient.of(wolfArmor), this.tag(ItemTags.DYES), new ItemStackTemplate(wolfArmor)))
+                .unlockedBy(getHasName(wolfArmor), this.has(wolfArmor))
+                .group("dyed_armor")
+                .save(this.output, OresAndToolsMod.MOD_ID + ":" + getItemName(wolfArmor) + "_dyed");
 
         /* ARMOR */
         armorSetRecipes(output, ModTags.Items.EMERALD_TOOL_MATERIALS,
@@ -428,6 +435,18 @@ public class ModRecipeProvider extends RecipeProvider {
                     .unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike))));
         }
+    }
+
+    protected void steelSmithing(Item ingredientItem, RecipeCategory category, Item resultItem) {
+        // Like the uranium upgrade it needs no template
+        ResourceKey<Recipe<?>> id = ResourceKey.create(Registries.RECIPE,
+                Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, getItemName(resultItem) + "_smithing"));
+        SmithingTransformRecipe recipe = new SmithingTransformRecipe(new Recipe.CommonInfo(true), Optional.empty(),
+                Ingredient.of(ingredientItem), Optional.of(this.tag(ModTags.Items.STEEL_TOOL_MATERIALS)),
+                new ItemStackTemplate(resultItem));
+        RecipeUnlockAdvancementBuilder advancement = new RecipeUnlockAdvancementBuilder();
+        advancement.unlockedBy(getHasName(ingredientItem), this.has(ingredientItem));
+        this.output.accept(id, recipe, advancement.build(this.output, id, category));
     }
 
     protected void uraniumSmithing(Item ingredientItem, RecipeCategory category, Item resultItem) {

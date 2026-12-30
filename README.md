@@ -219,6 +219,10 @@ Every set also has armor for horses and nautiluses. It works like vanilla's: it 
 
 For comparison, vanilla's iron armor has 5 points, diamond 11 and netherite 19. Molten and Enderite armor don't burn in lava.
 
+### Steel Wolf Armor
+
+<img src="docs/images/icons/steel_wolf_armor.png" width="32" alt="Steel Wolf Armor" title="Steel Wolf Armor"> Vanilla's Wolf Armor, upgraded with a Steel Ingot. It takes the damage in the wolf's place just like the original, but lasts **five times as long** (320 instead of 64). Everything else works as in vanilla: it can be dyed, cracks as it wears, is repaired on a sitting wolf (with Steel Ingots) and is taken off with shears. As with vanilla's, magic and a few other kinds of damage get through.
+
 ### Set bonuses
 
 Wear all four pieces to get the bonus. They can all be turned off in the config.
@@ -322,6 +326,7 @@ If it leaves the lava before it is done, it cools down to a Netherite Ingot agai
 |---|---|:-:|
 | **Molten tools and armor** | Netherite Upgrade, diamond tool or armor (including the Diamond Hammer and animal armor), Molten Ingot | <img src="docs/images/recipes/smithing_molten.gif" width="268" alt="Smithing recipes for Molten gear"> |
 | **Uranium tools and armor** | No template, Steel tool or armor (including the Steel Hammer and animal armor), Uranium Ingot | <img src="docs/images/recipes/smithing_uranium.gif" width="268" alt="Smithing recipes for Uranium gear"> |
+| **Steel Wolf Armor** | No template, Wolf Armor, Steel Ingot | <img src="docs/images/recipes/smithing_steel_wolf_armor.png" width="268" alt="Smithing recipe for the Steel Wolf Armor"> |
 | **Netherite Hammer** | Netherite Upgrade, Diamond Hammer, netherite ingot | <img src="docs/images/recipes/smithing_netherite_hammer.png" width="268" alt="Smithing recipe for the Netherite Hammer"> |
 | **Enderite tools and armor** | Enderite Upgrade, netherite tool or armor (including the Netherite Hammer and animal armor), Enderite Ingot | <img src="docs/images/recipes/smithing_enderite.gif" width="268" alt="Smithing recipes for Enderite gear"> |
 

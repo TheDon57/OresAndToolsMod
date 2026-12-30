@@ -534,6 +534,7 @@ def draw_recipes():
         save_recipe(f"smithing_{material}", smithing_frames(f"{material}_{piece}_smithing"
                                                             for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]))
     save_recipe("smithing_uranium", smithing_frames((f"uranium_{piece}_smithing" for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]), MOD))
+    save_recipe("smithing_steel_wolf_armor", smithing_frames(["steel_wolf_armor_smithing"], MOD))
     save_recipe("smithing_netherite_hammer", smithing_frames(["netherite_hammer_smithing"]))
 
 
@@ -552,6 +553,7 @@ def draw_icons():
                  "uranium_nugget", "uranium_ingot", "enderite_dust", "enderite_ingot", "enderite_leather",
                  "enderite_upgrade_smithing_template", "diamond_shard", "emerald_shard", "shulker_backpack",
                  "enderite_chest_upgrade", "enderite_bow", "obsidian_shield", "dragons_apple", "improvised_reactor",
+                 "steel_wolf_armor",
                  *[f"{material}_{piece}" for material in SETS for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]],
                  *[f"{material}_hammer" for material in [*HAMMERS, "netherite"]]]:
         save_icon(f"{MOD}:{name}")

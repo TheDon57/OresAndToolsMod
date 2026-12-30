@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_armor",
+  "result": {
+    "id": "oresandtools:steel_wolf_armor"
+  },
+  "target": "oresandtools:steel_wolf_armor"
+}

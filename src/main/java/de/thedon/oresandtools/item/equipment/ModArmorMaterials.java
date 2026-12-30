@@ -16,6 +16,7 @@ public class ModArmorMaterials {
     public static final ArmorMaterial EMERALD;
     public static final ArmorMaterial URANIUM;
     public static final ArmorMaterial OBSIDIAN;
+    public static final ArmorMaterial STEEL_WOLF;
 
     private static Map<ArmorType, Integer> makeDefense(int boots, int leggings, int chestplate, int helmet, int body) {
         return Maps.newEnumMap(
@@ -47,6 +48,11 @@ public class ModArmorMaterials {
 
         OBSIDIAN = new ArmorMaterial(43, makeDefense(3, 6, 7, 3, 10),
                 9, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.0f, 0.15f, ModTags.Items.OBSIDIAN_TOOL_MATERIALS, ModEquipmentAssets.OBSIDIAN);
+
+        // Wolf armor takes the damage in the wolf's place, so only the durability makes it tougher. The body value
+        // is the one of vanilla's wolf armor
+        STEEL_WOLF = new ArmorMaterial(20, makeDefense(2, 5, 7, 3, 11),
+                9, SoundEvents.ARMOR_EQUIP_WOLF, 0.0f, 0.0f, ModTags.Items.STEEL_TOOL_MATERIALS, ModEquipmentAssets.STEEL);
 
         ENDERITE = new ArmorMaterial(50, makeDefense(4, 7, 10, 4, 24),
                 20, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0f, 0.2f, ModTags.Items.ENDERITE_TOOL_MATERIALS, ModEquipmentAssets.ENDERITE);

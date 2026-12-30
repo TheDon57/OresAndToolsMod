@@ -1,8 +1,9 @@
-// 26.3	2026-12-30T18:07:34.661789052	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-30T19:50:42.417629886	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
 85741b0d01e709b9a6fbda7bb0e3c8b8bb061258 data/minecraft/tags/item/axes.json
 fe0de7a73a155f6727209ce3b4443d588da6933b data/minecraft/tags/item/beacon_payment_items.json
+ad1c3accf7d8459507994f747fd195de0939e012 data/minecraft/tags/item/cauldron_can_remove_dye.json
 0673fbeccde84eb51d2da722ea365c99b046406a data/minecraft/tags/item/chest_armor.json
 552d591554b06ca970836898833de07dd6598803 data/minecraft/tags/item/coal_ores.json
 a89046ac7a9af46b6ce66bd51e805952086eed51 data/minecraft/tags/item/copper_ores.json

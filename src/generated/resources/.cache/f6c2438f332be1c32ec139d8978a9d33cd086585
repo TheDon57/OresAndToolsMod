@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T18:52:31.470845017	Model Definitions - oresandtools
+// 26.3	2026-12-30T19:50:42.418387355	Model Definitions - oresandtools
 560afe2c48452cc18b97eafd30d27121c1241d4d assets/oresandtools/blockstates/andesite_coal_ore.json
 86ef85215cc9ef7068d50272b0a4f687b24f2391 assets/oresandtools/blockstates/andesite_copper_ore.json
 a612c86bd5a6dbae04139fb67f80d2e18b693a9b assets/oresandtools/blockstates/andesite_diamond_ore.json
@@ -380,6 +380,7 @@ a50f907dd891b5ef2234b1de05db62d83747414b assets/oresandtools/items/steel_nautilu
 06aa4e4f67d8b149593c4f79c1dfcc222aae95ef assets/oresandtools/items/steel_shovel.json
 63b85cb6f980a9ad4d91fa655d49f6d72d8cf0be assets/oresandtools/items/steel_spear.json
 65ee7177709e977626868afd2b6268874ee47054 assets/oresandtools/items/steel_sword.json
+65d111aa0d31023568b08ec286882534ee848b17 assets/oresandtools/items/steel_wolf_armor.json
 37740f899bd8841561b2c6fed04fd758017e957e assets/oresandtools/items/stone_hammer.json
 9d58e087015382fb8739f71b3815f35262ab23c9 assets/oresandtools/items/sulfur_coal_ore.json
 e6806a084d95a3d24f94360f9f09f7fff4ec679c assets/oresandtools/items/sulfur_copper_ore.json
@@ -692,6 +693,8 @@ ff8052bdb3ac6deaa64e9f185c1534de3d6531dd assets/oresandtools/models/item/steel_s
 dd66af23adfca175f5be702aacfb51551eb3bdd3 assets/oresandtools/models/item/steel_spear.json
 a50f0ed7ff68a8b5299a95b6edf9c4651879ea22 assets/oresandtools/models/item/steel_spear_in_hand.json
 075bbc3a5dd96d84279f37a307ff97e333d3b03d assets/oresandtools/models/item/steel_sword.json
+61ae4221a2a6bbcc8b701c0cd4ed83ad73d7ab49 assets/oresandtools/models/item/steel_wolf_armor.json
+6dc51a7b956c99e03a748b3172fea76c60d32627 assets/oresandtools/models/item/steel_wolf_armor_dyed.json
 ffff2baf77eedf9ee7ce0039d67640b440165190 assets/oresandtools/models/item/stone_hammer.json
 700904fa319162a57d67d25c56f62871ea34239c assets/oresandtools/models/item/uranium_axe.json
 db2ebf3a338683058f85edfb2a63738de82826aa assets/oresandtools/models/item/uranium_boots.json

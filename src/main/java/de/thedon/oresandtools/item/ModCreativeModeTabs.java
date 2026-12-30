@@ -173,6 +173,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.ENDERITE_CHESTPLATE);
                 output.accept(ModItems.ENDERITE_LEGGINGS);
                 output.accept(ModItems.ENDERITE_BOOTS);
+                output.accept(ModItems.STEEL_WOLF_ARMOR);
                 output.accept(ModItems.STEEL_HORSE_ARMOR);
                 output.accept(ModItems.EMERALD_HORSE_ARMOR);
                 output.accept(ModItems.URANIUM_HORSE_ARMOR);

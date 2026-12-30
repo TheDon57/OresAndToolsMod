@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#oresandtools:steel_tool_materials",
+  "base": "minecraft:wolf_armor",
+  "result": {
+    "id": "oresandtools:steel_wolf_armor"
+  }
+}

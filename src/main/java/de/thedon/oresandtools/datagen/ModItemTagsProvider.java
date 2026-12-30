@@ -246,6 +246,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.OBSIDIAN_HOE.get()))
                 .add(key(ModItems.ENDERITE_HOE.get()));
 
+        tag(ItemTags.CAULDRON_CAN_REMOVE_DYE)
+                .add(key(ModItems.STEEL_WOLF_ARMOR.get()));
+
         tag(ItemTags.SPEARS)
                 .add(key(ModItems.STEEL_SPEAR.get()))
                 .add(key(ModItems.EMERALD_SPEAR.get()))

@@ -3,7 +3,8 @@
   "package": "de.thedon.oresandtools.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "AnvilMenuMixin"
+    "AnvilMenuMixin",
+    "WolfMixin"
   ],
   "client": [
     "AnvilScreenMixin"
