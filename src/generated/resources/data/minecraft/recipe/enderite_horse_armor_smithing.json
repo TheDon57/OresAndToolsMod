@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#oresandtools:enderite_tool_materials",
+  "base": "minecraft:netherite_horse_armor",
+  "result": {
+    "id": "oresandtools:enderite_horse_armor"
+  },
+  "template": "oresandtools:enderite_upgrade_smithing_template"
+}

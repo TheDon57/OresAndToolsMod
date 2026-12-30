@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear and armor trim textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal armor and armor trim textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -339,6 +339,62 @@ def spear(jar, material, suffix):
     return result
 
 
+# The color of the saddle blanket of each set's horse armor
+BLANKETS = {
+    "steel": (36, 52, 110),
+    "emerald": (112, 70, 38),
+    "uranium": (214, 186, 24),
+    "molten": (58, 50, 52),
+    "hardened_diamond": (52, 62, 170),
+    "obsidian": (128, 24, 40),
+    "enderite": (22, 122, 104),
+}
+
+
+def animal_part(pixel):
+    """Which part of vanilla's diamond horse armor a pixel belongs to."""
+    r, g, b = pixel[:3]
+    if g - r > 20 and b - r > 20:
+        return "metal"
+    if r - b > 40 and g - b > 40:
+        return "blanket"
+    return "rest"
+
+
+def animal_armor(shape, metal_colors, blanket):
+    """Vanilla's diamond animal armor with the metal and the blanket in other colors; straps and rivets stay."""
+    pixels = shape.get_flattened_data()
+
+    def part(name):
+        sprite = shape.copy()
+        sprite.putdata([p if p[3] and animal_part(p) == name else (0, 0, 0, 0) for p in pixels])
+        return sprite
+
+    metal = recolor(part("metal"), metal_colors)
+    # The blanket keeps its shading, relative to its middle brightness
+    cloth = part("blanket")
+    values = sorted(luminance(p) for p in cloth.get_flattened_data() if p[3])
+    if values:
+        middle = values[len(values) // 2]
+        cloth.putdata([scale(blanket + (p[3],), luminance(p) / middle) if p[3] else p for p in cloth.get_flattened_data()])
+
+    result = part("rest")
+    result.alpha_composite(metal)
+    result.alpha_composite(cloth)
+    return result
+
+
+def animal_armors(jar, material):
+    """(path, texture) of the horse and nautilus armor of a set."""
+    worn = mod_texture(f"entity/equipment/humanoid/{material}")
+    icon = mod_texture(f"item/{material}_chestplate")
+    for kind in ["horse", "nautilus"]:
+        yield (f"entity/equipment/{kind}_body/{material}",
+               animal_armor(jar.texture(f"entity/equipment/{kind}_body/diamond"), worn, BLANKETS[material]))
+        yield (f"item/{material}_{kind}_armor",
+               animal_armor(jar.texture(f"item/diamond_{kind}_armor"), icon, BLANKETS[material]))
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -400,11 +456,15 @@ def main():
             spear(jar, material, suffix).save(TEXTURES / f"item/{material}_spear{suffix}.png")
     for path in URANIUM_GEAR:
         uranium_gear(mod_texture(path.format("steel"))).save(TEXTURES / f"{path.format('uranium')}.png")
+    for material in SPEAR_SETS:
+        for path, texture in animal_armors(jar, material):
+            (TEXTURES / path).parent.mkdir(parents=True, exist_ok=True)
+            texture.save(TEXTURES / f"{path}.png")
     (TEXTURES / "palettes/trim").mkdir(parents=True, exist_ok=True)
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal armor and the trim palettes")
 
 
 if __name__ == "__main__":

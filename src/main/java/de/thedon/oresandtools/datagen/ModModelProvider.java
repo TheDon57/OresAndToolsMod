@@ -169,6 +169,22 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateSpear(ModItems.OBSIDIAN_SPEAR.get());
         itemModels.generateSpear(ModItems.ENDERITE_SPEAR.get());
 
+        /* ANIMAL ARMOR */
+        itemModels.generateFlatItem(ModItems.STEEL_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.EMERALD_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MOLTEN_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.HARDENED_DIAMOND_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.OBSIDIAN_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ENDERITE_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.STEEL_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.EMERALD_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.URANIUM_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MOLTEN_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.HARDENED_DIAMOND_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.OBSIDIAN_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ENDERITE_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+
         /* ARMOR */
         generateTrimmableArmor(itemModels, ModItems.STEEL_HELMET.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, STEEL_TRIM);
         generateTrimmableArmor(itemModels, ModItems.STEEL_CHESTPLATE.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, STEEL_TRIM);

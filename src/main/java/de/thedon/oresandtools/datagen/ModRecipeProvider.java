@@ -299,6 +299,21 @@ public class ModRecipeProvider extends RecipeProvider {
         moltenSmithing(Items.DIAMOND_SPEAR, RecipeCategory.COMBAT, ModItems.MOLTEN_SPEAR.get());
         enderiteSmithing(Items.NETHERITE_SPEAR, RecipeCategory.COMBAT, ModItems.ENDERITE_SPEAR.get());
 
+        horseArmorBuilder(ModItems.STEEL_HORSE_ARMOR.get(), ModTags.Items.STEEL_TOOL_MATERIALS).save(output);
+        nautilusArmorBuilder(ModItems.STEEL_NAUTILUS_ARMOR.get(), ModTags.Items.STEEL_TOOL_MATERIALS).save(output);
+        horseArmorBuilder(ModItems.EMERALD_HORSE_ARMOR.get(), ModTags.Items.EMERALD_TOOL_MATERIALS).save(output);
+        nautilusArmorBuilder(ModItems.EMERALD_NAUTILUS_ARMOR.get(), ModTags.Items.EMERALD_TOOL_MATERIALS).save(output);
+        horseArmorBuilder(ModItems.HARDENED_DIAMOND_HORSE_ARMOR.get(), ModTags.Items.H_DIAMOND_TOOL_MATERIALS).save(output);
+        nautilusArmorBuilder(ModItems.HARDENED_DIAMOND_NAUTILUS_ARMOR.get(), ModTags.Items.H_DIAMOND_TOOL_MATERIALS).save(output);
+        horseArmorBuilder(ModItems.OBSIDIAN_HORSE_ARMOR.get(), ModTags.Items.OBSIDIAN_TOOL_MATERIALS).save(output);
+        nautilusArmorBuilder(ModItems.OBSIDIAN_NAUTILUS_ARMOR.get(), ModTags.Items.OBSIDIAN_TOOL_MATERIALS).save(output);
+        uraniumSmithing(ModItems.STEEL_HORSE_ARMOR.get(), RecipeCategory.COMBAT, ModItems.URANIUM_HORSE_ARMOR.get());
+        moltenSmithing(Items.DIAMOND_HORSE_ARMOR, RecipeCategory.COMBAT, ModItems.MOLTEN_HORSE_ARMOR.get());
+        enderiteSmithing(Items.NETHERITE_HORSE_ARMOR, RecipeCategory.COMBAT, ModItems.ENDERITE_HORSE_ARMOR.get());
+        uraniumSmithing(ModItems.STEEL_NAUTILUS_ARMOR.get(), RecipeCategory.COMBAT, ModItems.URANIUM_NAUTILUS_ARMOR.get());
+        moltenSmithing(Items.DIAMOND_NAUTILUS_ARMOR, RecipeCategory.COMBAT, ModItems.MOLTEN_NAUTILUS_ARMOR.get());
+        enderiteSmithing(Items.NETHERITE_NAUTILUS_ARMOR, RecipeCategory.COMBAT, ModItems.ENDERITE_NAUTILUS_ARMOR.get());
+
         /* ARMOR */
         armorSetRecipes(output, ModTags.Items.EMERALD_TOOL_MATERIALS,
                 ModItems.EMERALD_HELMET.get(),
@@ -467,6 +482,26 @@ public class ModRecipeProvider extends RecipeProvider {
         chestplateBuilder(chestplate, material).save(recipeOutput);
         leggingsBuilder(leggings, material).save(recipeOutput);
         bootsBuilder(boots, material).save(recipeOutput);
+    }
+
+    /* Vanilla's shape for leather horse armor */
+    protected RecipeBuilder horseArmorBuilder(ItemLike armor, TagKey<Item> material) {
+        return shaped(RecipeCategory.COMBAT, armor)
+                .define('#', material)
+                .pattern("# #")
+                .pattern("###")
+                .pattern("# #")
+                .unlockedBy(getHasName(material), has(material));
+    }
+
+    /* Vanilla can't craft nautilus armor, so this is our own shape */
+    protected RecipeBuilder nautilusArmorBuilder(ItemLike armor, TagKey<Item> material) {
+        return shaped(RecipeCategory.COMBAT, armor)
+                .define('#', material)
+                .define('S', Items.NAUTILUS_SHELL)
+                .pattern("###")
+                .pattern("#S#")
+                .unlockedBy(getHasName(material), has(material));
     }
 
     protected RecipeBuilder spearBuilder(ItemLike spear, TagKey<Item> material) {

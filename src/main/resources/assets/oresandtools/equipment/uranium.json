@@ -1,11 +1,21 @@
 {
   "layers": {
+    "horse_body": [
+      {
+        "texture": "oresandtools:uranium"
+      }
+    ],
     "humanoid": [
       {
         "texture": "oresandtools:uranium"
       }
     ],
     "humanoid_leggings": [
+      {
+        "texture": "oresandtools:uranium"
+      }
+    ],
+    "nautilus_body": [
       {
         "texture": "oresandtools:uranium"
       }

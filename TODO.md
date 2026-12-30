@@ -6,8 +6,7 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 
 - [x] **Spears** for all seven sets (Steel, Emerald, Uranium, Molten, Hardened Diamond, Obsidian, Enderite)
   - Stats follow vanilla's spears; Uranium irradiates and Molten sets on fire like the other weapons
-- [ ] **Horse armor and nautilus armor**
-  - Decide: all seven sets? (suggestion: yes; Molten and Enderite don't burn)
+- [x] **Horse armor and nautilus armor** for all seven sets
 - [ ] **Steel wolf armor**
   - Decide: recipe and strength (suggestion: upgrade vanilla's wolf armor with Steel Ingots)
 

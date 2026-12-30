@@ -173,6 +173,20 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.ENDERITE_CHESTPLATE);
                 output.accept(ModItems.ENDERITE_LEGGINGS);
                 output.accept(ModItems.ENDERITE_BOOTS);
+                output.accept(ModItems.STEEL_HORSE_ARMOR);
+                output.accept(ModItems.EMERALD_HORSE_ARMOR);
+                output.accept(ModItems.URANIUM_HORSE_ARMOR);
+                output.accept(ModItems.MOLTEN_HORSE_ARMOR);
+                output.accept(ModItems.HARDENED_DIAMOND_HORSE_ARMOR);
+                output.accept(ModItems.OBSIDIAN_HORSE_ARMOR);
+                output.accept(ModItems.ENDERITE_HORSE_ARMOR);
+                output.accept(ModItems.STEEL_NAUTILUS_ARMOR);
+                output.accept(ModItems.EMERALD_NAUTILUS_ARMOR);
+                output.accept(ModItems.URANIUM_NAUTILUS_ARMOR);
+                output.accept(ModItems.MOLTEN_NAUTILUS_ARMOR);
+                output.accept(ModItems.HARDENED_DIAMOND_NAUTILUS_ARMOR);
+                output.accept(ModItems.OBSIDIAN_NAUTILUS_ARMOR);
+                output.accept(ModItems.ENDERITE_NAUTILUS_ARMOR);
             }).build());
 
     public static Supplier<CreativeModeTab> ORES_TAB = CREATIVE_MODE_TABS.register("oat_ores_tab", () -> CreativeModeTab.builder()

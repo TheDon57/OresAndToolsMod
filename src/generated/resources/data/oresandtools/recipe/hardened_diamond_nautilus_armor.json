@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "#oresandtools:hardened_diamond_tool_materials",
+    "S": "minecraft:nautilus_shell"
+  },
+  "pattern": [
+    "###",
+    "#S#"
+  ],
+  "result": {
+    "id": "oresandtools:hardened_diamond_nautilus_armor"
+  }
+}

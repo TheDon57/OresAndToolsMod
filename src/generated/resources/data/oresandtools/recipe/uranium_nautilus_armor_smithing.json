@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#oresandtools:uranium_tool_materials",
+  "base": "oresandtools:steel_nautilus_armor",
+  "result": {
+    "id": "oresandtools:uranium_nautilus_armor"
+  }
+}

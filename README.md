@@ -203,6 +203,22 @@ Molten and Enderite armor don't burn in lava.
 
 The vanilla armor bar ends at 20 points. Every point above that turns the bar diamond-colored from the left, so with a full Enderite set the first two and a half icons are diamond.
 
+### Horse and nautilus armor
+
+Every set also has armor for horses and nautiluses. It works like vanilla's: it never wears out, can't be trimmed and is taken off with shears. The set bonuses don't apply to animals.
+
+| Set | Horse<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nautilus<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Armor points | Toughness | Knockback resistance |
+|---|:-:|:-:|--:|--:|--:|
+| Steel | <img src="docs/images/icons/steel_horse_armor.png" width="32" alt="Steel Horse Armor" title="Steel Horse Armor"> | <img src="docs/images/icons/steel_nautilus_armor.png" width="32" alt="Steel Nautilus Armor" title="Steel Nautilus Armor"> | 7 | 0 | – |
+| Emerald | <img src="docs/images/icons/emerald_horse_armor.png" width="32" alt="Emerald Horse Armor" title="Emerald Horse Armor"> | <img src="docs/images/icons/emerald_nautilus_armor.png" width="32" alt="Emerald Nautilus Armor" title="Emerald Nautilus Armor"> | 11 | 2 | – |
+| Uranium | <img src="docs/images/icons/uranium_horse_armor.png" width="32" alt="Uranium Horse Armor" title="Uranium Horse Armor"> | <img src="docs/images/icons/uranium_nautilus_armor.png" width="32" alt="Uranium Nautilus Armor" title="Uranium Nautilus Armor"> | 9 | 1 | 10 % |
+| Molten | <img src="docs/images/icons/molten_horse_armor.png" width="32" alt="Molten Horse Armor" title="Molten Horse Armor"> | <img src="docs/images/icons/molten_nautilus_armor.png" width="32" alt="Molten Nautilus Armor" title="Molten Nautilus Armor"> | 19 | 3 | – |
+| Hardened Diamond | <img src="docs/images/icons/hardened_diamond_horse_armor.png" width="32" alt="Hardened Diamond Horse Armor" title="Hardened Diamond Horse Armor"> | <img src="docs/images/icons/hardened_diamond_nautilus_armor.png" width="32" alt="Hardened Diamond Nautilus Armor" title="Hardened Diamond Nautilus Armor"> | 15 | 2.5 | 10 % |
+| Obsidian | <img src="docs/images/icons/obsidian_horse_armor.png" width="32" alt="Obsidian Horse Armor" title="Obsidian Horse Armor"> | <img src="docs/images/icons/obsidian_nautilus_armor.png" width="32" alt="Obsidian Nautilus Armor" title="Obsidian Nautilus Armor"> | 10 | 2 | 15 % |
+| Enderite | <img src="docs/images/icons/enderite_horse_armor.png" width="32" alt="Enderite Horse Armor" title="Enderite Horse Armor"> | <img src="docs/images/icons/enderite_nautilus_armor.png" width="32" alt="Enderite Nautilus Armor" title="Enderite Nautilus Armor"> | 24 | 3 | 20 % |
+
+For comparison, vanilla's iron armor has 5 points, diamond 11 and netherite 19. Molten and Enderite armor don't burn in lava.
+
 ### Set bonuses
 
 Wear all four pieces to get the bonus. They can all be turned off in the config.
@@ -304,10 +320,10 @@ If it leaves the lava before it is done, it cools down to a Netherite Ingot agai
 
 | Result | Template, base, addition | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|
-| **Molten tools and armor** | Netherite Upgrade, diamond tool or armor (including the Diamond Hammer), Molten Ingot | <img src="docs/images/recipes/smithing_molten.gif" width="268" alt="Smithing recipes for Molten gear"> |
-| **Uranium tools and armor** | No template, Steel tool or armor (including the Steel Hammer), Uranium Ingot | <img src="docs/images/recipes/smithing_uranium.gif" width="268" alt="Smithing recipes for Uranium gear"> |
+| **Molten tools and armor** | Netherite Upgrade, diamond tool or armor (including the Diamond Hammer and animal armor), Molten Ingot | <img src="docs/images/recipes/smithing_molten.gif" width="268" alt="Smithing recipes for Molten gear"> |
+| **Uranium tools and armor** | No template, Steel tool or armor (including the Steel Hammer and animal armor), Uranium Ingot | <img src="docs/images/recipes/smithing_uranium.gif" width="268" alt="Smithing recipes for Uranium gear"> |
 | **Netherite Hammer** | Netherite Upgrade, Diamond Hammer, netherite ingot | <img src="docs/images/recipes/smithing_netherite_hammer.png" width="268" alt="Smithing recipe for the Netherite Hammer"> |
-| **Enderite tools and armor** | Enderite Upgrade, netherite tool or armor (including the Netherite Hammer), Enderite Ingot | <img src="docs/images/recipes/smithing_enderite.gif" width="268" alt="Smithing recipes for Enderite gear"> |
+| **Enderite tools and armor** | Enderite Upgrade, netherite tool or armor (including the Netherite Hammer and animal armor), Enderite Ingot | <img src="docs/images/recipes/smithing_enderite.gif" width="268" alt="Smithing recipes for Enderite gear"> |
 
 ### Tools and armor
 
@@ -328,6 +344,12 @@ Steel, Emerald, Hardened Diamond and Obsidian gear is crafted in the vanilla sha
 | Leggings<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Boots<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:-:|:-:|
 | <img src="docs/images/recipes/shape_leggings.gif" width="228" alt="Recipe: leggings"> | <img src="docs/images/recipes/shape_boots.gif" width="228" alt="Recipe: boots"> |
+
+| Horse armor<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nautilus armor<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|:-:|:-:|
+| <img src="docs/images/recipes/shape_horse_armor.gif" width="228" alt="Recipe: horse armor"> | <img src="docs/images/recipes/shape_nautilus_armor.gif" width="228" alt="Recipe: nautilus armor"> |
+
+Horse armor uses the shape of vanilla's leather horse armor, nautilus armor is crafted around a Nautilus Shell. Vanilla's diamond and netherite animal armor, which some upgrades start from, is found as loot.
 
 ### Hammers
 

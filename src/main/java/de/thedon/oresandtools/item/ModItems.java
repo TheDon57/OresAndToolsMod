@@ -129,6 +129,24 @@ public class ModItems {
     public static final DeferredItem<Item> URANIUM_LEGGINGS = ITEMS.registerItem("uranium_leggings", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.LEGGINGS, properties, true));
     public static final DeferredItem<Item> URANIUM_BOOTS = ITEMS.registerItem("uranium_boots", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.BOOTS, properties, true));
 
+    /* HORSE ARMOR */
+    public static final DeferredItem<Item> STEEL_HORSE_ARMOR = ITEMS.registerItem("steel_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.STEEL, properties));
+    public static final DeferredItem<Item> EMERALD_HORSE_ARMOR = ITEMS.registerItem("emerald_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.EMERALD, properties));
+    public static final DeferredItem<Item> URANIUM_HORSE_ARMOR = ITEMS.registerItem("uranium_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.URANIUM, properties));
+    public static final DeferredItem<Item> MOLTEN_HORSE_ARMOR = ITEMS.registerItem("molten_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.MOLTEN, properties.fireResistant()));
+    public static final DeferredItem<Item> HARDENED_DIAMOND_HORSE_ARMOR = ITEMS.registerItem("hardened_diamond_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.H_DIAMOND, properties));
+    public static final DeferredItem<Item> OBSIDIAN_HORSE_ARMOR = ITEMS.registerItem("obsidian_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.OBSIDIAN, properties));
+    public static final DeferredItem<Item> ENDERITE_HORSE_ARMOR = ITEMS.registerItem("enderite_horse_armor", properties -> new ModHorseArmorItem(ModArmorMaterials.ENDERITE, properties.fireResistant()));
+
+    /* NAUTILUS ARMOR */
+    public static final DeferredItem<Item> STEEL_NAUTILUS_ARMOR = ITEMS.registerItem("steel_nautilus_armor", properties -> new ModNautilusArmorItem(ModArmorMaterials.STEEL, properties));
+    public static final DeferredItem<Item> EMERALD_NAUTILUS_ARMOR = ITEMS.registerItem("emerald_nautilus_armor", properties -> new ModNautilusArmorItem(ModArmorMaterials.EMERALD, properties));
+    public static final DeferredItem<Item> URANIUM_NAUTILUS_ARMOR = ITEMS.registerItem("uranium_nautilus_armor", properties -> new ModNautilusArmorItem(ModArmorMaterials.URANIUM, properties));
+    public static final DeferredItem<Item> MOLTEN_NAUTILUS_ARMOR = ITEMS.registerItem("molten_nautilus_armor", properties -> new ModNautilusArmorItem(ModArmorMaterials.MOLTEN, properties.fireResistant()));
+    public static final DeferredItem<Item> HARDENED_DIAMOND_NAUTILUS_ARMOR = ITEMS.registerItem("hardened_diamond_nautilus_armor", properties -> new ModNautilusArmorItem(ModArmorMaterials.H_DIAMOND, properties));
+    public static final DeferredItem<Item> OBSIDIAN_NAUTILUS_ARMOR = ITEMS.registerItem("obsidian_nautilus_armor", properties -> new ModNautilusArmorItem(ModArmorMaterials.OBSIDIAN, properties));
+    public static final DeferredItem<Item> ENDERITE_NAUTILUS_ARMOR = ITEMS.registerItem("enderite_nautilus_armor", properties -> new ModNautilusArmorItem(ModArmorMaterials.ENDERITE, properties.fireResistant()));
+
     /* BOWS */
     public static final DeferredItem<Item> ENDERITE_BOW = ITEMS.registerItem("enderite_bow", properties -> new ModBowItem(ENDERITE_INGOT.get(), 1.1f, 60000, 20, properties.durability(3225).enchantable(ModToolMaterials.ENDERITE.enchantmentValue())));
 

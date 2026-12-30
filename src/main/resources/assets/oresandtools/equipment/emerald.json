@@ -1,11 +1,21 @@
 {
   "layers": {
+    "horse_body": [
+      {
+        "texture": "oresandtools:emerald"
+      }
+    ],
     "humanoid": [
       {
         "texture": "oresandtools:emerald"
       }
     ],
     "humanoid_leggings": [
+      {
+        "texture": "oresandtools:emerald"
+      }
+    ],
+    "nautilus_body": [
       {
         "texture": "oresandtools:emerald"
       }
