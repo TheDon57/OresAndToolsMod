@@ -354,11 +354,28 @@ BLANKETS = {
 def animal_part(pixel):
     """Which part of vanilla's diamond horse armor a pixel belongs to."""
     r, g, b = pixel[:3]
-    if g - r > 20 and b - r > 20:
+    # The white highlights belong to the metal too
+    if (g - r > 20 and b - r > 20) or r == g == b == 255:
         return "metal"
     if r - b > 40 and g - b > 40:
         return "blanket"
     return "rest"
+
+
+def spread_like(shape, reference):
+    """Redraws a sprite with the colors of another one, each about as often as there: the darkest tenth of the
+    sprite gets the colors of the darkest tenth of the other, and so on."""
+    def pixels(image):
+        return sorted((p for p in image.get_flattened_data() if p[3] == 255), key=lambda p: (luminance(p), p))
+
+    source, target = pixels(shape), pixels(reference)
+    mapping = {}
+    for shade in set(source):
+        middle = (source.index(shade) + source.count(shade) / 2) / len(source)
+        mapping[shade] = target[int(middle * len(target))]
+    result = shape.copy()
+    result.putdata([mapping.get(p, p) for p in shape.get_flattened_data()])
+    return result
 
 
 def animal_armor(shape, metal_colors, blanket):
@@ -370,7 +387,8 @@ def animal_armor(shape, metal_colors, blanket):
         sprite.putdata([p if p[3] and animal_part(p) == name else (0, 0, 0, 0) for p in pixels])
         return sprite
 
-    metal = recolor(part("metal"), metal_colors)
+    # As light and dark as the armor of the player, evenly spread colors come out much lighter than that
+    metal = spread_like(part("metal"), metal_colors)
     # The blanket keeps its shading, relative to its middle brightness
     cloth = part("blanket")
     values = sorted(luminance(p) for p in cloth.get_flattened_data() if p[3])
