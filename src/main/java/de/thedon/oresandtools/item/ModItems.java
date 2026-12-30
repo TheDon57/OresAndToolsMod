@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item;
 
+import de.thedon.oresandtools.entity.ModEntities;
 import de.thedon.oresandtools.item.equipment.ModTrimMaterials;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.OresAndToolsMod;
@@ -55,12 +56,12 @@ public class ModItems {
     public static final DeferredItem<Item> STEEL_HOE = ITEMS.registerItem("steel_hoe", properties -> new ModHoeItem(ModToolMaterials.STEEL, -2.5f, -1f, properties));
     public static final DeferredItem<Item> STEEL_HAMMER = ITEMS.registerItem("steel_hammer", properties -> new HammerItem(ModToolMaterials.STEEL, 7.5f, -3.6f, properties));
     public static final DeferredItem<Item> STEEL_SWORD = ITEMS.registerItem("steel_sword", properties -> new ModSwordItem(ModToolMaterials.STEEL, properties));
-    public static final DeferredItem<Item> EMERALD_SHOVEL = ITEMS.registerItem("emerald_shovel", properties -> new ModShovelItem(ModToolMaterials.EMERALD, properties));
-    public static final DeferredItem<Item> EMERALD_PICKAXE = ITEMS.registerItem("emerald_pickaxe", properties -> new ModPickaxeItem(ModToolMaterials.EMERALD, properties));
-    public static final DeferredItem<Item> EMERALD_AXE = ITEMS.registerItem("emerald_axe", properties -> new ModAxeItem(ModToolMaterials.EMERALD, 5f, -3f, properties));
-    public static final DeferredItem<Item> EMERALD_HOE = ITEMS.registerItem("emerald_hoe", properties -> new ModHoeItem(ModToolMaterials.EMERALD, -3f, 0f, properties));
-    public static final DeferredItem<Item> EMERALD_HAMMER = ITEMS.registerItem("emerald_hammer", properties -> new HammerItem(ModToolMaterials.EMERALD, 7f, -3.5f, properties));
-    public static final DeferredItem<Item> EMERALD_SWORD = ITEMS.registerItem("emerald_sword", properties -> new ModSwordItem(ModToolMaterials.EMERALD, properties));
+    public static final DeferredItem<Item> EMERALD_SHOVEL = ITEMS.registerItem("emerald_shovel", properties -> new ModShovelItem(ModToolMaterials.EMERALD, properties, true));
+    public static final DeferredItem<Item> EMERALD_PICKAXE = ITEMS.registerItem("emerald_pickaxe", properties -> new ModPickaxeItem(ModToolMaterials.EMERALD, properties, true));
+    public static final DeferredItem<Item> EMERALD_AXE = ITEMS.registerItem("emerald_axe", properties -> new ModAxeItem(ModToolMaterials.EMERALD, 5f, -3f, properties, true));
+    public static final DeferredItem<Item> EMERALD_HOE = ITEMS.registerItem("emerald_hoe", properties -> new ModHoeItem(ModToolMaterials.EMERALD, -3f, 0f, properties, true));
+    public static final DeferredItem<Item> EMERALD_HAMMER = ITEMS.registerItem("emerald_hammer", properties -> new HammerItem(ModToolMaterials.EMERALD, 7f, -3.5f, properties, true));
+    public static final DeferredItem<Item> EMERALD_SWORD = ITEMS.registerItem("emerald_sword", properties -> new ModSwordItem(ModToolMaterials.EMERALD, properties, true));
     public static final DeferredItem<Item> MOLTEN_SHOVEL = ITEMS.registerItem("molten_shovel", properties -> new ModShovelItem(ModToolMaterials.MOLTEN, properties.fireResistant(), true));
     public static final DeferredItem<Item> MOLTEN_PICKAXE = ITEMS.registerItem("molten_pickaxe", properties -> new ModPickaxeItem(ModToolMaterials.MOLTEN, properties.fireResistant(), true));
     public static final DeferredItem<Item> MOLTEN_AXE = ITEMS.registerItem("molten_axe", properties -> new ModAxeItem(ModToolMaterials.MOLTEN, 4f, -3f, properties.fireResistant(), true));
@@ -94,7 +95,7 @@ public class ModItems {
 
     /* SPEARS */
     public static final DeferredItem<Item> STEEL_SPEAR = ITEMS.registerItem("steel_spear", properties -> new ModSpearItem(ModToolMaterials.STEEL, ModSpearItem.Timing.IRON, properties));
-    public static final DeferredItem<Item> EMERALD_SPEAR = ITEMS.registerItem("emerald_spear", properties -> new ModSpearItem(ModToolMaterials.EMERALD, ModSpearItem.Timing.DIAMOND, properties));
+    public static final DeferredItem<Item> EMERALD_SPEAR = ITEMS.registerItem("emerald_spear", properties -> new ModSpearItem(ModToolMaterials.EMERALD, ModSpearItem.Timing.DIAMOND, properties, true));
     public static final DeferredItem<Item> URANIUM_SPEAR = ITEMS.registerItem("uranium_spear", properties -> new ModSpearItem(ModToolMaterials.URANIUM, ModSpearItem.Timing.DIAMOND, properties, true));
     public static final DeferredItem<Item> MOLTEN_SPEAR = ITEMS.registerItem("molten_spear", properties -> new ModSpearItem(ModToolMaterials.MOLTEN, ModSpearItem.Timing.NETHERITE, properties.fireResistant(), true));
     public static final DeferredItem<Item> HARDENED_DIAMOND_SPEAR = ITEMS.registerItem("hardened_diamond_spear", properties -> new ModSpearItem(ModToolMaterials.H_DIAMOND, ModSpearItem.Timing.DIAMOND, properties));
@@ -106,10 +107,10 @@ public class ModItems {
     public static final DeferredItem<Item> STEEL_CHESTPLATE = ITEMS.registerItem("steel_chestplate", properties -> new ModArmorItem(ModArmorMaterials.STEEL, ArmorType.CHESTPLATE, properties));
     public static final DeferredItem<Item> STEEL_LEGGINGS = ITEMS.registerItem("steel_leggings", properties -> new ModArmorItem(ModArmorMaterials.STEEL, ArmorType.LEGGINGS, properties));
     public static final DeferredItem<Item> STEEL_BOOTS = ITEMS.registerItem("steel_boots", properties -> new ModArmorItem(ModArmorMaterials.STEEL, ArmorType.BOOTS, properties));
-    public static final DeferredItem<Item> EMERALD_HELMET = ITEMS.registerItem("emerald_helmet", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.HELMET, properties));
-    public static final DeferredItem<Item> EMERALD_CHESTPLATE = ITEMS.registerItem("emerald_chestplate", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.CHESTPLATE, properties));
-    public static final DeferredItem<Item> EMERALD_LEGGINGS = ITEMS.registerItem("emerald_leggings", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.LEGGINGS, properties));
-    public static final DeferredItem<Item> EMERALD_BOOTS = ITEMS.registerItem("emerald_boots", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.BOOTS, properties));
+    public static final DeferredItem<Item> EMERALD_HELMET = ITEMS.registerItem("emerald_helmet", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.HELMET, properties, true));
+    public static final DeferredItem<Item> EMERALD_CHESTPLATE = ITEMS.registerItem("emerald_chestplate", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.CHESTPLATE, properties, true));
+    public static final DeferredItem<Item> EMERALD_LEGGINGS = ITEMS.registerItem("emerald_leggings", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.LEGGINGS, properties, true));
+    public static final DeferredItem<Item> EMERALD_BOOTS = ITEMS.registerItem("emerald_boots", properties -> new ModArmorItem(ModArmorMaterials.EMERALD, ArmorType.BOOTS, properties, true));
     public static final DeferredItem<Item> MOLTEN_HELMET = ITEMS.registerItem("molten_helmet", properties -> new ModArmorItem(ModArmorMaterials.MOLTEN, ArmorType.HELMET, properties.fireResistant(), true));
     public static final DeferredItem<Item> MOLTEN_CHESTPLATE = ITEMS.registerItem("molten_chestplate", properties -> new ModArmorItem(ModArmorMaterials.MOLTEN, ArmorType.CHESTPLATE, properties.fireResistant(), true));
     public static final DeferredItem<Item> MOLTEN_LEGGINGS = ITEMS.registerItem("molten_leggings", properties -> new ModArmorItem(ModArmorMaterials.MOLTEN, ArmorType.LEGGINGS, properties.fireResistant(), true));
@@ -154,6 +155,11 @@ public class ModItems {
 
     /* BOWS */
     public static final DeferredItem<Item> ENDERITE_BOW = ITEMS.registerItem("enderite_bow", properties -> new ModBowItem(ENDERITE_INGOT.get(), 1.1f, 60000, 20, properties.durability(3225).enchantable(ModToolMaterials.ENDERITE.enchantmentValue())));
+
+    /* ARROWS */
+    public static final DeferredItem<Item> OBSIDIAN_ARROW = ITEMS.registerItem("obsidian_arrow", properties -> new ModArrowItem(ModEntities.OBSIDIAN_ARROW, properties));
+    public static final DeferredItem<Item> DIAMOND_ARROW = ITEMS.registerItem("diamond_arrow", properties -> new ModArrowItem(ModEntities.DIAMOND_ARROW, properties));
+    public static final DeferredItem<Item> EMERALD_ARROW = ITEMS.registerItem("emerald_arrow", properties -> new ModArrowItem(ModEntities.EMERALD_ARROW, properties));
 
     /* SHIELDS */
     public static final DeferredItem<Item> OBSIDIAN_SHIELD = ITEMS.registerItem("obsidian_shield", properties -> new ModShieldItem(1250, ModTags.Items.OBSIDIAN_TOOL_MATERIALS, properties.fireResistant()));

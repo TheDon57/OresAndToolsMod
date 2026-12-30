@@ -12,8 +12,7 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 ## New gear and gadgets
 
 - [x] **Magnet** (Steel and redstone): pulls nearby drops to the player while held
-- [ ] **Better arrows** from obsidian, diamond and/or emerald shards
-  - Decide: which arrows and what each does (suggestion: Obsidian knocks back further, Diamond hits harder)
+- [x] **Better arrows** from shards: Obsidian knocks back further, Diamond hits harder, a kill with Emerald gives double experience
 - [ ] **Experience storage (tome)**: stores levels so they aren't lost on a risky trip
   - Decide: item or block, capacity, recipe (suggestion: a lapis based book without a limit, kept as an item)
 

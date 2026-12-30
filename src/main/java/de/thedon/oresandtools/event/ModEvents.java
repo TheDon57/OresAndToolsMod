@@ -38,6 +38,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
+import de.thedon.oresandtools.entity.ModEntities;
+import net.minecraft.util.RandomSource;
+import org.jetbrains.annotations.Nullable;
+import java.util.stream.Stream;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.item.ItemExpireEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
@@ -56,6 +63,69 @@ public class ModEvents {
     @EventBusSubscriber(modid = OresAndToolsMod.MOD_ID)
     public static class NeoForgeEvents {
         private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
+        /* The emerald experience bonuses, as shares added to what is dropped anyway */
+        private static final String KILL_XP_BONUS = OresAndToolsMod.MOD_ID + ":kill_xp_bonus";
+
+        /* The experience event doesn't say what killed the mob, so the bonus is noted on the mob when it dies.
+         * Last, so a death another mod cancels leaves nothing behind */
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void onKillWithEmerald(LivingDeathEvent event) {
+            DamageSource source = event.getSource();
+            Entity direct = source.getDirectEntity();
+            double bonus = 0;
+            if (direct != null && direct.getType() == ModEntities.EMERALD_ARROW.get()) {
+                bonus = Config.emeraldArrowXpMultiplier - 1;
+            } else if (direct instanceof Player && meleeWeapon(source).is(ModTags.Items.EMERALD_XP_TOOLS)) {
+                bonus = Config.emeraldToolXpBonus;
+            }
+            if (bonus > 0) {
+                event.getEntity().getPersistentData().putDouble(KILL_XP_BONUS, bonus);
+            }
+        }
+
+        @SubscribeEvent
+        public static void onMobExperienceDrop(LivingExperienceDropEvent event) {
+            // What a dying player drops is their own experience, not a reward
+            if (event.getEntity() instanceof Player) {
+                return;
+            }
+            double bonus = event.getEntity().getPersistentData().getDoubleOr(KILL_XP_BONUS, 0)
+                    + emeraldSetBonus(event.getAttackingPlayer());
+            if (bonus > 0) {
+                event.setDroppedExperience(addBonus(event.getDroppedExperience(), bonus, event.getEntity().getRandom()));
+            }
+        }
+
+        // Low, so the experience from smelting is already added
+        @SubscribeEvent(priority = EventPriority.LOW)
+        public static void onBlockExperienceDrop(BlockDropsEvent event) {
+            if (!(event.getBreaker() instanceof Player player) || event.getDroppedExperience() <= 0) {
+                return;
+            }
+            double bonus = emeraldSetBonus(player);
+            if (event.getTool().is(ModTags.Items.EMERALD_XP_TOOLS)) {
+                bonus += Config.emeraldToolXpBonus;
+            }
+            if (bonus > 0) {
+                event.setDroppedExperience(addBonus(event.getDroppedExperience(), bonus, player.getRandom()));
+            }
+        }
+
+        private static double emeraldSetBonus(@Nullable Player player) {
+            if (player == null || Config.disableSetBonuses) {
+                return 0;
+            }
+            boolean wearsSet = Stream.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)
+                    .allMatch(slot -> player.getItemBySlot(slot).is(ModTags.Items.EMERALD_ARMOR_SET));
+            return wearsSet ? Config.emeraldSetXpBonus : 0;
+        }
+
+        // Like a furnace: the fraction is the chance for one more point, so small amounts get their share too
+        private static int addBonus(int experience, double bonus, RandomSource random) {
+            double boosted = experience * (1 + bonus);
+            int points = Mth.floor(boosted);
+            return random.nextDouble() < boosted - points ? points + 1 : points;
+        }
 
         @SubscribeEvent
         public static void onHammerUsage(BreakBlockEvent event) {

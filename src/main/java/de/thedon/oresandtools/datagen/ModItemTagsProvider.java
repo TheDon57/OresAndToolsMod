@@ -127,6 +127,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.URANIUM_TOOL_MATERIALS)
                 .add(key(ModItems.URANIUM_INGOT.get()));
 
+        tag(ModTags.Items.EMERALD_ARMOR_SET)
+                .add(key(ModItems.EMERALD_HELMET.get()))
+                .add(key(ModItems.EMERALD_CHESTPLATE.get()))
+                .add(key(ModItems.EMERALD_LEGGINGS.get()))
+                .add(key(ModItems.EMERALD_BOOTS.get()));
+
+        tag(ModTags.Items.EMERALD_XP_TOOLS)
+                .add(key(ModItems.EMERALD_SHOVEL.get()))
+                .add(key(ModItems.EMERALD_PICKAXE.get()))
+                .add(key(ModItems.EMERALD_AXE.get()))
+                .add(key(ModItems.EMERALD_HOE.get()))
+                .add(key(ModItems.EMERALD_HAMMER.get()))
+                .add(key(ModItems.EMERALD_SWORD.get()))
+                .add(key(ModItems.EMERALD_SPEAR.get()));
+
         tag(ModTags.Items.URANIUM_ARMOR_SET)
                 .add(key(ModItems.URANIUM_HELMET.get()))
                 .add(key(ModItems.URANIUM_CHESTPLATE.get()))
@@ -302,6 +317,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.HARDENED_DIAMOND_BOOTS.get()))
                 .add(key(ModItems.OBSIDIAN_BOOTS.get()))
                 .add(key(ModItems.ENDERITE_BOOTS.get()));
+
+        // What bows and crossbows accept
+        tag(ItemTags.ARROWS)
+                .add(key(ModItems.OBSIDIAN_ARROW.get()))
+                .add(key(ModItems.DIAMOND_ARROW.get()))
+                .add(key(ModItems.EMERALD_ARROW.get()));
 
         tag(ItemTags.BOW_ENCHANTABLE)
                 .add(key(ModItems.ENDERITE_BOW.get()));

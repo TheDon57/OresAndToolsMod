@@ -1,6 +1,7 @@
-// 26.3	2026-12-30T19:50:42.417629886	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-30T22:59:22.126439019	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
+57704dbe3c9cb41c0ff41d27be41a740597dcdfa data/minecraft/tags/item/arrows.json
 85741b0d01e709b9a6fbda7bb0e3c8b8bb061258 data/minecraft/tags/item/axes.json
 fe0de7a73a155f6727209ce3b4443d588da6933b data/minecraft/tags/item/beacon_payment_items.json
 ad1c3accf7d8459507994f747fd195de0939e012 data/minecraft/tags/item/cauldron_can_remove_dye.json
@@ -26,7 +27,9 @@ ab52090a55bc5174568465bba4d18745bbe276d0 data/minecraft/tags/item/shovels.json
 049b3f8e9190d46f501535581d1d0f3acfd95e3b data/minecraft/tags/item/trim_materials.json
 cfc1e662169128866a8cbab8b3a83c01bb835054 data/minecraft/tags/item/trimmable_armor.json
 6f336f15936d7586d0d9872e816543d3c163d2c4 data/oresandtools/tags/item/dragon_apple_materials.json
+c01dfd73eafb996fa2ad431e3826f659d1318e49 data/oresandtools/tags/item/emerald_armor_set.json
 8c4f379d97e2cd8c7f9297bf4fab7e60083ecb0d data/oresandtools/tags/item/emerald_tool_materials.json
+12f4ba20ac015c82adc377d45f24eb68e3a8aeea data/oresandtools/tags/item/emerald_xp_tools.json
 22a8ac2af5baa129e22c26107f473f4f9d5eed5c data/oresandtools/tags/item/enderite_armor_set.json
 fb7b0977b75c623ccec257485950cfe5ac5ec32f data/oresandtools/tags/item/enderite_chest_materials.json
 b077321915cf731c7e978ee31296bd70b115753d data/oresandtools/tags/item/enderite_chest_upgrade_materials.json

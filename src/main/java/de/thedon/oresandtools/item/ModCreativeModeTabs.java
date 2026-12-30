@@ -145,6 +145,9 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.DIAMOND_HAMMER);
                 output.accept(ModItems.NETHERITE_HAMMER);
                 output.accept(ModItems.ENDERITE_BOW);
+                output.accept(ModItems.OBSIDIAN_ARROW);
+                output.accept(ModItems.DIAMOND_ARROW);
+                output.accept(ModItems.EMERALD_ARROW);
                 output.accept(ModItems.OBSIDIAN_SHIELD);
                 output.accept(ModItems.STEEL_HELMET);
                 output.accept(ModItems.STEEL_CHESTPLATE);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor and armor trim textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor, arrow and armor trim textures from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -463,6 +463,19 @@ MAGNET = [
 MAGNET_STEEL = {"O": (29, 29, 29), "L": (185, 185, 185), "S": (111, 111, 111), "D": (81, 81, 81)}
 
 
+def arrow(shape, shard, head):
+    """Vanilla's arrow with the gray pixels of its head in the colours of a shard, brightest to brightest."""
+    image = shape.copy()
+    pixels = [(x, y) for y in range(image.height) for x in range(image.width)
+              if head(x, y) and image.getpixel((x, y))[3] and is_gray(image.getpixel((x, y)))]
+    shades = sorted({image.getpixel(pos) for pos in pixels}, key=luminance)
+    palette = sorted({p for p in shard.get_flattened_data() if p[3] == 255}, key=luminance)
+    for pos in pixels:
+        rank = shades.index(image.getpixel(pos)) / (len(shades) - 1)
+        image.putpixel(pos, palette[round(rank * (len(palette) - 1))])
+    return image
+
+
 def magnet(tips):
     """The magnet's icon with the given colors of the tips, R and r."""
     colors = MAGNET_STEEL | tips
@@ -545,11 +558,19 @@ def main():
     magnet({"R": (184, 24, 16), "r": (255, 96, 72)}).save(TEXTURES / "item/magnet.png")
     # Switched off the tips lose their color
     magnet({"R": (74, 58, 58), "r": (104, 88, 88)}).save(TEXTURES / "item/magnet_off.png")
+    (TEXTURES / "entity/projectiles").mkdir(parents=True, exist_ok=True)
+    for material in ["obsidian", "diamond", "emerald"]:
+        shard = mod_texture(f"item/{material}_shard")
+        # The fletching is gray as well, so only the pixels at the front count: top right on the item,
+        # the middle of the side view on the entity, which shows the arrow twice, tip to tip
+        arrow(jar.texture("item/arrow"), shard, lambda x, y: y < 8).save(TEXTURES / f"item/{material}_arrow.png")
+        arrow(jar.texture("entity/projectiles/arrow"), shard, lambda x, y: y < 5 and 8 <= x < 24).save(
+            TEXTURES / f"entity/projectiles/{material}_arrow.png")
     (TEXTURES / "palettes/trim").mkdir(parents=True, exist_ok=True)
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet, the arrows and the trim palettes")
 
 
 if __name__ == "__main__":

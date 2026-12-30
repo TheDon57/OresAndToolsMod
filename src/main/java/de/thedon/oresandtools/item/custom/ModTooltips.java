@@ -50,7 +50,7 @@ public final class ModTooltips {
         if (stack.is(ModBlocks.ENDERITE_ANVIL.asItem())) {
             return OresAndToolsMod.MOD_ID + ".enderite_anvil";
         }
-        if (stack.getItem() instanceof ModItem item && item.hasModTooltip()) {
+        if (stack.getItem() instanceof ModItem item && item.hasModTooltip() || stack.getItem() instanceof ModArrowItem) {
             return stack.getItem().getDescriptionId().substring("item.".length());
         }
         return null;

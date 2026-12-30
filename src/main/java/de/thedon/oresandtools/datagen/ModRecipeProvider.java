@@ -153,6 +153,37 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("VVV")
                 .unlockedBy(getHasMaterials(ModItems.ENDERITE_LEATHER.get()), has(ModTags.Items.ENDERITE_LEATHER_MATERIALS))
                 .save(output);
+        // Like vanilla arrows, with a shard as the head
+        shaped(RecipeCategory.COMBAT, ModItems.OBSIDIAN_ARROW.get(), 4)
+                .define('X', ModItems.OBSIDIAN_SHARD.get())
+                .define('#', Items.STICK)
+                .define('Y', Items.FEATHER)
+                .pattern("X")
+                .pattern("#")
+                .pattern("Y")
+                .unlockedBy(getHasName(ModItems.OBSIDIAN_SHARD), has(ModItems.OBSIDIAN_SHARD.get()))
+                .save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.DIAMOND_ARROW.get(), 4)
+                .define('X', ModItems.DIAMOND_SHARD.get())
+                .define('#', Items.STICK)
+                .define('Y', Items.FEATHER)
+                .pattern("X")
+                .pattern("#")
+                .pattern("Y")
+                .unlockedBy(getHasName(ModItems.DIAMOND_SHARD), has(ModItems.DIAMOND_SHARD.get()))
+                .save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.EMERALD_ARROW.get(), 4)
+                .define('X', ModItems.EMERALD_SHARD.get())
+                .define('#', Items.STICK)
+                .define('Y', Items.FEATHER)
+                .pattern("X")
+                .pattern("#")
+                .pattern("Y")
+                .unlockedBy(getHasName(ModItems.EMERALD_SHARD), has(ModItems.EMERALD_SHARD.get()))
+                .save(output);
+
         // The shape of a horseshoe magnet with red tips
         shaped(RecipeCategory.TOOLS, ModItems.MAGNET.get())
                 .define('#', ModTags.Items.STEEL_TOOL_MATERIALS)

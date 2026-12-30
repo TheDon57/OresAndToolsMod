@@ -4,6 +4,9 @@ import de.thedon.oresandtools.render.ArmorOverlayLayer;
 import net.neoforged.neoforge.client.event.PlayerHeartTypeEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import de.thedon.oresandtools.render.RadiationHeartType;
+import de.thedon.oresandtools.render.ShardArrowRenderer;
+import de.thedon.oresandtools.entity.ModEntities;
+import net.minecraft.world.level.block.DispenserBlock;
 import de.thedon.oresandtools.effect.ModEffects;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.item.custom.ModTooltips;
@@ -57,6 +60,7 @@ public class OresAndToolsMod {
         ModDataComponents.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
+        ModEntities.register(modEventBus);
 
         ModLootModifiers.register(modEventBus);
         ModFuels.register(modEventBus);
@@ -71,7 +75,11 @@ public class OresAndToolsMod {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-
+        event.enqueueWork(() -> {
+            DispenserBlock.registerProjectileBehavior(ModItems.OBSIDIAN_ARROW.get());
+            DispenserBlock.registerProjectileBehavior(ModItems.DIAMOND_ARROW.get());
+            DispenserBlock.registerProjectileBehavior(ModItems.EMERALD_ARROW.get());
+        });
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -106,6 +114,9 @@ public class OresAndToolsMod {
         @SubscribeEvent
         public static void onRegisterEntityRenderers(final EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModBlockEntities.ENDERITE_CHEST.get(), EnderiteChestRenderer::new);
+            event.registerEntityRenderer(ModEntities.OBSIDIAN_ARROW.get(), context -> new ShardArrowRenderer(context, "obsidian_arrow"));
+            event.registerEntityRenderer(ModEntities.DIAMOND_ARROW.get(), context -> new ShardArrowRenderer(context, "diamond_arrow"));
+            event.registerEntityRenderer(ModEntities.EMERALD_ARROW.get(), context -> new ShardArrowRenderer(context, "emerald_arrow"));
         }
 
         @SubscribeEvent

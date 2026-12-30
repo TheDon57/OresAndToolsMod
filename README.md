@@ -167,6 +167,10 @@ Hammers mine a **3×3 area** and can be enchanted like other tools. Besides the 
 
 <img src="docs/images/icons/wooden_hammer.png" width="32" alt="Wooden Hammer" title="Wooden Hammer"> <img src="docs/images/icons/stone_hammer.png" width="32" alt="Stone Hammer" title="Stone Hammer"> <img src="docs/images/icons/copper_hammer.png" width="32" alt="Copper Hammer" title="Copper Hammer"> <img src="docs/images/icons/iron_hammer.png" width="32" alt="Iron Hammer" title="Iron Hammer"> <img src="docs/images/icons/golden_hammer.png" width="32" alt="Golden Hammer" title="Golden Hammer"> <img src="docs/images/icons/diamond_hammer.png" width="32" alt="Diamond Hammer" title="Diamond Hammer"> <img src="docs/images/icons/netherite_hammer.png" width="32" alt="Netherite Hammer" title="Netherite Hammer">
 
+### Emerald tools
+
+Mobs killed with an emerald tool or weapon and ores mined with one give **25 % more experience**. The fraction is a chance for one more point, so it also counts for small amounts. The [full Emerald armor](#set-bonuses) adds another 25 %.
+
 ### Molten tools
 
 - **Auto-smelt:** mined blocks drop their furnace result, with a puff of flames. Sneak or use Silk Touch to turn it off.
@@ -229,6 +233,7 @@ Wear all four pieces to get the bonus. They can all be turned off in the config.
 
 | Set | Bonus |
 |---|---|
+| Emerald | Mobs and mined ores give 25 % more experience, on top of the [emerald tools](#emerald-tools) (together 50 %) and of an Emerald Arrow |
 | Uranium | You are immune to Radiation, and monsters within 3 blocks get Radiation I. Villagers, animals and players are left alone |
 | Molten | Mobs which hit you take 25 % of the damage themselves and are set on fire |
 | Enderite | You take no damage from fire or from burning (lava still hurts) |
@@ -255,9 +260,14 @@ Six of the new materials work as armor trim materials in the smithing table, tog
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | **Enderite Chest** | A chest with 54 slots; two side by side form a Large Enderite Chest with 108 slots. |
 | <img src="docs/images/icons/enderite_chest_upgrade.png" width="32" alt="Enderite Chest Upgrade" title="Enderite Chest Upgrade"> | **Enderite Chest Upgrade** | Use it on a wooden or copper chest to turn it into an Enderite Chest, keeping its contents and name. A double chest needs two upgrades. |
 | <img src="docs/images/icons/enderite_bow.png" width="32" alt="Enderite Bow" title="Enderite Bow"> | **Enderite Bow** | Durability 3225, arrows fly 10 % faster and hit a bit harder than from a normal bow. |
+| <img src="docs/images/icons/obsidian_arrow.png" width="32" alt="Obsidian Arrow" title="Obsidian Arrow"> | **Obsidian Arrow** | Knocks the target far back, as much as Punch II does, and adds to Punch. |
+| <img src="docs/images/icons/diamond_arrow.png" width="32" alt="Diamond Arrow" title="Diamond Arrow"> | **Diamond Arrow** | Hits harder: 9 damage from a fully drawn bow instead of 6, as much as Power I does, and adds to Power. |
+| <img src="docs/images/icons/emerald_arrow.png" width="32" alt="Emerald Arrow" title="Emerald Arrow"> | **Emerald Arrow** | A mob killed by it drops double experience. Only the killing shot counts, and players are excluded. |
 | <img src="docs/images/icons/obsidian_shield.png" width="32" alt="Obsidian Shield" title="Obsidian Shield"> | **Obsidian Shield** | Durability 1250. Also blocks magic damage from the front, isn't worn down by blocking explosions and recovers a bit faster after being disabled, but takes longer to raise. Can be decorated with banners. |
 | <img src="docs/images/icons/dragons_apple.png" width="32" alt="Dragon's Apple" title="Dragon's Apple"> | **Dragon's Apple** | Always edible. Gives Fire Resistance II for 90 seconds. |
 | <img src="docs/images/icons/improvised_reactor.png" width="32" alt="Improvised Reactor" title="Improvised Reactor"> | **Improvised Reactor** | A furnace fuel which lasts for 1024 items. |
+
+The three arrows work with bows, crossbows, the Enderite Bow and dispensers, and can be picked up again like normal arrows. Infinity doesn't apply to them.
 
 ## Blocks
 
@@ -374,6 +384,7 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 | **Steel Anvil** | Blocks of Steel, Steel Ingots | <img src="docs/images/recipes/steel_anvil.png" width="268" alt="Recipe: Steel Anvil"> |
 | **Enderite Anvil** | Steel Anvil, Enderite Ingots | <img src="docs/images/recipes/enderite_anvil.png" width="268" alt="Recipe: Enderite Anvil"> |
 | **Enderite Bow** | Enderite Ingots, string | <img src="docs/images/recipes/enderite_bow.png" width="268" alt="Recipe: Enderite Bow"> |
+| **Obsidian, Diamond and Emerald Arrows** | The matching shard, stick, feather (makes 4) | <img src="docs/images/recipes/arrows.gif" width="268" alt="Recipe: Arrows"> |
 | **Obsidian Shield** | Obsidian, netherite ingot | <img src="docs/images/recipes/obsidian_shield.png" width="268" alt="Recipe: Obsidian Shield"> |
 | **Decorated Obsidian Shield** | Obsidian Shield, any banner (shapeless) | <img src="docs/images/recipes/decorated_shield.png" width="268" alt="Recipe: Decorated Obsidian Shield"> |
 | **Dragon's Apple** | Enderite Dust, Obsidian Shards, apple | <img src="docs/images/recipes/dragons_apple.png" width="268" alt="Recipe: Dragon's Apple"> |
@@ -397,6 +408,9 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | `radiation_level_3_duration` | 4800 | How long Radiation III lasts, in ticks |
 | `radiation_aura_range` | 3 | How far in blocks full uranium armor irradiates monsters, 0 turns it off |
 | `magnet_range` | 5 | How far in blocks a held Magnet pulls items to you, 0 turns it off |
+| `emerald_arrow_xp_multiplier` | 2.0 | How much more experience a mob drops when an Emerald Arrow kills it, 1 turns it off |
+| `emerald_tool_xp_bonus` | 0.25 | Share of extra experience from kills and mining with emerald tools and weapons |
+| `emerald_set_xp_bonus` | 0.25 | Share of extra experience from kills and mining in full Emerald armor |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |
 | `molten_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |
 | `molten_fire_reflect_duration` | 50 | How long attackers burn, in ticks (Molten set) |

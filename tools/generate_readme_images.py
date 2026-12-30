@@ -510,6 +510,7 @@ def draw_recipes():
     for name in ["shulker_backpack", "enderite_chest", "enderite_chest_upgrade", "enderite_bow", "obsidian_shield",
                  "dragons_apple", "improvised_reactor", "magnet"]:
         single(name, name)
+    single("arrows", "obsidian_arrow", "diamond_arrow", "emerald_arrow")
 
     for shape in ["shovel", "pickaxe", "axe", "hoe", "sword", "spear", *ARMOR, *ANIMAL_ARMOR]:
         single(f"shape_{shape}", *[f"{material}_{shape}" for material in CRAFTED_SETS])
@@ -554,6 +555,7 @@ def draw_icons():
                  "enderite_upgrade_smithing_template", "diamond_shard", "emerald_shard", "shulker_backpack",
                  "enderite_chest_upgrade", "enderite_bow", "obsidian_shield", "dragons_apple", "improvised_reactor",
                  "steel_wolf_armor", "magnet",
+                 "obsidian_arrow", "diamond_arrow", "emerald_arrow",
                  *[f"{material}_{piece}" for material in SETS for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]],
                  *[f"{material}_hammer" for material in [*HAMMERS, "netherite"]]]:
         save_icon(f"{MOD}:{name}")

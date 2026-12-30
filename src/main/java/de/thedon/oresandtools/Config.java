@@ -37,6 +37,18 @@ public class Config
             .comment("How far in blocks a held magnet pulls items to you. 0 turns it off")
             .defineInRange("magnet_range", 5, 0, 16);
 
+    private static final ModConfigSpec.DoubleValue EMERALD_ARROW_XP_MULTIPLIER = BUILDER
+            .comment("How much more experience a mob drops when an Emerald Arrow kills it. 1 turns it off")
+            .defineInRange("emerald_arrow_xp_multiplier", 2.0, 1.0, 10.0);
+
+    private static final ModConfigSpec.DoubleValue EMERALD_TOOL_XP_BONUS = BUILDER
+            .comment("Share of extra experience from mobs killed and blocks mined with emerald tools and weapons")
+            .defineInRange("emerald_tool_xp_bonus", 0.25, 0, 10.0);
+
+    private static final ModConfigSpec.DoubleValue EMERALD_SET_XP_BONUS = BUILDER
+            .comment("Share of extra experience from mobs and blocks when you wear full Emerald armor")
+            .defineInRange("emerald_set_xp_bonus", 0.25, 0, 10.0);
+
     private static final ModConfigSpec.BooleanValue DISABLE_SET_BONUSES = BUILDER
             .comment("Disables all armor set bonuses")
             .define("disable_set_bonuses", false);
@@ -83,6 +95,9 @@ public class Config
     public static int radiationLevel3After;
     public static int radiationAuraRange;
     public static int magnetRange;
+    public static double emeraldArrowXpMultiplier;
+    public static double emeraldToolXpBonus;
+    public static double emeraldSetXpBonus;
     /* Indexed by the effect's amplifier, so level 1 comes first */
     public static int[] radiationDamage;
     public static int[] radiationDuration;
@@ -101,6 +116,9 @@ public class Config
         radiationLevel3After = RADIATION_LEVEL_3_AFTER.get();
         radiationAuraRange = RADIATION_AURA_RANGE.get();
         magnetRange = MAGNET_RANGE.get();
+        emeraldArrowXpMultiplier = EMERALD_ARROW_XP_MULTIPLIER.get();
+        emeraldToolXpBonus = EMERALD_TOOL_XP_BONUS.get();
+        emeraldSetXpBonus = EMERALD_SET_XP_BONUS.get();
         radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
         radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
         disableSetBonuses = DISABLE_SET_BONUSES.get();

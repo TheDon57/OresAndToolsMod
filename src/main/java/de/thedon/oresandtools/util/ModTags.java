@@ -65,6 +65,9 @@ public class ModTags {
         public static final TagKey<Item> ENDERITE_ARMOR_SET = createTag("enderite_armor_set");
         public static final TagKey<Item> MOLTEN_ARMOR_SET = createTag("molten_armor_set");
         public static final TagKey<Item> URANIUM_ARMOR_SET = createTag("uranium_armor_set");
+        public static final TagKey<Item> EMERALD_ARMOR_SET = createTag("emerald_armor_set");
+        /* Tools and weapons which give extra experience */
+        public static final TagKey<Item> EMERALD_XP_TOOLS = createTag("emerald_xp_tools");
         /* Weapons and tools which give what they hit a dose of radiation */
         public static final TagKey<Item> IRRADIATING_WEAPONS = createTag("irradiating_weapons");
 
