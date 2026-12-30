@@ -269,7 +269,19 @@ Six of the new materials work as armor trim materials in the smithing table, tog
 | <img src="docs/images/icons/dragons_apple.png" width="32" alt="Dragon's Apple" title="Dragon's Apple"> | **Dragon's Apple** | Always edible. Gives Fire Resistance II for 90 seconds. |
 | <img src="docs/images/icons/improvised_reactor.png" width="32" alt="Improvised Reactor" title="Improvised Reactor"> | **Improvised Reactor** | A furnace fuel which lasts for 1024 items. |
 
-The three arrows work with bows, crossbows, the Enderite Bow and dispensers, and can be picked up again like normal arrows. Infinity doesn't apply to them.
+The three arrows work with bows, crossbows, the Enderite Bow and dispensers, and can be picked up again like normal arrows. Only [Infinity II and III](#infinity-ii-and-iii) keep them from being used up.
+
+### Infinity II and III
+
+Vanilla's Infinity only keeps normal arrows. The mod adds two further levels for bows, the Enderite Bow included:
+
+| Level | Arrows which are not used up | From the anvil |
+|---|---|---|
+| Infinity (vanilla) | Normal arrows | |
+| Infinity II | also Spectral, Obsidian and Diamond Arrows | two times Infinity I |
+| Infinity III | all of them, Emerald and tipped arrows too | two times Infinity II |
+
+Books and bows both work in the anvil. II and III can't be had from the enchanting table, villagers or loot, and like vanilla's Infinity they still need one arrow in the inventory and exclude Mending. Making Infinity III in the anvil can be [turned off](#configuration).
 
 ### Tomes
 
@@ -424,6 +436,7 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | `emerald_arrow_xp_multiplier` | 2.0 | How much more experience a mob drops when an Emerald Arrow kills it, 1 turns it off |
 | `emerald_tool_xp_bonus` | 0.25 | Share of extra experience from kills and mining with emerald tools and weapons |
 | `emerald_set_xp_bonus` | 0.25 | Share of extra experience from kills and mining in full Emerald armor |
+| `disable_anvil_infinity_3` | false | Stops the anvil from making Infinity III, see [Infinity II and III](#infinity-ii-and-iii) |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |
 | `molten_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |
 | `molten_fire_reflect_duration` | 50 | How long attackers burn, in ticks (Molten set) |

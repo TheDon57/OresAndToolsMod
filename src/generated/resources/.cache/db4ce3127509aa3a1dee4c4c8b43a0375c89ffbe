@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T23:32:59.112274013	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-31T00:38:00.939308676	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
 57704dbe3c9cb41c0ff41d27be41a740597dcdfa data/minecraft/tags/item/arrows.json
@@ -41,6 +41,7 @@ b077321915cf731c7e978ee31296bd70b115753d data/oresandtools/tags/item/enderite_ch
 93454ac82cf355b0fabc2316a220b5e2d36a5867 data/oresandtools/tags/item/hardened_diamond_tool_materials.json
 34fa17582b5864b76ff95726850697113cf250a5 data/oresandtools/tags/item/ignition_items.json
 e93b49d68ba8eb20850ae91d2134beaecb560a17 data/oresandtools/tags/item/improvised_reactor_materials.json
+f989a3e9af27bbfb32080283f377031ac7a89157 data/oresandtools/tags/item/infinity_2_arrows.json
 ac875a5a820221dd3f0a8f80e9d65978851c5e7a data/oresandtools/tags/item/irradiating_weapons.json
 101052ad87eee319fc50a00d55651d9a7718c45f data/oresandtools/tags/item/molten_armor_set.json
 a9fbd9353a3569dc1365779c9edb1013be22d717 data/oresandtools/tags/item/molten_tool_materials.json

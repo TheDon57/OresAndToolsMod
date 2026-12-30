@@ -323,6 +323,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.TOME.get()))
                 .add(key(ModItems.ENDER_TOME.get()));
 
+        tag(ModTags.Items.INFINITY_2_ARROWS)
+                .add(key(ModItems.OBSIDIAN_ARROW.get()))
+                .add(key(ModItems.DIAMOND_ARROW.get()))
+                .add(key(Items.SPECTRAL_ARROW));
+
         // What bows and crossbows accept
         tag(ItemTags.ARROWS)
                 .add(key(ModItems.OBSIDIAN_ARROW.get()))

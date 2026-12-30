@@ -14,13 +14,8 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 - [x] **Magnet** (Steel and redstone): pulls nearby drops to the player while held
 - [x] **Better arrows** from shards: Obsidian knocks back further, Diamond hits harder, a kill with Emerald gives double experience
 - [x] **Experience storage**: a Tome and an Ender Tome, used on a lectern
-- [ ] **Infinity II and III**: further levels of Infinity, which also keep special arrows from being used up
-  - II: all special arrows except the overpowered ones
-  - III: all arrows
-  - Decide: which arrows are only covered by III (suggestion: Emerald Arrows and all tipped arrows, so II covers
-    Obsidian, Diamond and spectral arrows)
-  - Decide: how to get them (suggestion: II by combining two Infinity I books in an anvil, III only from the advanced
-    enchanting table, so that it stays an endgame reward)
+- [x] **Infinity II and III**: II also keeps Spectral, Obsidian and Diamond Arrows, III every arrow. Both from the anvil,
+  III can be turned off there. The advanced enchanting table will be the other way to III
 
 ## Endgame
 
@@ -30,6 +25,7 @@ Planned features in the suggested order. "Decide" marks what is still open, with
     Enderite Ingots and phantom membranes), armor points, durability
 - [ ] **Advanced enchanting table**: the player picks the enchantment
   - A dragon egg floats above it instead of the book
+  - Must offer Infinity III, also when making it in the anvil is turned off in the config
   - Recipe like vanilla's: Dragon Egg on top, Molten Ingots instead of diamonds, Blocks of Enderite instead of
     obsidian (4 blocks = 36 Enderite Ingots)
   - Decide: is the Dragon Egg used up in the recipe? A world only has one, so there would only ever be one table,

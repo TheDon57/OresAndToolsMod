@@ -1,5 +1,8 @@
 package de.thedon.oresandtools.item;
 
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.enchantment.Enchantments;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.ModOres;
@@ -150,6 +153,11 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.OBSIDIAN_ARROW);
                 output.accept(ModItems.DIAMOND_ARROW);
                 output.accept(ModItems.EMERALD_ARROW);
+                // Vanilla's tabs stop at Infinity I
+                var infinity = itemDisplayParameters.holders().lookupOrThrow(Registries.ENCHANTMENT)
+                        .getOrThrow(Enchantments.INFINITY);
+                output.accept(EnchantmentHelper.createBook(new EnchantmentInstance(infinity, 2)));
+                output.accept(EnchantmentHelper.createBook(new EnchantmentInstance(infinity, 3)));
                 output.accept(ModItems.OBSIDIAN_SHIELD);
                 output.accept(ModItems.STEEL_HELMET);
                 output.accept(ModItems.STEEL_CHESTPLATE);

@@ -49,6 +49,10 @@ public class Config
             .comment("Share of extra experience from mobs and blocks when you wear full Emerald armor")
             .defineInRange("emerald_set_xp_bonus", 0.25, 0, 10.0);
 
+    private static final ModConfigSpec.BooleanValue DISABLE_ANVIL_INFINITY_3 = BUILDER
+            .comment("Stops the anvil from making Infinity III out of two Infinity II. Existing Infinity III keeps working")
+            .define("disable_anvil_infinity_3", false);
+
     private static final ModConfigSpec.BooleanValue DISABLE_SET_BONUSES = BUILDER
             .comment("Disables all armor set bonuses")
             .define("disable_set_bonuses", false);
@@ -98,6 +102,7 @@ public class Config
     public static double emeraldArrowXpMultiplier;
     public static double emeraldToolXpBonus;
     public static double emeraldSetXpBonus;
+    public static boolean disableAnvilInfinity3;
     /* Indexed by the effect's amplifier, so level 1 comes first */
     public static int[] radiationDamage;
     public static int[] radiationDuration;
@@ -119,6 +124,7 @@ public class Config
         emeraldArrowXpMultiplier = EMERALD_ARROW_XP_MULTIPLIER.get();
         emeraldToolXpBonus = EMERALD_TOOL_XP_BONUS.get();
         emeraldSetXpBonus = EMERALD_SET_XP_BONUS.get();
+        disableAnvilInfinity3 = DISABLE_ANVIL_INFINITY_3.get();
         radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
         radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
         disableSetBonuses = DISABLE_SET_BONUSES.get();

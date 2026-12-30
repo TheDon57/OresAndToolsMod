@@ -68,6 +68,8 @@ public class ModTags {
         public static final TagKey<Item> EMERALD_ARMOR_SET = createTag("emerald_armor_set");
         /* Tools and weapons which give extra experience */
         public static final TagKey<Item> EMERALD_XP_TOOLS = createTag("emerald_xp_tools");
+        /* Arrows which Infinity II keeps. Infinity III keeps all */
+        public static final TagKey<Item> INFINITY_2_ARROWS = createTag("infinity_2_arrows");
         /* Weapons and tools which give what they hit a dose of radiation */
         public static final TagKey<Item> IRRADIATING_WEAPONS = createTag("irradiating_weapons");
 
