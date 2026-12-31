@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/chiseled_bookshelf_inventory",
+  "textures": {
+    "front": "oresandtools:block/chiseled_ender_bookshelf_empty",
+    "side": "oresandtools:block/chiseled_ender_bookshelf_side",
+    "top": "oresandtools:block/chiseled_ender_bookshelf_top"
+  }
+}

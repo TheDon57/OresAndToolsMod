@@ -55,7 +55,11 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.RAW_URANIUM_BLOCK);
                 output.accept(ModBlocks.HARDENED_DIAMOND_BLOCK);
                 output.accept(ModBlocks.ENDERITE_BLOCK);
+                output.accept(ModBlocks.MOLTEN_BLOCK);
                 output.accept(ModBlocks.ENDERITE_CHEST);
+                output.accept(ModBlocks.ADVANCED_ENCHANTING_TABLE);
+                output.accept(ModBlocks.ENDER_BOOKSHELF);
+                output.accept(ModBlocks.CHISELED_ENDER_BOOKSHELF);
                 output.accept(ModBlocks.STEEL_ANVIL);
                 output.accept(ModBlocks.CHIPPED_STEEL_ANVIL);
                 output.accept(ModBlocks.DAMAGED_STEEL_ANVIL);

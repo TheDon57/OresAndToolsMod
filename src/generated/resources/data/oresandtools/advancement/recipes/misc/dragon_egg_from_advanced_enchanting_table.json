@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_advanced_enchanting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:advanced_enchanting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:dragon_egg_from_advanced_enchanting_table"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_advanced_enchanting_table"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:dragon_egg_from_advanced_enchanting_table"
+    ]
+  }
+}

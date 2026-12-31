@@ -274,6 +274,41 @@ public class ModRecipeProvider extends RecipeProvider {
                 RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_URANIUM_BLOCK.get());
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.ENDERITE_INGOT.get(),
                 RecipeCategory.BUILDING_BLOCKS, ModBlocks.ENDERITE_BLOCK.get());
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.MOLTEN_INGOT.get(),
+                RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOLTEN_BLOCK.get());
+
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.ADVANCED_ENCHANTING_TABLE.get())
+                .define('E', Items.DRAGON_EGG)
+                .define('M', ModItems.MOLTEN_INGOT.get())
+                .define('T', Items.ENCHANTING_TABLE)
+                .define('B', ModBlocks.ENDERITE_BLOCK.get())
+                .pattern(" E ")
+                .pattern("MTM")
+                .pattern("BBB")
+                .unlockedBy(getHasName(Items.DRAGON_EGG), has(Items.DRAGON_EGG))
+                .save(output);
+        // The only way to get the egg back. Everything else is lost, so it can't be multiplied
+        shapeless(RecipeCategory.MISC, Items.DRAGON_EGG)
+                .requires(ModBlocks.ADVANCED_ENCHANTING_TABLE.get())
+                .unlockedBy("has_advanced_enchanting_table", has(ModBlocks.ADVANCED_ENCHANTING_TABLE.get()))
+                .save(output, OresAndToolsMod.MOD_ID + ":dragon_egg_from_advanced_enchanting_table");
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ENDER_BOOKSHELF.get())
+                .define('#', Items.PURPUR_BLOCK)
+                .define('T', EmptyTomeIngredient.INSTANCE.toVanilla())
+                .pattern("###")
+                .pattern("TTT")
+                .pattern("###")
+                .unlockedBy(getHasName(ModItems.TOME.get()), has(ModItems.TOME.get()))
+                .save(output);
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_ENDER_BOOKSHELF.get())
+                .define('#', Items.PURPUR_BLOCK)
+                .define('S', Items.PURPUR_SLAB)
+                .pattern("###")
+                .pattern("SSS")
+                .pattern("###")
+                .unlockedBy(getHasName(Items.PURPUR_BLOCK), has(Items.PURPUR_BLOCK))
+                .save(output);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.OBSIDIAN_SHARD.get(),
                 RecipeCategory.BUILDING_BLOCKS, Blocks.OBSIDIAN);
 

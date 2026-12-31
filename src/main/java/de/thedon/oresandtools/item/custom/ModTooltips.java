@@ -59,6 +59,12 @@ public final class ModTooltips {
         if (stack.is(ModBlocks.URANIUM_BLOCK.asItem())) {
             return OresAndToolsMod.MOD_ID + ".uranium_block";
         }
+        if (stack.is(ModBlocks.MOLTEN_BLOCK.asItem())) {
+            return OresAndToolsMod.MOD_ID + ".molten_block";
+        }
+        if (stack.is(ModBlocks.ENDER_BOOKSHELF.asItem())) {
+            return OresAndToolsMod.MOD_ID + ".ender_bookshelf";
+        }
         if (stack.is(ModBlocks.ENDERITE_ANVIL.asItem())) {
             return OresAndToolsMod.MOD_ID + ".enderite_anvil";
         }

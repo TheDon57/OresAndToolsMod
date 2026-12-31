@@ -3,6 +3,7 @@
     "oresandtools:steel_block",
     "oresandtools:uranium_block",
     "oresandtools:hardened_diamond_block",
-    "oresandtools:enderite_block"
+    "oresandtools:enderite_block",
+    "oresandtools:molten_block"
   ]
 }

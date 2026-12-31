@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/enchanting_table",
+  "textures": {
+    "bottom": "oresandtools:block/enderite_block",
+    "side": "oresandtools:block/advanced_enchanting_table_side",
+    "top": "oresandtools:block/advanced_enchanting_table_top"
+  }
+}

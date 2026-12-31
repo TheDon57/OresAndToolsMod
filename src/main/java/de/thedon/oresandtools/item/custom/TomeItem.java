@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 public class TomeItem extends ModItem {
 
     public TomeItem(Properties properties) {
-        super(properties.stacksTo(1), true);
+        super(properties, true);
     }
 
     /** The points the player finds in this tome. */
@@ -25,6 +25,12 @@ public class TomeItem extends ModItem {
             // An empty tome is like a new one, so it has no glint and can be used for crafting again
             stack.remove(ModDataComponents.STORED_EXPERIENCE.get());
         }
+    }
+
+    /* Empty tomes stack like books, one with experience in it stays on its own */
+    @Override
+    public int getMaxStackSize(@NotNull ItemStack stack) {
+        return stack.has(ModDataComponents.STORED_EXPERIENCE.get()) ? 1 : super.getMaxStackSize(stack);
     }
 
     @Override

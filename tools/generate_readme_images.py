@@ -293,7 +293,7 @@ def icon(item):
         result = chest_icon(SOURCES.texture("minecraft:entity/chest/normal"))
     elif item == "minecraft:shulker_box":
         result = shulker_icon(SOURCES.texture("minecraft:entity/shulker/shulker"))
-    elif name.endswith("_anvil"):
+    elif name.endswith(("_anvil", "enchanting_table", "_slab")) or name == "dragon_egg":
         result = elements_icon(namespace, name)
     elif item == f"{MOD}:obsidian_shield":
         result = shield_front()
@@ -302,7 +302,8 @@ def icon(item):
     elif SOURCES.read(f"assets/{namespace}/textures/item/{name}.png"):
         result = flat(SOURCES.frame(f"{namespace}:item/{name}"))
     else:
-        faces = block_textures(namespace, name)
+        # A chiseled bookshelf only has a front in its inventory model
+        faces = block_textures(namespace, f"{name}_inventory" if name.startswith("chiseled_") else name)
         if faces is None:
             raise FileNotFoundError(f"Don't know how to draw {item}")
         result = box(*faces)
@@ -506,10 +507,10 @@ def draw_recipes():
     single("enderite_anvil", "enderite_anvil")
     single("obsidian_shards", "obsidian_shard")
     single("template_copy", "enderite_upgrade_smithing_template")
-    single("compact", "steel_block", "hardened_diamond_block", "enderite_block", "uranium_ingot_from_nuggets",
+    single("compact", "steel_block", "hardened_diamond_block", "enderite_block", "molten_block", "uranium_ingot_from_nuggets",
            "uranium_block", "raw_uranium_block",
            "diamond_from_shards", "emerald_from_shards", "obsidian")
-    single("split", "steel_ingot", "hardened_diamond", "enderite_ingot", "uranium_nugget", "uranium_ingot", "raw_uranium", "diamond_shard",
+    single("split", "steel_ingot", "hardened_diamond", "enderite_ingot", "molten_ingot", "uranium_nugget", "uranium_ingot", "raw_uranium", "diamond_shard",
            "emerald_shard", "obsidian_shard")
     save_recipe("crying_obsidian", crafting_frames(recipe("crying_obsidian", "minecraft")))
 
@@ -517,6 +518,9 @@ def draw_recipes():
                  "dragons_apple", "improvised_reactor", "magnet"]:
         single(name, name)
     single("tome", "tome")
+    for name in ["advanced_enchanting_table", "ender_bookshelf", "chiseled_ender_bookshelf"]:
+        single(name, name)
+    single("dragon_egg_back", "dragon_egg_from_advanced_enchanting_table")
     single("ender_tome", "ender_tome")
     single("arrows", "obsidian_arrow", "diamond_arrow", "emerald_arrow")
 

@@ -29,6 +29,13 @@ import net.neoforged.neoforge.client.model.item.TrimmedArmorModel;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.stream.Stream;
 import net.minecraft.client.data.models.model.ModelTemplate;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChiseledBookShelfBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class ModModelProvider extends ModelProvider {
     // Each armor set shows the trim of its own material in a darker shade
@@ -39,6 +46,71 @@ public class ModModelProvider extends ModelProvider {
     private static final TrimmedArmorModel.PaletteTransform HARDENED_DIAMOND_TRIM = darkerTrim(ModTrimMaterials.paletteId("hardened_diamond"), "hardened_diamond");
     private static final TrimmedArmorModel.PaletteTransform OBSIDIAN_TRIM = darkerTrim(ModTrimMaterials.paletteId("obsidian"), "obsidian");
     private static final TrimmedArmorModel.PaletteTransform ENDERITE_TRIM = darkerTrim(ModTrimMaterials.paletteId("enderite"), "enderite");
+
+    // The shape of vanilla's enchanting table, standing on enderite
+    private static void createEnchantingTable(BlockModelGenerators blockModels, Block block) {
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(ModBlocks.ENDERITE_BLOCK.get()))
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top"))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side"));
+        Identifier model = vanillaChild("enchanting_table", TextureSlot.BOTTOM, TextureSlot.TOP, TextureSlot.SIDE)
+                .create(block, textures, blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block,
+                BlockModelGenerators.plainVariant(model)));
+    }
+
+    // Like vanilla's bookshelf, with purpur on top and bottom
+    private static void createEnderBookshelf(BlockModelGenerators blockModels, Block block) {
+        TextureMapping textures = TextureMapping.column(TextureMapping.getBlockTexture(block),
+                TextureMapping.getBlockTexture(Blocks.PURPUR_BLOCK));
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block,
+                BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN.create(block, textures, blockModels.modelOutput))));
+    }
+
+    // Vanilla's generator only knows its own chiseled bookshelf, this is the same with the block's textures
+    private static void createChiseledBookshelf(BlockModelGenerators blockModels, Block block) {
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top"))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side"))
+                .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, "_empty"));
+        Identifier body = vanillaChild("chiseled_bookshelf", TextureSlot.TOP, TextureSlot.SIDE)
+                .create(block, textures, blockModels.modelOutput);
+        Identifier inventory = vanillaChild("chiseled_bookshelf_inventory", TextureSlot.TOP, TextureSlot.SIDE, TextureSlot.FRONT)
+                .createWithSuffix(block, "_inventory", textures, blockModels.modelOutput);
+
+        List<ModelTemplate> templates = List.of(
+                ModelTemplates.CHISELED_BOOKSHELF_SLOT_TOP_LEFT, ModelTemplates.CHISELED_BOOKSHELF_SLOT_TOP_MID,
+                ModelTemplates.CHISELED_BOOKSHELF_SLOT_TOP_RIGHT, ModelTemplates.CHISELED_BOOKSHELF_SLOT_BOTTOM_LEFT,
+                ModelTemplates.CHISELED_BOOKSHELF_SLOT_BOTTOM_MID, ModelTemplates.CHISELED_BOOKSHELF_SLOT_BOTTOM_RIGHT);
+        // Per slot the model for an empty one and for an occupied one
+        List<List<MultiVariant>> slots = templates.stream()
+                .map(template -> Stream.of("_empty", "_occupied")
+                        .map(suffix -> BlockModelGenerators.plainVariant(template.createWithSuffix(block, suffix,
+                                new TextureMapping().put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(block, suffix)),
+                                blockModels.modelOutput)))
+                        .toList())
+                .toList();
+
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block);
+        BlockModelGenerators.forEachHorizontalDirection((direction, rotation) -> {
+            generator.with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, direction),
+                    BlockModelGenerators.plainVariant(body).with(rotation).with(BlockModelGenerators.UV_LOCK));
+            for (int slot = 0; slot < slots.size(); slot++) {
+                for (boolean occupied : new boolean[]{false, true}) {
+                    generator.with(BlockModelGenerators.condition()
+                                    .term(BlockStateProperties.HORIZONTAL_FACING, direction)
+                                    .term(ChiseledBookShelfBlock.SLOT_OCCUPIED_PROPERTIES.get(slot), occupied),
+                            slots.get(slot).get(occupied ? 1 : 0).with(rotation));
+                }
+            }
+        });
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(block, inventory);
+    }
+
+    private static ModelTemplate vanillaChild(String parent, TextureSlot... slots) {
+        return new ModelTemplate(Optional.of(Identifier.withDefaultNamespace("block/" + parent)), Optional.empty(), slots);
+    }
 
     private static TrimmedArmorModel.PaletteTransform darkerTrim(Identifier palette, String name) {
         return new TrimmedArmorModel.PaletteTransform(palette, ModTrimMaterials.paletteId(name + "_darker"));
@@ -61,6 +133,10 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.URANIUM_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.RAW_URANIUM_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.ENDERITE_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.MOLTEN_BLOCK.get());
+        createEnderBookshelf(blockModels, ModBlocks.ENDER_BOOKSHELF.get());
+        createChiseledBookshelf(blockModels, ModBlocks.CHISELED_ENDER_BOOKSHELF.get());
+        createEnchantingTable(blockModels, ModBlocks.ADVANCED_ENCHANTING_TABLE.get());
 
         /* ORES */
         blockModels.createTrivialCube(ModBlocks.ENDERITE_ORE.get());

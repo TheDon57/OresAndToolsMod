@@ -8,7 +8,6 @@ import de.thedon.oresandtools.block.ModOres;
 import de.thedon.oresandtools.block.OreHost;
 import de.thedon.oresandtools.block.OreMineral;
 import net.minecraft.tags.TagKey;
-import net.neoforged.neoforge.common.Tags;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.util.ModTags;
@@ -20,6 +19,7 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
+import net.neoforged.neoforge.common.Tags;
 
 public class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -34,6 +34,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(key(ModBlocks.URANIUM_BLOCK.get()))
                 .add(key(ModBlocks.RAW_URANIUM_BLOCK.get()))
                 .add(key(ModBlocks.ENDERITE_BLOCK.get()))
+                .add(key(ModBlocks.MOLTEN_BLOCK.get()))
                 .add(key(ModBlocks.ENDERITE_CHEST.get()))
                 .add(key(ModBlocks.STEEL_ANVIL.get()))
                 .add(key(ModBlocks.CHIPPED_STEEL_ANVIL.get()))
@@ -82,6 +83,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(key(ModBlocks.DEEPSLATE_URANIUM_ORE.get()));
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .add(key(ModBlocks.MOLTEN_BLOCK.get()))
                 .add(key(ModBlocks.HARDENED_DIAMOND_BLOCK.get()))
                 .add(key(ModBlocks.ENDERITE_BLOCK.get()))
                 .add(key(ModBlocks.ENDERITE_CHEST.get()))
@@ -90,6 +92,17 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(key(ModBlocks.ENDSTONE_ENDERITE_ORE.get()))
                 .add(key(ModBlocks.OBSIDIAN_ORE.get()))
                 .add(key(ModBlocks.DEEPSLATE_OBSIDIAN_ORE.get()));
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(key(ModBlocks.ADVANCED_ENCHANTING_TABLE.get()))
+                .add(key(ModBlocks.ENDER_BOOKSHELF.get()))
+                .add(key(ModBlocks.CHISELED_ENDER_BOOKSHELF.get()));
+        tag(BlockTags.DRAGON_IMMUNE)
+                .add(key(ModBlocks.ADVANCED_ENCHANTING_TABLE.get()));
+        tag(BlockTags.WITHER_IMMUNE)
+                .add(key(ModBlocks.ADVANCED_ENCHANTING_TABLE.get()));
+        tag(BlockTags.ENCHANTMENT_POWER_PROVIDER)
+                .add(key(ModBlocks.ENDER_BOOKSHELF.get()));
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(key(ModBlocks.STEEL_BLOCK.get()))
@@ -148,7 +161,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(key(ModBlocks.STEEL_BLOCK.get()))
                 .add(key(ModBlocks.URANIUM_BLOCK.get()))
                 .add(key(ModBlocks.HARDENED_DIAMOND_BLOCK.get()))
-                .add(key(ModBlocks.ENDERITE_BLOCK.get()));
+                .add(key(ModBlocks.ENDERITE_BLOCK.get()))
+                .add(key(ModBlocks.MOLTEN_BLOCK.get()));
     }
 
     private void addOreTags(ModOres.Variant ore) {

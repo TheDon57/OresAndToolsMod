@@ -283,7 +283,7 @@ Vanilla's Infinity only keeps normal arrows. The mod adds two further levels for
 | Infinity II | also Spectral, Obsidian and Diamond Arrows | two times Infinity I |
 | Infinity III | all of them, Emerald and tipped arrows too | two times Infinity II |
 
-Books and bows both work in the anvil. II and III can't be had from the enchanting table, villagers or loot, and like vanilla's Infinity they still need one arrow in the inventory and exclude Mending. Making Infinity III in the anvil can be [turned off](#configuration).
+Books and bows both work in the anvil, and the [Advanced Enchanting Table](#advanced-enchanting-table) offers both levels. They can't be had from vanilla's enchanting table, villagers or loot, and like vanilla's Infinity they still need one arrow in the inventory and exclude Mending. Making Infinity III in the anvil can be [turned off](#configuration).
 
 ### Enderite Elytra
 
@@ -301,6 +301,8 @@ Put a tome on a **lectern** and use the lectern to open it: your experience is o
 - A **Tome** holds the experience itself. Anyone who has the book gets it, and if the book is destroyed it is gone.
 - An **Ender Tome** holds nothing itself. Everybody finds their own experience in any Ender Tome, and it survives your death and the loss of the book. To craft one, the Tome has to be empty.
 
+Empty Tomes stack to 64 like books; one holding experience takes a slot of its own.
+
 A tome with experience in it (for an Ender Tome: yours) shimmers like an enchanted item and has a cyan name. On a lectern, both tomes look different from other books and from each other.
 
 ## Blocks
@@ -314,6 +316,10 @@ Besides the ores:
 | <img src="docs/images/icons/enderite_block.png" width="32" alt="Block of Enderite" title="Block of Enderite"> | Block of Enderite | Storage block, can be used for beacons |
 | <img src="docs/images/icons/uranium_block.png" width="32" alt="Block of Uranium" title="Block of Uranium"> | Block of Uranium | Storage block, can be used for beacons. [Irradiates whatever stands on it](#block-of-uranium) |
 | <img src="docs/images/icons/raw_uranium_block.png" width="32" alt="Block of Raw Uranium" title="Block of Raw Uranium"> | Block of Raw Uranium | Storage block for Raw Uranium, harmless |
+| <img src="docs/images/icons/molten_block.png" width="32" alt="Block of Molten" title="Block of Molten"> | Block of Molten | Storage block, can be used for beacons. It glows, doesn't burn and is as tough as a Block of Netherite. It burns whatever stands on it like a Magma Block, **sneaking protects** |
+| <img src="docs/images/icons/advanced_enchanting_table.png" width="32" alt="Advanced Enchanting Table" title="Advanced Enchanting Table"> | Advanced Enchanting Table | Pick the enchantment you want, see [Advanced Enchanting Table](#advanced-enchanting-table) |
+| <img src="docs/images/icons/ender_bookshelf.png" width="32" alt="Ender Bookshelf" title="Ender Bookshelf"> | Ender Bookshelf | Widens the choice at the Advanced Enchanting Table. Also counts as a bookshelf for vanilla's table. Drops its 3 Tomes without Silk Touch |
+| <img src="docs/images/icons/chiseled_ender_bookshelf.png" width="32" alt="Chiseled Ender Bookshelf" title="Chiseled Ender Bookshelf"> | Chiseled Ender Bookshelf | Vanilla's chiseled bookshelf in purpur: holds books and Tomes, and doesn't count for an enchanting table |
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | Enderite Chest | See [Special gear](#special-gear) |
 | <img src="docs/images/icons/steel_anvil.png" width="32" alt="Steel Anvil" title="Steel Anvil"> | Steel Anvil | Lasts longer than an iron anvil, see [Anvils](#anvils) |
 | <img src="docs/images/icons/enderite_anvil.png" width="32" alt="Enderite Anvil" title="Enderite Anvil"> | Enderite Anvil | Never wears out and takes on more expensive work, see [Anvils](#anvils) |
@@ -331,6 +337,28 @@ A Steel Anvil has a chipped and a damaged stage like vanilla's, and takes less d
 ### Block of Uranium
 
 Anything alive or undead standing on the block, players included, gets [Radiation](#radiation). **Sneaking protects**, like on a Magma Block. Carrying the block is harmless. It can be used for mob farms: a zombie staying on it dies in about 20 seconds, and the effect stays on mobs which have left the block. As with a Magma Block, mobs killed this way only drop experience if a player hit them shortly before.
+
+### Advanced Enchanting Table
+
+The last thing to build: it takes the Dragon Egg, which now floats above it. Instead of three random offers it lists every enchantment the item can carry. Pick one, then the level.
+
+- **One at a time**, also on items which are already enchanted. Enchantments which exclude each other still do. Books work too and become enchanted books.
+- **Every level** up to the usual maximum, and [Infinity II and III](#infinity-ii-and-iii), even if Infinity III is turned off for the anvil.
+- **Ender Bookshelves** stand where vanilla's bookshelves would, with the same free space in between. The more there are, the more can be picked:
+
+| Ender Bookshelves | Adds | Price in levels | Paid with |
+|--:|---|---|---|
+| 0 | Common: Sharpness, Protection, Efficiency, ... | 3 + 2 per enchantment level | Lapis Lazuli |
+| 4 | Uncommon: Unbreaking, Feather Falling, ... | 6 + 2 per level | Lapis Lazuli |
+| 8 | Rare: Fortune, Looting, ... | 10 + 2 per level | Lapis Lazuli |
+| 12 | Very rare: Silk Touch, Infinity, Infinity II, ... | 16 + 2 per level | Lapis Lazuli |
+| 15 | Curses | 5 | Lapis Lazuli |
+| 15 | Treasure: Mending, Frost Walker, Wind Burst | 28 + 2 per level | Enderite Dust |
+| 15 | Rarest treasure: Soul Speed, Swift Sneak, Infinity III | 34 + 2 per level | Enderite Dust |
+
+The levels are spent, so Sharpness V costs 13, Mending 30 and Soul Speed III 40. Besides them it takes **1 Lapis Lazuli** per enchantment level, or for treasure **4 Enderite Dust** per level.
+
+The table drops whatever breaks it, explosions, the Wither and the Ender Dragon don't destroy it, and the item survives lava and explosions. Craft it on its own to **get the Dragon Egg back**; everything else in it is lost.
 
 ## Recipes
 
@@ -416,6 +444,10 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 | **Dragon Wings** | Enderite Ingots, Enderite Leather, dragon's breath, phantom membranes | <img src="docs/images/recipes/dragon_wings.png" width="268" alt="Recipe: Dragon Wings"> |
 | **Tome** | Book, emeralds, lapis lazuli | <img src="docs/images/recipes/tome.png" width="268" alt="Recipe: Tome"> |
 | **Ender Tome** | Empty Tome, Enderite Leather, eyes of ender, Obsidian Shards | <img src="docs/images/recipes/ender_tome.png" width="268" alt="Recipe: Ender Tome"> |
+| **Advanced Enchanting Table** | Dragon Egg, Molten Ingots, enchanting table, Blocks of Enderite | <img src="docs/images/recipes/advanced_enchanting_table.png" width="268" alt="Recipe: Advanced Enchanting Table"> |
+| **Dragon Egg** | The Advanced Enchanting Table on its own (shapeless) | <img src="docs/images/recipes/dragon_egg_back.png" width="268" alt="Recipe: Dragon Egg"> |
+| **Ender Bookshelf** | Purpur Blocks, empty Tomes | <img src="docs/images/recipes/ender_bookshelf.png" width="268" alt="Recipe: Ender Bookshelf"> |
+| **Chiseled Ender Bookshelf** | Purpur Blocks, Purpur Slabs | <img src="docs/images/recipes/chiseled_ender_bookshelf.png" width="268" alt="Recipe: Chiseled Ender Bookshelf"> |
 | **Shulker Backpack** | Enderite Leather, shulker boxes, Enderite Ingots, eye of ender | <img src="docs/images/recipes/shulker_backpack.png" width="268" alt="Recipe: Shulker Backpack"> |
 | **Enderite Chest** | Steel Ingots, Enderite Ingot, chest | <img src="docs/images/recipes/enderite_chest.png" width="268" alt="Recipe: Enderite Chest"> |
 | **Enderite Chest Upgrade** | Steel Ingots, Enderite Ingot | <img src="docs/images/recipes/enderite_chest_upgrade.png" width="268" alt="Recipe: Enderite Chest Upgrade"> |

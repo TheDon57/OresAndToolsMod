@@ -187,6 +187,28 @@ def diamond_armor(jar, variant):
 
 
 # Brightness of vanilla's anvil textures -> colour
+MOLTEN = [(42, 6, 2), (84, 16, 3), (134, 26, 3), (184, 44, 6), (232, 76, 14)]
+# Column -> how far the liquid has run down
+MOLTEN_DRIPS = {2: 3, 3: 5, 4: 2, 5: 1, 6: 1, 7: 4, 8: 7, 9: 2, 10: 1, 11: 3, 12: 2, 13: 1}
+
+# Spines of the tomes: light, middle and dark side. Dark, so that they go with the Advanced Enchanting Table
+VIOLET_TOME = [(108, 52, 140), (80, 36, 108), (52, 22, 74)]
+BLACK_TOME = [(52, 40, 68), (34, 26, 46), (20, 14, 28)]
+PLUM_TOME = [(78, 30, 66), (56, 20, 50), (36, 12, 34)]
+# The orange of the table's molten corners
+MOLTEN_GEM = (255, 128, 36)
+# First row of a shelf -> books as (width, how much lower than the shelf, spine, whether it has a gem)
+SHELVES = {
+    1: [(3, 0, VIOLET_TOME, True), (2, 1, PLUM_TOME, False), (3, 0, BLACK_TOME, False), (2, 0, PLUM_TOME, True),
+        (1, 2, VIOLET_TOME, False), (3, 1, VIOLET_TOME, True)],
+    9: [(2, 0, PLUM_TOME, False), (3, 1, BLACK_TOME, True), (2, 0, VIOLET_TOME, False), (1, 2, PLUM_TOME, False),
+        (3, 0, VIOLET_TOME, True), (3, 0, BLACK_TOME, False)],
+}
+
+# The Advanced Enchanting Table: corners of molten metal and a cloth as black as the egg, with its purple
+TABLE_CORNERS = [(184, 44, 6), (232, 76, 14), (255, 128, 36), (255, 184, 80)]
+TABLE_CLOTH = [(60, 18, 84), (42, 20, 56), (24, 17, 32)]
+
 STEEL_ANVIL = [(56, (37, 38, 41)), (74, (50, 52, 55)), (90, (63, 65, 69)), (114, (100, 102, 107))]
 ENDERITE_ANVIL = [(56, (42, 24, 45)), (74, (80, 46, 87)), (90, (112, 65, 120)), (114, (162, 102, 172))]
 
@@ -771,6 +793,142 @@ def dragon_wings():
     return image
 
 
+def molten_block(jar):
+    """Netherite's block in glowing colors, with the top still liquid and running down the face."""
+    base = jar.texture("block/netherite_block")
+    brightness = [luminance(pixel) for pixel in base.get_flattened_data()]
+    low, high = min(brightness), max(brightness)
+
+    def glow(pixel):
+        place = (luminance(pixel) - low) / (high - low) * (len(MOLTEN) - 1)
+        step = min(int(place), len(MOLTEN) - 2)
+        part = place - step
+        return tuple(round(a * (1 - part) + b * part) for a, b in zip(MOLTEN[step], MOLTEN[step + 1])) + (255,)
+
+    block = base.copy()
+    block.putdata([glow(pixel) for pixel in base.get_flattened_data()])
+    hot, warm, tip = (255, 128, 36, 255), (236, 86, 14, 255), (255, 184, 80, 255)
+    for x, length in MOLTEN_DRIPS.items():
+        for y in range(1, 1 + length):
+            block.putpixel((x, y), hot if y < 3 else warm)
+        if length > 2:
+            block.putpixel((x, length), tip)
+    for x in range(1, 15):
+        block.putpixel((x, 1), tip if x in (3, 8, 9, 11) else hot)
+    return block
+
+
+def in_purpur(jar, path):
+    """A vanilla oak texture in purpur: the colors of the planks are swapped by brightness."""
+    oak = sorted(luminance(pixel) for pixel in jar.texture("block/oak_planks").get_flattened_data())
+    purpur = sorted(jar.texture("block/purpur_block").get_flattened_data(), key=luminance)
+
+    def colour(pixel):
+        light = luminance(pixel)
+        if light < oak[0]:
+            return tuple(round(c * light / oak[0]) for c in purpur[0][:3]) + (pixel[3],)
+        rank = sum(1 for value in oak if value < light) + sum(1 for value in oak if value == light) / 2
+        return purpur[min(len(purpur) - 1, int(rank / len(oak) * len(purpur)))][:3] + (pixel[3],)
+
+    result = jar.texture(path)
+    result.putdata([colour(pixel) if pixel[3] else pixel for pixel in result.get_flattened_data()])
+    return result
+
+
+def ender_bookshelf(jar):
+    """Vanilla's bookshelf in purpur, filled with dark tomes."""
+    shelf = in_purpur(jar, "block/bookshelf")
+    for top, books in SHELVES.items():
+        for y in range(top, top + 6):
+            for x in range(1, 15):
+                shelf.putpixel((x, y), (36, 22, 40, 255))
+        x = 1
+        for width, gap, (light, middle, dark), gem in books:
+            for i in range(width):
+                color = light if i == 0 else dark if i == width - 1 else middle
+                for y in range(top + gap, top + 6):
+                    shelf.putpixel((x + i, y), color + (255,))
+            # The golden binding of a tome
+            for i in range(width - 1):
+                shelf.putpixel((x + i, top + gap + 1), (206, 164, 62, 255) if i == 0 else (146, 110, 36, 255))
+            if gem:
+                shelf.putpixel((x + (width - 1) // 2, top + gap + 3), MOLTEN_GEM + (255,))
+            x += width
+    return shelf
+
+
+def chiseled_ender_bookshelf(jar):
+    """Name suffix -> texture. The books on it stay vanilla's, only the wood is another one."""
+    textures = {suffix: in_purpur(jar, f"block/chiseled_bookshelf{suffix}") for suffix in ["_empty", "_top", "_side"]}
+    empty = jar.texture("block/chiseled_bookshelf_empty")
+    occupied = jar.texture("block/chiseled_bookshelf_occupied")
+    full = textures["_empty"].copy()
+    for x in range(16):
+        for y in range(16):
+            if empty.getpixel((x, y)) != occupied.getpixel((x, y)):
+                full.putpixel((x, y), occupied.getpixel((x, y)))
+    textures["_occupied"] = full
+    return textures
+
+
+def enchanting_table(jar, side):
+    """Vanilla's table with molten corners for the diamonds, a black cloth for the red one and enderite for obsidian."""
+    base = mod_texture("block/enderite_block")
+    result = jar.texture(f"block/enchanting_table_{side}")
+    for x in range(16):
+        for y in range(16):
+            r, g, b, a = result.getpixel((x, y))
+            if not a:
+                continue
+            if g > 150 and b > 150:
+                shade = 0 if g < 225 else 1 if g < 240 else 2 if g < 250 else 3
+                color = TABLE_CORNERS[shade]
+            elif r > 60 and g < 60:
+                color = TABLE_CLOTH[0 if r < 100 else 1 if r < 140 else 2]
+            else:
+                # The lower part stands on enderite, a little darker than the block itself
+                color = scale(base.getpixel((x, y)), 0.8)[:3]
+            result.putpixel((x, y), tuple(color) + (255,))
+    return result
+
+
+def enchanting_gui():
+    """A dark panel in the colors of enderite: two slots, the list with its scrollbar, the levels and the inventory."""
+    image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+
+    def fill(x, y, width, height, color):
+        for i in range(x, x + width):
+            for j in range(y, y + height):
+                image.putpixel((i, j), color + (255,))
+
+    def well(x, y, width, height, color=(20, 14, 27)):
+        fill(x - 1, y - 1, width + 2, height + 2, (110, 74, 128))
+        fill(x - 1, y - 1, width + 1, height + 1, (12, 8, 16))
+        fill(x, y, width, height, color)
+
+    width, height = 248, 222
+    fill(0, 0, width, height, (14, 9, 19))
+    fill(1, 1, width - 2, height - 2, (124, 82, 144))
+    fill(3, 3, width - 4, height - 4, (27, 19, 36))
+    fill(3, 3, width - 6, height - 6, (48, 36, 60))
+    # Rounded corners, like vanilla's panels
+    for x, y in [(0, 0), (1, 0), (0, 1), (width - 1, 0), (width - 2, 0), (width - 1, 1), (0, height - 1),
+                 (1, height - 1), (0, height - 2), (width - 1, height - 1), (width - 2, height - 1),
+                 (width - 1, height - 2)]:
+        image.putpixel((x, y), (0, 0, 0, 0))
+
+    for y in [31, 57]:
+        well(14, y, 16, 16)
+    well(40, 18, 118, 110)
+    well(160, 18, 6, 110)
+    for row in range(3):
+        for column in range(9):
+            well(44 + column * 18, 140 + row * 18, 16, 16)
+    for column in range(9):
+        well(44 + column * 18, 198, 16, 16)
+    return image
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -811,6 +969,14 @@ def main():
     recolor(jar.texture("item/iron_nugget"), mod_texture("item/uranium_ingot")).save(TEXTURES / "item/uranium_nugget.png")
     recolor(jar.texture("block/iron_block"), mod_texture("item/uranium_ingot")).save(TEXTURES / "block/uranium_block.png")
     recolor(jar.texture("block/raw_iron_block"), mod_texture("item/raw_uranium")).save(TEXTURES / "block/raw_uranium_block.png")
+    molten_block(jar).save(TEXTURES / "block/molten_block.png")
+    ender_bookshelf(jar).save(TEXTURES / "block/ender_bookshelf.png")
+    for suffix, texture in chiseled_ender_bookshelf(jar).items():
+        texture.save(TEXTURES / f"block/chiseled_ender_bookshelf{suffix}.png")
+    for side in ["top", "side"]:
+        enchanting_table(jar, side).save(TEXTURES / f"block/advanced_enchanting_table_{side}.png")
+    (TEXTURES / "gui").mkdir(exist_ok=True)
+    enchanting_gui().save(TEXTURES / "gui/advanced_enchanting.png")
     hearts = TEXTURES / "gui/sprites/hud/heart"
     hearts.mkdir(parents=True, exist_ok=True)
     for variant in ["full", "half", "hardcore_full", "hardcore_half"]:
@@ -885,7 +1051,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the tomes, the arrows, the Enderite Elytra and the trim palettes")
+    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the tomes, the arrows, the Enderite Elytra, the enchanting screen and the trim palettes")
 
 
 if __name__ == "__main__":

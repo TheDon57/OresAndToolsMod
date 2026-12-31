@@ -20,6 +20,10 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCon
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.core.component.DataComponents;
 
 public class ModBlockLootTableProvider extends BlockLootSubProvider {
     protected ModBlockLootTableProvider(LootTableSubProvider.Context output) {
@@ -38,6 +42,15 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.URANIUM_BLOCK.get());
         dropSelf(ModBlocks.RAW_URANIUM_BLOCK.get());
         dropSelf(ModBlocks.ENDERITE_BLOCK.get());
+        dropSelf(ModBlocks.MOLTEN_BLOCK.get());
+        // Without the condition for explosions: the egg in it must not get lost
+        add(ModBlocks.ADVANCED_ENCHANTING_TABLE.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool()
+                .add(LootItem.lootTableItem(block).apply(CopyComponentsFunction
+                        .copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
+                        .include(DataComponents.CUSTOM_NAME)))));
+        // Like vanilla's bookshelves: the books come back without Silk Touch, a chiseled one only survives with it
+        add(ModBlocks.ENDER_BOOKSHELF.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.TOME.get(), ContextIntProviders.exactly(3)));
+        dropWhenSilkTouch(ModBlocks.CHISELED_ENDER_BOOKSHELF.get());
         add(ModBlocks.ENDERITE_CHEST.get(), this::createNameableBlockEntityTable);
         /* ORES */
         add(ModBlocks.ENDERITE_ORE.get(), this::createEnderiteOreDrops);

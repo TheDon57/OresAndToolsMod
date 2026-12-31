@@ -15,26 +15,20 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 - [x] **Better arrows** from shards: Obsidian knocks back further, Diamond hits harder, a kill with Emerald gives double experience
 - [x] **Experience storage**: a Tome and an Ender Tome, used on a lectern
 - [x] **Infinity II and III**: II also keeps Spectral, Obsidian and Diamond Arrows, III every arrow. Both from the anvil,
-  III can be turned off there. The advanced enchanting table will be the other way to III
+  III can be turned off there. The advanced enchanting table is the other way to III
 
 ## Endgame
 
 - [x] **Enderite Elytra**: an Elytra upgraded with Dragon Wings in the smithing table, with armor, four times the
   durability and wings like the Ender Dragon's
-- [ ] **Advanced enchanting table**: the player picks the enchantment
-  - A dragon egg floats above it instead of the book
-  - Must offer Infinity III, also when making it in the anvil is turned off in the config
-  - Recipe like vanilla's: Dragon Egg on top, Molten Ingots instead of diamonds, Blocks of Enderite instead of
-    obsidian (4 blocks = 36 Enderite Ingots)
-  - Decide: is the Dragon Egg used up in the recipe? A world only has one, so there would only ever be one table,
-    also on a server
-  - Decide: cost per enchantment, whether treasure enchantments (e.g. Mending) and curses can be picked,
-    whether bookshelves are still needed
+- [x] **Advanced enchanting table**: the player picks the enchantment and its level, with a floating Dragon Egg
+  above it. Ender Bookshelves (with a chiseled one for storing books) widen the choice
+- [x] **Block of Molten**: storage and beacon block which burns like a Magma Block
 
 ## Later ideas
 
 - [ ] **Dragon pet**: hatch the Dragon Egg into a mini Ender Dragon which follows the player and lays new eggs, so
-  that the enchanting table isn't limited to one per world. Probably the hardest task on this list
+  that the advanced enchanting table isn't limited to one per world. Probably the hardest task on this list
   - Needs a small flying dragon (model, animations, following), hatching and egg laying
   - Decide: how eggs are hatched, what laying one costs (suggestion: slow and fed with something expensive), and
     what happens if the pet dies (suggestion: it can't die for good)

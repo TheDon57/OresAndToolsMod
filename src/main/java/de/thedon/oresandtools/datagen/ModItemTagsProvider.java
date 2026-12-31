@@ -53,6 +53,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(key(ModItems.OBSIDIAN_SHARD.get()))
                 .add(key(Items.APPLE));
 
+        // So that the tomes fit into chiseled bookshelves
+        tag(ItemTags.BOOKSHELF_BOOKS)
+                .add(key(ModItems.TOME.get()))
+                .add(key(ModItems.ENDER_TOME.get()));
+
         tag(ModTags.Items.HARDENED_DIAMOND_MATERIALS)
                 .add(key(Items.OBSIDIAN))
                 .add(key(Items.DIAMOND));

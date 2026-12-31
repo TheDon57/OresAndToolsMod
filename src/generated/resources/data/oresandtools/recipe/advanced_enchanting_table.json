@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "oresandtools:enderite_block",
+    "E": "minecraft:dragon_egg",
+    "M": "oresandtools:molten_ingot",
+    "T": "minecraft:enchanting_table"
+  },
+  "pattern": [
+    " E ",
+    "MTM",
+    "BBB"
+  ],
+  "result": {
+    "id": "oresandtools:advanced_enchanting_table"
+  }
+}

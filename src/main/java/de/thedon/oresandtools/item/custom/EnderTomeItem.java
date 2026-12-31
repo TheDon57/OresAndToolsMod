@@ -12,7 +12,8 @@ import org.jetbrains.annotations.NotNull;
 public class EnderTomeItem extends TomeItem {
 
     public EnderTomeItem(Properties properties) {
-        super(properties);
+        // What it holds belongs to the player, so there is nothing that would keep two of them apart
+        super(properties.stacksTo(1));
     }
 
     @Override

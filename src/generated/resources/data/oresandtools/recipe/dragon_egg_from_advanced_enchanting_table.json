@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "oresandtools:advanced_enchanting_table"
+  ],
+  "result": {
+    "id": "minecraft:dragon_egg"
+  }
+}

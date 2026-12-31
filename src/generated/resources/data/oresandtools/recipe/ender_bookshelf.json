@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "minecraft:purpur_block",
+    "T": {
+      "neoforge:ingredient_type": "oresandtools:empty_tome"
+    }
+  },
+  "pattern": [
+    "###",
+    "TTT",
+    "###"
+  ],
+  "result": {
+    "id": "oresandtools:ender_bookshelf"
+  }
+}

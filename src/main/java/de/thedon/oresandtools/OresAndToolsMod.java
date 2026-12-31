@@ -51,6 +51,9 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import de.thedon.oresandtools.block.entity.renderer.AdvancedEnchantingTableRenderer;
+import de.thedon.oresandtools.screen.custom.AdvancedEnchantingScreen;
 
 @Mod(OresAndToolsMod.MOD_ID)
 public class OresAndToolsMod {
@@ -73,6 +76,9 @@ public class OresAndToolsMod {
         ModLootModifiers.register(modEventBus);
         ModFuels.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        // The chiseled Ender Bookshelf uses the block entity of vanilla's
+        modEventBus.addListener((BlockEntityTypeAddBlocksEvent event) ->
+                event.modify(BlockEntityTypes.CHISELED_BOOKSHELF, ModBlocks.CHISELED_ENDER_BOOKSHELF.get()));
 
         ModMenuTypes.register(modEventBus);
         ModRecipes.register(modEventBus);
@@ -122,6 +128,7 @@ public class OresAndToolsMod {
         @SubscribeEvent
         public static void onRegisterEntityRenderers(final EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModBlockEntities.ENDERITE_CHEST.get(), EnderiteChestRenderer::new);
+            event.registerBlockEntityRenderer(ModBlockEntities.ADVANCED_ENCHANTING_TABLE.get(), AdvancedEnchantingTableRenderer::new);
             // Replaces vanilla's, to give tomes their own look
             event.registerBlockEntityRenderer(BlockEntityTypes.LECTERN, TomeLecternRenderer::new);
             event.registerEntityRenderer(ModEntities.OBSIDIAN_ARROW.get(), context -> new ShardArrowRenderer(context, "obsidian_arrow"));
@@ -143,6 +150,7 @@ public class OresAndToolsMod {
         public static void onRegisterMenuScreens(final RegisterMenuScreensEvent event) {
             event.register(ModMenuTypes.BACKPACK_MENU.get(), BackpackScreen::new);
             event.register(ModMenuTypes.TOME_MENU.get(), TomeScreen::new);
+            event.register(ModMenuTypes.ADVANCED_ENCHANTING_MENU.get(), AdvancedEnchantingScreen::new);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_6x9.get(), EnderiteChestScreen::screen6x9);
             event.register(ModMenuTypes.ENDERITE_CHEST_MENU_9x12.get(), EnderiteChestScreen::screen9x12);
             event.register(ModMenuTypes.ENDERITE_ANVIL_MENU.get(), AnvilScreen::new);
