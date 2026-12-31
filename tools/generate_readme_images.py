@@ -44,7 +44,7 @@ HAMMERS = ["wooden", "stone", "copper", "iron", "golden", "diamond"]
 HOSTS = ["stone", "deepslate", "granite", "diorite", "andesite", "tuff", "dripstone_block", "sulfur", "cinnabar",
          "netherrack", "basalt", "blackstone", "end_stone"]
 MINERAL_ICONS = ["coal", "iron_ingot", "copper_ingot", "gold_ingot", "redstone", "lapis_lazuli", "diamond", "emerald",
-                 "quartz"]
+                 "quartz", "experience_bottle"]
 
 
 class Sources:
