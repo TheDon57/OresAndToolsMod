@@ -10,6 +10,11 @@
         "texture": "oresandtools:uranium"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "oresandtools:uranium"
+      }
+    ],
     "humanoid_leggings": [
       {
         "texture": "oresandtools:uranium"

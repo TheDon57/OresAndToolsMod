@@ -10,6 +10,11 @@
         "texture": "oresandtools:molten"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "oresandtools:molten"
+      }
+    ],
     "humanoid_leggings": [
       {
         "texture": "oresandtools:molten"

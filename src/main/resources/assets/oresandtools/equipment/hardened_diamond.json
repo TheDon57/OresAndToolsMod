@@ -10,6 +10,11 @@
         "texture": "oresandtools:hardened_diamond"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "oresandtools:hardened_diamond"
+      }
+    ],
     "humanoid_leggings": [
       {
         "texture": "oresandtools:hardened_diamond"

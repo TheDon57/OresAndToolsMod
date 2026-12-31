@@ -10,6 +10,11 @@
         "texture": "oresandtools:steel"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "oresandtools:steel"
+      }
+    ],
     "humanoid_leggings": [
       {
         "texture": "oresandtools:steel"

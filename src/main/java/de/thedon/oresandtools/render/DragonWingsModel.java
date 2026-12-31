@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntityTypes;
 
 import java.util.EnumSet;
 
@@ -129,7 +130,8 @@ public class DragonWingsModel extends EntityModel<HumanoidRenderState> {
         if (state.isBaby) {
             // Half as large, as vanilla does with the Elytra of a baby
             root.xScale = root.yScale = root.zScale = 0.5F;
-            root.y = 12.0F;
+            // A small armor stand is a shrunk adult, but a baby's body is lower, where its harness is
+            root.y = state.entityType == EntityTypes.ARMOR_STAND ? 12.0F : 15.0F;
         }
     }
 }

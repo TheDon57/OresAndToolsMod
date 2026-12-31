@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor, tome, arrow and armor trim textures and those of the Enderite Elytra from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal, wolf and baby armor, tome, arrow and armor trim textures and those of the Enderite Elytra from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -634,20 +634,13 @@ HARNESS_FRONT = ["ML..", "ML..", "DML.", ".DML", "..DL", "..ML", "...D", "...M",
 HARNESS_BACK = ["MMLD", "MLLM", "MLMD", "DMML", "DDML", "..DM", "...L", "...M", "...L", "MMML", "DDDM", "...."]
 
 
-def harness(jar):
+def harness():
     """The part of the Enderite Elytra on the body, in the humanoid armor layout."""
-    chestplate = mod_texture("entity/equipment/humanoid/enderite")
-    shades = sorted({p for p in chestplate.get_flattened_data() if p[3] == 255}, key=luminance)
-    colors = {key: shades[round(rank * (len(shades) - 1))]
-              for key, rank in {"D": 0.25, "M": 0.6, "L": 0.85}.items()}
-    image = Image.new("RGBA", chestplate.size)
+    colors = harness_colors()
+    image = Image.new("RGBA", (64, 32))
     # Front and back of the body start at these columns, both 8 wide and 12 high
-    for left, half in [(20, HARNESS_FRONT), (32, HARNESS_BACK)]:
-        for y, row in enumerate(half):
-            for x, key in enumerate(row):
-                if key != ".":
-                    image.putpixel((left + x, 20 + y), colors[key])
-                    image.putpixel((left + 7 - x, 20 + y), colors[key])
+    draw_half(image, 20, 20, HARNESS_FRONT, colors)
+    draw_half(image, 32, 20, HARNESS_BACK, colors)
     # The straps go over the shoulders
     for y in range(16, 20):
         for x, key in enumerate("ML"):
@@ -658,6 +651,82 @@ def harness(jar):
         for x in range(4):
             image.putpixel((left + x, 29), colors["M"])
             image.putpixel((left + x, 30), colors["D"])
+    return image
+
+
+# Each set's armor has the shape of one of vanilla's, in other colours
+BABY_ARMOR = {"steel": "iron", "uranium": "iron", "emerald": "diamond", "hardened_diamond": "diamond",
+              "obsidian": "diamond", "molten": "netherite", "enderite": "netherite"}
+# The harness on a baby, whose body is 6 wide and 5 high
+BABY_HARNESS_FRONT = ["ML.", ".ML", "..L", "..M", "DDM"]
+BABY_HARNESS_BACK = ["MML", "DML", "..L", "..M", "DDM"]
+
+
+def like_the_adults(vanilla, own):
+    """For each colour of vanilla's baby armor the colour which is as far up in the set's adult armor, sorted by
+    brightness, so that the baby's armor is as dark and as light as the adult's."""
+    shades = sorted((p for image in own for p in image.get_flattened_data() if p[3]), key=luminance)
+    pixels = sorted((p for p in vanilla.get_flattened_data() if p[3]), key=luminance)
+    colors = {}
+    for color in set(pixels):
+        middle = pixels.index(color) + pixels.count(color) / 2
+        colors[color] = shades[int(middle / len(pixels) * len(shades))]
+    return colors
+
+
+def baby_armor(jar, material, base):
+    """Vanilla's armor for babies in the colours of a set, learned from the adult armor of the same shape."""
+    seen = {}
+    for layer in ["humanoid", "humanoid_leggings"]:
+        vanilla = jar.texture(f"entity/equipment/{layer}/{base}")
+        own = mod_texture(f"entity/equipment/{layer}/{material}")
+        for old, new in zip(vanilla.get_flattened_data(), own.get_flattened_data()):
+            if old[3] and new[3]:
+                seen.setdefault(old, []).append(new)
+    colors = {old: max(sorted(set(new)), key=new.count) for old, new in seen.items()}
+    image = jar.texture(f"entity/equipment/humanoid_baby/{base}")
+    # Vanilla's Netherite is a good deal brighter on babies than on adults, taking its colours over would be too
+    if base == "netherite":
+        colors = like_the_adults(image, [mod_texture(f"entity/equipment/{layer}/{material}")
+                                         for layer in ["humanoid", "humanoid_leggings"]])
+    for x in range(image.width):
+        for y in range(image.height):
+            pixel = image.getpixel((x, y))
+            if pixel[3]:
+                # A colour which only the baby's armor has gets that of the closest brightness
+                closest = pixel if pixel in colors else min(sorted(colors), key=lambda c: abs(luminance(c) - luminance(pixel)))
+                image.putpixel((x, y), colors[closest])
+    return image
+
+
+def harness_colors():
+    """D, M and L of the harness, from the colours of the Enderite Chestplate."""
+    chestplate = mod_texture("entity/equipment/humanoid/enderite")
+    shades = sorted({p for p in chestplate.get_flattened_data() if p[3] == 255}, key=luminance)
+    return {key: shades[round(rank * (len(shades) - 1))] for key, rank in {"D": 0.25, "M": 0.6, "L": 0.85}.items()}
+
+
+def draw_half(image, left, top, half, colors):
+    """One side of the body from its left half, mirrored for the right one."""
+    for y, row in enumerate(half):
+        for x, key in enumerate(row):
+            if key != ".":
+                image.putpixel((left + x, top + y), colors[key])
+                image.putpixel((left + 2 * len(row) - 1 - x, top + y), colors[key])
+
+
+def baby_harness():
+    """The harness in the layout of vanilla's baby armor."""
+    colors = harness_colors()
+    image = Image.new("RGBA", (64, 64))
+    draw_half(image, 3, 20, BABY_HARNESS_FRONT, colors)
+    draw_half(image, 12, 20, BABY_HARNESS_BACK, colors)
+    # Over the shoulders and around the sides
+    for y in range(17, 20):
+        image.putpixel((3, y), colors["M"])
+        image.putpixel((8, y), colors["M"])
+    for x in [0, 1, 2, 9, 10, 11]:
+        image.putpixel((x, 24), colors["D"])
     return image
 
 
@@ -775,7 +844,11 @@ def main():
     wing_icon(WINGS_ICON).save(TEXTURES / "item/dragon_wings.png")
     (TEXTURES / "entity/equipment/wings").mkdir(parents=True, exist_ok=True)
     dragon_wings().save(TEXTURES / "entity/equipment/wings/enderite_elytra.png")
-    harness(jar).save(TEXTURES / "entity/equipment/humanoid/enderite_elytra.png")
+    harness().save(TEXTURES / "entity/equipment/humanoid/enderite_elytra.png")
+    (TEXTURES / "entity/equipment/humanoid_baby").mkdir(exist_ok=True)
+    for material, base in BABY_ARMOR.items():
+        baby_armor(jar, material, base).save(TEXTURES / f"entity/equipment/humanoid_baby/{material}.png")
+    baby_harness().save(TEXTURES / "entity/equipment/humanoid_baby/enderite_elytra.png")
     magnet({"R": (184, 24, 16), "r": (255, 96, 72)}).save(TEXTURES / "item/magnet.png")
     # Switched off the tips lose their color
     magnet({"R": (74, 58, 58), "r": (104, 88, 88)}).save(TEXTURES / "item/magnet_off.png")
@@ -812,7 +885,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet, the tomes, the arrows, the Enderite Elytra and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the tomes, the arrows, the Enderite Elytra and the trim palettes")
 
 
 if __name__ == "__main__":

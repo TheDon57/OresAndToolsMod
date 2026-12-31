@@ -5,6 +5,11 @@
         "texture": "oresandtools:enderite_elytra"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "oresandtools:enderite_elytra"
+      }
+    ],
     "wings": [
       {
         "texture": "oresandtools:enderite_elytra"
