@@ -25,14 +25,19 @@ Planned features in the suggested order. "Decide" marks what is still open, with
   above it. Ender Bookshelves (with a chiseled one for storing books) widen the choice
 - [x] **Block of Molten**: storage and beacon block which burns like a Magma Block
 
-## Later ideas
-
-- [ ] **Dragon pet**: hatch the Dragon Egg into a mini Ender Dragon which follows the player and lays new eggs, so
-  that the advanced enchanting table isn't limited to one per world. Probably the hardest task on this list
-  - Needs a small flying dragon (model, animations, following), hatching and egg laying
-  - Decide: how eggs are hatched, what laying one costs (suggestion: slow and fed with something expensive), and
-    what happens if the pet dies (suggestion: it can't die for good)
-  - Simpler alternative: every respawned Ender Dragon leaves a new egg when killed
+- [ ] **Dragon pet**: a baby Ender Dragon which hatches from the Dragon Egg and lays new eggs, so that the advanced
+  enchanting table isn't limited to one per world
+  - Looks like vanilla's baby animals (big head and eyes, small body) and fits through a gap of 2x2 blocks
+  - Hatches from an egg set on a Block of Molten, after about 10 minutes; belongs to whoever set it there
+  - Follows and sits like a wolf or parrot
+  - Grows up in about 1 hour of play; chorus fruit heals it and takes off a tenth of the remaining time
+  - Grown it is about 1.4 x 1.5 blocks with its own model, still fitting through 2x2
+  - Only the grown one fights (like a wolf), lays eggs and gives Dragon's Breath
+  - Fed a Dragon's Apple, lays one egg about an hour of play later
+  - On death it turns back into its egg, which survives fire and explosions, and hatches as a hatchling again.
+    No limit on the number of dragons
+  - Creative spawn eggs for both sizes; wild ones are tamed with chorus fruit
+  - Optional: a glass bottle collects Dragon's Breath from it, with a long cooldown
 
 ## Before the next release
 

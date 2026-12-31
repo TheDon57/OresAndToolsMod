@@ -15,6 +15,14 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<ShardArrow>> DIAMOND_ARROW = arrow("diamond_arrow");
     public static final DeferredHolder<EntityType<?>, EntityType<ShardArrow>> EMERALD_ARROW = arrow("emerald_arrow");
 
+    // The dimensions are those of a grown one, which fits through a gap of 2x2 blocks
+    public static final DeferredHolder<EntityType<?>, EntityType<DragonPet>> DRAGON_PET =
+            ENTITY_TYPES.registerEntityType("dragon_pet", DragonPet::new, MobCategory.CREATURE, builder -> builder
+                    .sized(1.4F, 1.5F)
+                    .eyeHeight(1.3F)
+                    .fireImmune()
+                    .clientTrackingRange(10));
+
     private ModEntities() {
     }
 

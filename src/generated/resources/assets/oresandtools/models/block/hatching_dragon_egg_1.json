@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/dragon_egg",
+  "textures": {
+    "all": "oresandtools:block/hatching_dragon_egg_1",
+    "particle": "oresandtools:block/hatching_dragon_egg_1"
+  }
+}

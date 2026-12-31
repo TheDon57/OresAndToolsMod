@@ -48,6 +48,12 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import de.thedon.oresandtools.entity.ModEntities;
+import de.thedon.oresandtools.block.ModBlocks;
+import de.thedon.oresandtools.block.entity.HatchingDragonEggBlockEntity;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.Nullable;
 import java.util.stream.Stream;
@@ -437,6 +443,22 @@ public class ModEvents {
                 item == ModItems.HEATING_INGOT_2.get() ||
                 item == ModItems.HEATING_INGOT_3.get()) {
                 event.setCanPickup(TriState.FALSE);
+            }
+        }
+        // A Dragon Egg set on a Block of Molten starts to hatch, and the dragon will belong to whoever put it there
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void onDragonEggPlaced(BlockEvent.EntityPlaceEvent event) {
+            LevelAccessor level = event.getLevel();
+            BlockPos pos = event.getPos();
+            if (level.isClientSide() || !(event.getEntity() instanceof Player player)
+                    || !event.getPlacedBlock().is(Blocks.DRAGON_EGG)
+                    || !level.getBlockState(pos.below()).is(ModBlocks.MOLTEN_BLOCK.get())) {
+                return;
+            }
+
+            level.setBlock(pos, ModBlocks.HATCHING_DRAGON_EGG.get().defaultBlockState(), Block.UPDATE_ALL);
+            if (level.getBlockEntity(pos) instanceof HatchingDragonEggBlockEntity egg) {
+                egg.setOwner(player.getUUID());
             }
         }
     }

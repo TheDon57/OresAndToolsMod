@@ -52,6 +52,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.ENDER_BOOKSHELF.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.TOME.get(), ContextIntProviders.exactly(3)));
         dropWhenSilkTouch(ModBlocks.CHISELED_ENDER_BOOKSHELF.get());
         add(ModBlocks.ENDERITE_CHEST.get(), this::createNameableBlockEntityTable);
+        add(ModBlocks.HATCHING_DRAGON_EGG.get(), LootTable.lootTable().withPool(LootPool.lootPool()
+                .add(LootItem.lootTableItem(Items.DRAGON_EGG))));
         /* ORES */
         add(ModBlocks.ENDERITE_ORE.get(), this::createEnderiteOreDrops);
         add(ModBlocks.DEEPSLATE_ENDERITE_ORE.get(), this::createEnderiteOreDrops);

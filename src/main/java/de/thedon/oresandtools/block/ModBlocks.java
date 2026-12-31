@@ -3,6 +3,7 @@ package de.thedon.oresandtools.block;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.custom.EnderiteChestBlock;
 import de.thedon.oresandtools.block.custom.MoltenBlock;
+import de.thedon.oresandtools.block.custom.HatchingDragonEggBlock;
 import de.thedon.oresandtools.block.custom.UraniumBlock;
 import de.thedon.oresandtools.block.custom.XpOreBlock;
 import de.thedon.oresandtools.block.entity.ModBlockEntities;
@@ -45,6 +46,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ENDERITE_BLOCK = registerBlock("enderite_block", properties -> new Block(properties.strength(80f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK)));
     // Glows like the ingots it is made of, and is as tough and fireproof as netherite
     public static final DeferredBlock<Block> MOLTEN_BLOCK = registerFireproofBlock("molten_block", properties -> new MoltenBlock(properties.strength(50f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> 10).emissiveRendering(state -> true).isValidSpawn((state, level, pos, type) -> type.fireImmune())));
+    // No item of its own: it is what becomes of a Dragon Egg set on a Block of Molten
+    public static final DeferredBlock<Block> HATCHING_DRAGON_EGG = BLOCKS.registerBlock("hatching_dragon_egg", properties -> new HatchingDragonEggBlock(properties.strength(3f, 9f).mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 1).noOcclusion().pushReaction(PushReaction.POPPED)));
     public static final DeferredBlock<Block> ENDERITE_CHEST = registerBlock("enderite_chest", properties -> new EnderiteChestBlock(ModBlockEntities.ENDERITE_CHEST::get, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, properties.strength(25f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_BLACK).sound(SoundType.METAL)));
 
     /* BOOKSHELVES */

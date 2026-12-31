@@ -37,6 +37,14 @@ public class Config
             .comment("How far in blocks a held magnet pulls items to you. 0 turns it off")
             .defineInRange("magnet_range", 5, 0, 16);
 
+    private static final ModConfigSpec.IntValue DRAGON_PET_HATCH_TIME = BUILDER
+            .comment("Ticks a Dragon Egg on a Block of Molten needs to hatch. 20 ticks are one second")
+            .defineInRange("dragon_pet_hatch_time", 12000, 20, 1728000);
+
+    private static final ModConfigSpec.IntValue DRAGON_PET_GROWTH_TIME = BUILDER
+            .comment("Ticks a dragon hatchling needs to grow up. Each chorus fruit takes off a tenth of what is left")
+            .defineInRange("dragon_pet_growth_time", 72000, 20, 1728000);
+
     private static final ModConfigSpec.DoubleValue EMERALD_ARROW_XP_MULTIPLIER = BUILDER
             .comment("How much more experience a mob drops when an Emerald Arrow kills it. 1 turns it off")
             .defineInRange("emerald_arrow_xp_multiplier", 2.0, 1.0, 10.0);
@@ -99,6 +107,8 @@ public class Config
     public static int radiationLevel3After;
     public static int radiationAuraRange;
     public static int magnetRange;
+    public static int dragonPetHatchTime;
+    public static int dragonPetGrowthTime;
     public static double emeraldArrowXpMultiplier;
     public static double emeraldToolXpBonus;
     public static double emeraldSetXpBonus;
@@ -121,6 +131,8 @@ public class Config
         radiationLevel3After = RADIATION_LEVEL_3_AFTER.get();
         radiationAuraRange = RADIATION_AURA_RANGE.get();
         magnetRange = MAGNET_RANGE.get();
+        dragonPetHatchTime = DRAGON_PET_HATCH_TIME.get();
+        dragonPetGrowthTime = DRAGON_PET_GROWTH_TIME.get();
         emeraldArrowXpMultiplier = EMERALD_ARROW_XP_MULTIPLIER.get();
         emeraldToolXpBonus = EMERALD_TOOL_XP_BONUS.get();
         emeraldSetXpBonus = EMERALD_SET_XP_BONUS.get();

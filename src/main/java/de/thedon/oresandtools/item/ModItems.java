@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.item;
 
+import net.minecraft.util.Unit;
+import net.minecraft.world.item.SpawnEggItem;
 import de.thedon.oresandtools.entity.ModEntities;
 import de.thedon.oresandtools.item.equipment.ModTrimMaterials;
 import de.thedon.oresandtools.item.fuel.ModFuels;
@@ -27,6 +29,8 @@ public class ModItems {
     public static final DeferredItem<Item> MOLTEN_INGOT = ITEMS.registerItem("molten_ingot", properties -> new Item(properties.fireResistant().trimMaterial(ModTrimMaterials.MOLTEN)));
     public static final DeferredItem<Item> OBSIDIAN_SHARD = ITEMS.registerItem("obsidian_shard", properties -> new Item(properties.trimMaterial(ModTrimMaterials.OBSIDIAN)));
     public static final DeferredItem<Item> DRAGONS_APPLE = ITEMS.registerItem("dragons_apple", properties -> new ModItem(properties.food(ModFoodProperties.DRAGONS_APPLE, ModFoodProperties.DRAGONS_APPLE_EFFECT), true));
+    public static final DeferredItem<Item> DRAGON_PET_SPAWN_EGG = ITEMS.registerItem("dragon_pet_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.DRAGON_PET.get())));
+    public static final DeferredItem<Item> DRAGON_PET_HATCHLING_SPAWN_EGG = ITEMS.registerItem("dragon_pet_hatchling_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.DRAGON_PET.get()).component(ModDataComponents.HATCHLING.get(), Unit.INSTANCE)));
     public static final DeferredItem<Item> ENDERITE_DUST = ITEMS.registerItem("enderite_dust",properties -> new Item(properties.fireResistant()));
     public static final DeferredItem<Item> ENDERITE_INGOT = ITEMS.registerItem("enderite_ingot",properties -> new Item(properties.fireResistant().trimMaterial(ModTrimMaterials.ENDERITE)));
     public static final DeferredItem<Item> ENDERITE_UPGRADE_SMITHING_TEMPLATE = ITEMS.registerItem("enderite_upgrade_smithing_template", properties -> ModSmithingTemplateItem.createEnderiteUpgradeTemplate(properties.rarity(Rarity.RARE)));

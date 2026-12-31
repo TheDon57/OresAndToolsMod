@@ -49,6 +49,8 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.TOME);
                 output.accept(ModItems.ENDER_TOME);
                 output.accept(ModItems.DRAGONS_APPLE);
+                output.accept(ModItems.DRAGON_PET_HATCHLING_SPAWN_EGG);
+                output.accept(ModItems.DRAGON_PET_SPAWN_EGG);
 
                 output.accept(ModBlocks.STEEL_BLOCK);
                 output.accept(ModBlocks.URANIUM_BLOCK);

@@ -30,6 +30,10 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.stream.Stream;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import java.util.List;
+import java.util.function.Function;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.resources.model.sprite.Material;
 import java.util.Optional;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -57,6 +61,19 @@ public class ModModelProvider extends ModelProvider {
                 .create(block, textures, blockModels.modelOutput);
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block,
                 BlockModelGenerators.plainVariant(model)));
+    }
+
+    // Vanilla's Dragon Egg, with more cracks the further it is
+    private static void createHatchingDragonEgg(BlockModelGenerators blockModels, Block block) {
+        Function<Integer, MultiVariant> cracks = hatch -> {
+            Material texture = hatch == 0 ? TextureMapping.getBlockTexture(Blocks.DRAGON_EGG)
+                    : TextureMapping.getBlockTexture(block, "_" + hatch);
+            TextureMapping textures = new TextureMapping().put(TextureSlot.ALL, texture).put(TextureSlot.PARTICLE, texture);
+            return BlockModelGenerators.plainVariant(vanillaChild("dragon_egg", TextureSlot.ALL, TextureSlot.PARTICLE)
+                    .createWithSuffix(block, "_" + hatch, textures, blockModels.modelOutput));
+        };
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                .with(PropertyDispatch.initial(BlockStateProperties.HATCH).generate(cracks)));
     }
 
     // Like vanilla's bookshelf, with purpur on top and bottom
@@ -135,6 +152,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.ENDERITE_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.MOLTEN_BLOCK.get());
         createEnderBookshelf(blockModels, ModBlocks.ENDER_BOOKSHELF.get());
+        createHatchingDragonEgg(blockModels, ModBlocks.HATCHING_DRAGON_EGG.get());
         createChiseledBookshelf(blockModels, ModBlocks.CHISELED_ENDER_BOOKSHELF.get());
         createEnchantingTable(blockModels, ModBlocks.ADVANCED_ENCHANTING_TABLE.get());
 
@@ -192,6 +210,8 @@ public class ModModelProvider extends ModelProvider {
         // With another icon once it is too worn to glide, like vanilla's
         itemModels.generateElytra(ModItems.ENDERITE_ELYTRA.get());
         itemModels.generateFlatItem(ModItems.DRAGONS_APPLE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.DRAGON_PET_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.DRAGON_PET_HATCHLING_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SHULKER_BACKPACK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateBooleanDispatch(ModItems.MAGNET.get(), ItemModelUtils.hasComponent(ModDataComponents.MAGNET_OFF.get()),
                 ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.MAGNET.get(), "_off", ModelTemplates.FLAT_ITEM)),

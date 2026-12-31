@@ -209,6 +209,11 @@ SHELVES = {
 TABLE_CORNERS = [(184, 44, 6), (232, 76, 14), (255, 128, 36), (255, 184, 80)]
 TABLE_CLOTH = [(60, 18, 84), (42, 20, 56), (24, 17, 32)]
 
+# The Dragon Hatchling: the Ender Dragon's black, with a belly in which some purple shows
+DRAGON_PET_SKIN = [(30, 28, 36), (36, 34, 43), (26, 24, 31), (33, 31, 39)]
+DRAGON_PET_BELLY = [(66, 46, 80), (74, 52, 90), (60, 42, 72)]
+DRAGON_PET_MEMBRANE = [(52, 30, 66), (46, 26, 60), (56, 33, 70)]
+
 STEEL_ANVIL = [(56, (37, 38, 41)), (74, (50, 52, 55)), (90, (63, 65, 69)), (114, (100, 102, 107))]
 ENDERITE_ANVIL = [(56, (42, 24, 45)), (74, (80, 46, 87)), (90, (112, 65, 120)), (114, (162, 102, 172))]
 
@@ -929,6 +934,182 @@ def enchanting_gui():
     return image
 
 
+def dragon_pet_hatchling():
+    """The textures of the DragonPetHatchlingModel: its skin, and the eyes which glow on top of it."""
+    skin = Image.new("RGBA", (64, 64))
+    eyes = Image.new("RGBA", (64, 64))
+
+    def paint(x, y, width, height, colors):
+        for i in range(x, x + width):
+            for j in range(y, y + height):
+                skin.putpixel((i, j), pick(colors, i, j))
+
+    def box(u, v, width, height, depth, colors=DRAGON_PET_SKIN, belly=None):
+        paint(u + depth, v, 2 * width, depth, colors)
+        paint(u, v + depth, 2 * (width + depth), height, colors)
+        if belly:
+            # The underside, and the lowest row around the sides
+            paint(u + depth + width, v, width, depth, belly)
+            paint(u, v + depth + height - 1, 2 * (width + depth), 1, belly)
+
+    box(0, 0, 9, 7, 7)
+    box(32, 0, 5, 3, 3, belly=DRAGON_PET_BELLY)
+    box(48, 0, 1, 1, 3, DRAGON_BONE)
+    box(48, 4, 1, 1, 1)
+    skin.putpixel((49, 5), DRAGON_PET_BELLY[1] + (255,))
+    box(0, 14, 6, 6, 8, belly=DRAGON_PET_BELLY)
+    # Legs with gray claws
+    for u, depth in [(28, 2), (36, 3)]:
+        box(u, 14, 2, 3, depth)
+        paint(u, 14 + depth + 2, 2 * (2 + depth), 1, DRAGON_BONE[2:4])
+    box(46, 14, 1, 2, 2, DRAGON_BONE)
+    box(0, 28, 4, 4, 4, belly=DRAGON_PET_BELLY)
+    box(16, 28, 3, 3, 4, belly=DRAGON_PET_BELLY)
+    box(30, 28, 2, 2, 4, belly=DRAGON_PET_BELLY)
+    box(0, 36, 6, 1, 1, DRAGON_BONE)
+    box(14, 36, 6, 1, 1, DRAGON_BONE)
+
+    # The membranes are flat boxes: the upper face right of the depth, the lower one next to it. Their far edge
+    # hangs in between the points, like the Ender Dragon's
+    for u, length, reach in [(0, 6, [6, 5, 5, 6, 5, 6]), (24, 5, [3, 4, 5, 5, 5, 5])]:
+        for x in range(6):
+            column = reach[x]
+            for y in range(column):
+                for face in [0, 6]:
+                    skin.putpixel((u + length + face + x, 38 + y), pick(DRAGON_PET_MEMBRANE, x, y))
+        # A finger bone
+        for i in range(length - 1):
+            for face in [0, 6]:
+                skin.putpixel((u + length + face + 2 + i // 3, 38 + i), pick(DRAGON_BONE[2:4], i, i))
+
+    # Large eyes on the front of the head, 3 by 4, which also show in profile
+    def eye(x, y, color):
+        skin.putpixel((x, y), color + (255,))
+        eyes.putpixel((x, y), color + (255,))
+
+    light, iris, pupil, shine = CLAW[0], CLAW[1], (30, 8, 40), (255, 240, 255)
+    pattern = [[light, light, light], [light, shine, pupil], [iris, pupil, pupil], [iris, iris, iris]]
+    front_x, front_y = 7, 7
+    for row, line in enumerate(pattern):
+        for column, color in enumerate(line):
+            for offset in [0, 6]:
+                eye(front_x + offset + column, front_y + 1 + row, color)
+        for x, color in [(5, iris), (6, iris), (16, pupil), (17, iris)]:
+            eye(x, front_y + 1 + row, light if row == 0 else color if row < 3 else iris)
+    return skin, eyes
+
+
+# The eye of the grown dragon pet: L light and I darker violet, S glint, P pupil
+GROWN_EYES = ["LLL", "LSP", "IPP"]
+
+
+def dragon_eye_colors():
+    return {"L": CLAW[0], "I": CLAW[1], "S": (255, 240, 255), "P": (30, 8, 40)}
+
+
+def dragon_pet():
+    """The textures of the DragonPetModel, painted like the hatchling's."""
+    skin = Image.new("RGBA", (128, 128))
+    eyes = Image.new("RGBA", (128, 128))
+
+    def paint(x, y, width, height, colors):
+        for i in range(x, x + width):
+            for j in range(y, y + height):
+                skin.putpixel((i, j), pick(colors, i, j))
+
+    def box(u, v, width, height, depth, colors=DRAGON_PET_SKIN, belly=None):
+        paint(u + depth, v, 2 * width, depth, colors)
+        paint(u, v + depth, 2 * (width + depth), height, colors)
+        if belly:
+            paint(u + depth + width, v, width, depth, belly)
+            paint(u, v + depth + height - 1, 2 * (width + depth), 1, belly)
+
+    box(0, 0, 8, 7, 8)
+    box(32, 0, 6, 3, 5)
+    box(54, 0, 6, 1, 5, DRAGON_PET_BELLY)
+    box(76, 0, 2, 2, 5, DRAGON_BONE)
+    box(90, 0, 1, 1, 1)
+    skin.putpixel((91, 1), DRAGON_PET_BELLY[1] + (255,))
+    box(96, 0, 2, 2, 3, DRAGON_BONE)
+    box(0, 16, 10, 9, 14, belly=DRAGON_PET_BELLY)
+    box(48, 16, 5, 5, 8, belly=DRAGON_PET_BELLY)
+    box(74, 16, 5, 5, 8, belly=DRAGON_PET_BELLY)
+    box(100, 16, 4, 4, 8, belly=DRAGON_PET_BELLY)
+    box(30, 40, 3, 3, 8, belly=DRAGON_PET_BELLY)
+    # Legs with gray claws
+    for u, width, depth in [(0, 3, 3), (12, 4, 5)]:
+        box(u, 40, width, 7, depth)
+        paint(u, 40 + depth + 6, 2 * (width + depth), 1, DRAGON_BONE[2:4])
+    box(52, 40, 10, 2, 2, DRAGON_BONE)
+    box(52, 44, 10, 1, 1, DRAGON_BONE)
+
+    # The membranes, scalloped along their far edge, with two finger bones each
+    for u, depth, reach in [(0, 11, [11, 10, 9, 10, 11, 10, 9, 9, 10, 11]), (42, 9, [5, 6, 6, 7, 8, 8, 7, 8, 9, 9])]:
+        for x in range(10):
+            for y in range(reach[x]):
+                for face in [0, 10]:
+                    skin.putpixel((u + depth + face + x, 56 + y), pick(DRAGON_PET_MEMBRANE, x, y))
+        for start in [3, 7]:
+            for i in range(reach[start] - 2):
+                for face in [0, 10]:
+                    skin.putpixel((u + depth + face + start - i // 4, 56 + i), pick(DRAGON_BONE[2:4], i, start))
+
+    # Rounder than a grown animal's would be, with a glint, but smaller than the hatchling's. Like the hatchling's they
+    # look to the same side, and in profile only the eye on that side shows its pupil
+    colors = dragon_eye_colors()
+    front_x, front_y = 8, 8
+    for row, line in enumerate(GROWN_EYES):
+        iris = colors["L" if row == 0 else "I"]
+        side = colors[line[-1]]
+        pixels = [(left + column, colors[code]) for left in [0, 5] for column, code in enumerate(line)]
+        # Columns of the whole texture: two on each side face, next to the front
+        pixels += [(-2, iris), (-1, iris), (8, side), (9, iris)]
+        for x, color in pixels:
+            for image in (skin, eyes):
+                image.putpixel((front_x + x, front_y + 1 + row), color + (255,))
+    return skin, eyes
+
+
+def dragon_pet_spawn_egg(jar, hatchling):
+    """The eggs of the two stages: vanilla's Ender Dragon spawn egg with the grown pet's eyes, and for the hatchling a
+    smaller one like those of vanilla's small animals, with large eyes."""
+    colors = dragon_eye_colors()
+    if hatchling:
+        shades = {"k": (0, 0, 0), "o": (8, 8, 8), "d": (20, 20, 20), "m": (30, 29, 30), "l": (38, 37, 38),
+                  "h": (60, 59, 61), "G": (82, 81, 82), "g": (138, 138, 138)}
+        shape = ["gG.oooo.Gg", "GholllhohG", "ohhllmmmdo", "ohllmmmmdo", "ollmmmmmdo", "olmmmmmddo", "ommmmmmddk",
+                 "ommmmmdddk", "kmmmdddddk", ".kddddddk.", "..kkkkkk.."]
+        image = Image.new("RGBA", (16, 16))
+        for y, line in enumerate(shape):
+            for x, code in enumerate(line):
+                if code != ".":
+                    image.putpixel((3 + x, 3 + y), shades[code] + (255,))
+        pattern, top, lefts = ["LLL", "LSP", "IPP"], 7, [4, 9]
+    else:
+        image = jar.texture("item/ender_dragon_spawn_egg")
+        pattern, top, lefts = GROWN_EYES, 5, [3, 10]
+    for row, line in enumerate(pattern):
+        for column, code in enumerate(line):
+            for left in lefts:
+                image.putpixel((left + column, top + row), colors[code] + (255,))
+    return image
+
+
+def cracked_dragon_egg(jar, stage):
+    """Vanilla's Dragon Egg with glowing cracks, the second stage with more of them than the first."""
+    image = jar.texture("block/dragon_egg")
+    cracks = [
+        [[(4, 2), (5, 3), (5, 4), (6, 5), (7, 5), (7, 6)], [(12, 8), (11, 9), (11, 10), (10, 11), (10, 12)]],
+        [[(7, 6), (8, 7), (8, 8), (7, 9), (6, 10), (6, 11), (5, 12)], [(13, 2), (12, 3), (12, 4), (11, 5), (12, 6)],
+         [(2, 8), (3, 9), (3, 10), (2, 11), (2, 12), (3, 13)], [(10, 12), (11, 13), (12, 14)], [(5, 3), (3, 4)]],
+    ]
+    for lines in cracks[:stage]:
+        for line in lines:
+            for i, position in enumerate(line):
+                image.putpixel(position, CLAW[0 if i % 3 else 1] + (255,))
+    return image
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -977,6 +1158,16 @@ def main():
         enchanting_table(jar, side).save(TEXTURES / f"block/advanced_enchanting_table_{side}.png")
     (TEXTURES / "gui").mkdir(exist_ok=True)
     enchanting_gui().save(TEXTURES / "gui/advanced_enchanting.png")
+    skin, eyes = dragon_pet_hatchling()
+    skin.save(TEXTURES / "entity/dragon_pet_hatchling.png")
+    eyes.save(TEXTURES / "entity/dragon_pet_hatchling_eyes.png")
+    skin, eyes = dragon_pet()
+    skin.save(TEXTURES / "entity/dragon_pet.png")
+    eyes.save(TEXTURES / "entity/dragon_pet_eyes.png")
+    dragon_pet_spawn_egg(jar, False).save(TEXTURES / "item/dragon_pet_spawn_egg.png")
+    dragon_pet_spawn_egg(jar, True).save(TEXTURES / "item/dragon_pet_hatchling_spawn_egg.png")
+    for stage in [1, 2]:
+        cracked_dragon_egg(jar, stage).save(TEXTURES / f"block/hatching_dragon_egg_{stage}.png")
     hearts = TEXTURES / "gui/sprites/hud/heart"
     hearts.mkdir(parents=True, exist_ok=True)
     for variant in ["full", "half", "hardcore_full", "hardcore_half"]:
@@ -1051,7 +1242,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the tomes, the arrows, the Enderite Elytra, the enchanting screen and the trim palettes")
+    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the tomes, the arrows, the Enderite Elytra, the enchanting screen, the dragon pet with its cracking egg and the trim palettes")
 
 
 if __name__ == "__main__":

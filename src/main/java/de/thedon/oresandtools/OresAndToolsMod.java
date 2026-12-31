@@ -1,5 +1,6 @@
 package de.thedon.oresandtools;
 
+import net.minecraft.world.item.CreativeModeTabs;
 import de.thedon.oresandtools.render.DragonWingsExtensions;
 import de.thedon.oresandtools.render.DragonWingsModel;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -54,6 +55,11 @@ import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import de.thedon.oresandtools.block.entity.renderer.AdvancedEnchantingTableRenderer;
 import de.thedon.oresandtools.screen.custom.AdvancedEnchantingScreen;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import de.thedon.oresandtools.entity.DragonPet;
+import de.thedon.oresandtools.render.DragonPetRenderer;
+import de.thedon.oresandtools.render.DragonPetModel;
+import de.thedon.oresandtools.render.DragonPetHatchlingModel;
 
 @Mod(OresAndToolsMod.MOD_ID)
 public class OresAndToolsMod {
@@ -71,6 +77,8 @@ public class OresAndToolsMod {
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
         ModEntities.register(modEventBus);
+        modEventBus.addListener((EntityAttributeCreationEvent event) ->
+                event.put(ModEntities.DRAGON_PET.get(), DragonPet.createAttributes().build()));
         ModAttachments.register(modEventBus);
 
         ModLootModifiers.register(modEventBus);
@@ -97,7 +105,10 @@ public class OresAndToolsMod {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(ModItems.DRAGON_PET_HATCHLING_SPAWN_EGG.get());
+            event.accept(ModItems.DRAGON_PET_SPAWN_EGG.get());
+        }
     }
 
     @SubscribeEvent
@@ -131,6 +142,7 @@ public class OresAndToolsMod {
             event.registerBlockEntityRenderer(ModBlockEntities.ADVANCED_ENCHANTING_TABLE.get(), AdvancedEnchantingTableRenderer::new);
             // Replaces vanilla's, to give tomes their own look
             event.registerBlockEntityRenderer(BlockEntityTypes.LECTERN, TomeLecternRenderer::new);
+            event.registerEntityRenderer(ModEntities.DRAGON_PET.get(), DragonPetRenderer::new);
             event.registerEntityRenderer(ModEntities.OBSIDIAN_ARROW.get(), context -> new ShardArrowRenderer(context, "obsidian_arrow"));
             event.registerEntityRenderer(ModEntities.DIAMOND_ARROW.get(), context -> new ShardArrowRenderer(context, "diamond_arrow"));
             event.registerEntityRenderer(ModEntities.EMERALD_ARROW.get(), context -> new ShardArrowRenderer(context, "emerald_arrow"));
@@ -139,6 +151,8 @@ public class OresAndToolsMod {
         @SubscribeEvent
         public static void onRegisterLayerDefinitions(final EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(DragonWingsModel.LAYER, DragonWingsModel::createLayer);
+            event.registerLayerDefinition(DragonPetHatchlingModel.LAYER, DragonPetHatchlingModel::createLayer);
+            event.registerLayerDefinition(DragonPetModel.LAYER, DragonPetModel::createLayer);
         }
 
         @SubscribeEvent

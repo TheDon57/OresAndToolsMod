@@ -20,6 +20,10 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("advanced_enchanting_table", () -> new BlockEntityType<>(
                     AdvancedEnchantingTableBlockEntity::new, ModBlocks.ADVANCED_ENCHANTING_TABLE.get()));
 
+    public static final Supplier<BlockEntityType<HatchingDragonEggBlockEntity>> HATCHING_DRAGON_EGG =
+            BLOCK_ENTITIES.register("hatching_dragon_egg", () -> new BlockEntityType<>(
+                    HatchingDragonEggBlockEntity::new, ModBlocks.HATCHING_DRAGON_EGG.get()));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

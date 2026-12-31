@@ -22,6 +22,10 @@ public class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> STORED_EXPERIENCE = COMPONENTS.registerComponentType(
             "stored_experience", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
+    /* On the spawn egg of a dragon pet hatchling */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> HATCHLING = COMPONENTS.registerComponentType(
+            "hatchling", builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }
