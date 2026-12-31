@@ -19,10 +19,8 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 
 ## Endgame
 
-- [ ] **Enderite Elytra**: upgraded in the smithing table, more durability and some armor, **expensive**
-  - Uses Enderite Leather
-  - Decide: recipe (suggestion: Enderite Upgrade + Elytra + a new, costly wing part made of Enderite Leather,
-    Enderite Ingots and phantom membranes), armor points, durability
+- [x] **Enderite Elytra**: an Elytra upgraded with Dragon Wings in the smithing table, with armor, four times the
+  durability and wings like the Ender Dragon's
 - [ ] **Advanced enchanting table**: the player picks the enchantment
   - A dragon egg floats above it instead of the book
   - Must offer Infinity III, also when making it in the anvil is turned off in the config

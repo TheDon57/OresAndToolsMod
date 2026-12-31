@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "oresandtools:enderite_elytra"
+      }
+    ],
+    "wings": [
+      {
+        "texture": "oresandtools:enderite_elytra"
+      }
+    ]
+  }
+}

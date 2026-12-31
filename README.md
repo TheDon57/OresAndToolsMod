@@ -236,7 +236,7 @@ Wear all four pieces to get the bonus. They can all be turned off in the config.
 | Emerald | Mobs and mined ores give 25 % more experience, on top of the [emerald tools](#emerald-tools) (together 50 %) and of an Emerald Arrow |
 | Uranium | You are immune to Radiation, and monsters within 3 blocks get Radiation I. Villagers, animals and players are left alone |
 | Molten | Mobs which hit you take 25 % of the damage themselves and are set on fire |
-| Enderite | You take no damage from fire or from burning (lava still hurts) |
+| Enderite | You take no damage from fire or from burning (lava still hurts). The [Enderite Elytra](#enderite-elytra) can take the chestplate's place |
 
 ### Armor trims
 
@@ -262,6 +262,8 @@ Six of the new materials work as armor trim materials in the smithing table, tog
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | **Enderite Chest** | A chest with 54 slots; two side by side form a Large Enderite Chest with 108 slots. |
 | <img src="docs/images/icons/enderite_chest_upgrade.png" width="32" alt="Enderite Chest Upgrade" title="Enderite Chest Upgrade"> | **Enderite Chest Upgrade** | Use it on a wooden or copper chest to turn it into an Enderite Chest, keeping its contents and name. A double chest needs two upgrades. |
 | <img src="docs/images/icons/enderite_bow.png" width="32" alt="Enderite Bow" title="Enderite Bow"> | **Enderite Bow** | Durability 3225, arrows fly 10 % faster and hit a bit harder than from a normal bow. |
+| <img src="docs/images/icons/dragon_wings.png" width="32" alt="Dragon Wings" title="Dragon Wings"> | **Dragon Wings** | The expensive part of the Enderite Elytra. |
+| <img src="docs/images/icons/enderite_elytra.png" width="32" alt="Enderite Elytra" title="Enderite Elytra"> | **Enderite Elytra** | An Elytra which protects. See [Enderite Elytra](#enderite-elytra). |
 | <img src="docs/images/icons/obsidian_arrow.png" width="32" alt="Obsidian Arrow" title="Obsidian Arrow"> | **Obsidian Arrow** | Knocks the target far back, as much as Punch II does, and adds to Punch. |
 | <img src="docs/images/icons/diamond_arrow.png" width="32" alt="Diamond Arrow" title="Diamond Arrow"> | **Diamond Arrow** | Hits harder: 9 damage from a fully drawn bow instead of 6, as much as Power I does, and adds to Power. |
 | <img src="docs/images/icons/emerald_arrow.png" width="32" alt="Emerald Arrow" title="Emerald Arrow"> | **Emerald Arrow** | A mob killed by it drops double experience. Only the killing shot counts, and players are excluded. |
@@ -282,6 +284,15 @@ Vanilla's Infinity only keeps normal arrows. The mod adds two further levels for
 | Infinity III | all of them, Emerald and tipped arrows too | two times Infinity II |
 
 Books and bows both work in the anvil. II and III can't be had from the enchanting table, villagers or loot, and like vanilla's Infinity they still need one arrow in the inventory and exclude Mending. Making Infinity III in the anvil can be [turned off](#configuration).
+
+### Enderite Elytra
+
+Upgrade an Elytra with Dragon Wings at the smithing table. It glides like vanilla's and takes rockets the same way, but has wings like the Ender Dragon's on a harness of Enderite, which fold on your back and beat slowly while you glide.
+
+- **5 armor points**, which makes exactly 20 with an Enderite helmet, leggings and boots. It has no toughness or knockback resistance, so a chestplate still protects better.
+- **Counts as Enderite armor** for the [set bonus](#set-bonuses).
+- **1728 durability**, four times the Elytra's. Hits wear it down like any armor, so it can break in a fight. Gliding never breaks it: worn out, it only stops working until repaired.
+- Repaired with **Phantom Membranes**, doesn't burn, and takes the same enchantments as an Elytra (Unbreaking, Mending, curses). Upgrading keeps them.
 
 ### Tomes
 
@@ -363,6 +374,7 @@ If it leaves the lava before it is done, it cools down to a Netherite Ingot agai
 | **Steel Wolf Armor** | No template, Wolf Armor, Steel Ingot | <img src="docs/images/recipes/smithing_steel_wolf_armor.png" width="268" alt="Smithing recipe for the Steel Wolf Armor"> |
 | **Netherite Hammer** | Netherite Upgrade, Diamond Hammer, netherite ingot | <img src="docs/images/recipes/smithing_netherite_hammer.png" width="268" alt="Smithing recipe for the Netherite Hammer"> |
 | **Enderite tools and armor** | Enderite Upgrade, netherite tool or armor (including the Netherite Hammer and animal armor), Enderite Ingot | <img src="docs/images/recipes/smithing_enderite.gif" width="268" alt="Smithing recipes for Enderite gear"> |
+| **Enderite Elytra** | Enderite Upgrade, Elytra, Dragon Wings | <img src="docs/images/recipes/smithing_enderite_elytra.png" width="268" alt="Smithing recipe for the Enderite Elytra"> |
 
 ### Tools and armor
 
@@ -401,6 +413,7 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 | Result | Ingredients | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|
 | **Magnet** | Redstone, Steel Ingots | <img src="docs/images/recipes/magnet.png" width="268" alt="Recipe: Magnet"> |
+| **Dragon Wings** | Enderite Ingots, Enderite Leather, dragon's breath, phantom membranes | <img src="docs/images/recipes/dragon_wings.png" width="268" alt="Recipe: Dragon Wings"> |
 | **Tome** | Book, emeralds, lapis lazuli | <img src="docs/images/recipes/tome.png" width="268" alt="Recipe: Tome"> |
 | **Ender Tome** | Empty Tome, Enderite Leather, eyes of ender, Obsidian Shards | <img src="docs/images/recipes/ender_tome.png" width="268" alt="Recipe: Ender Tome"> |
 | **Shulker Backpack** | Enderite Leather, shulker boxes, Enderite Ingots, eye of ender | <img src="docs/images/recipes/shulker_backpack.png" width="268" alt="Recipe: Shulker Backpack"> |

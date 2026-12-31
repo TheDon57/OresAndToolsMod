@@ -118,6 +118,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.ENDERITE_ARMOR_SET)
                 .add(key(ModItems.ENDERITE_HELMET.get()))
                 .add(key(ModItems.ENDERITE_CHESTPLATE.get()))
+                // In the chestplate's place
+                .add(key(ModItems.ENDERITE_ELYTRA.get()))
                 .add(key(ModItems.ENDERITE_LEGGINGS.get()))
                 .add(key(ModItems.ENDERITE_BOOTS.get()));
 
@@ -337,7 +339,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.BOW_ENCHANTABLE)
                 .add(key(ModItems.ENDERITE_BOW.get()));
 
+        // Like vanilla's Elytra it takes Unbreaking and Mending, but no armor enchantments
+        tag(ItemTags.EQUIPPABLE_ENCHANTABLE)
+                .add(key(ModItems.ENDERITE_ELYTRA.get()));
+
         tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .add(key(ModItems.ENDERITE_ELYTRA.get()))
                 .add(key(ModItems.ENDERITE_BOW.get()))
                 .add(key(ModItems.OBSIDIAN_SHIELD.get()));
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:dragon_breath",
+    "I": "oresandtools:enderite_ingot",
+    "L": "oresandtools:enderite_leather",
+    "M": "minecraft:phantom_membrane"
+  },
+  "pattern": [
+    "III",
+    "LBL",
+    "MMM"
+  ],
+  "result": {
+    "id": "oresandtools:dragon_wings"
+  }
+}

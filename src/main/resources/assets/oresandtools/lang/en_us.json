@@ -15,6 +15,8 @@
   "item.oresandtools.obsidian_shard" : "Obsidian Shard",
   "item.oresandtools.enderite_dust" : "Enderite Dust",
   "item.oresandtools.enderite_leather" : "Enderite Leather",
+  "item.oresandtools.dragon_wings": "Dragon Wings",
+  "item.oresandtools.enderite_elytra": "Enderite Elytra",
   "item.oresandtools.enderite_ingot" : "Enderite Ingot",
   "item.oresandtools.enderite_upgrade_smithing_template": "Enderite Upgrade",
   "item.oresandtools.enderite_chest_upgrade": "Enderite Chest Upgrade",
@@ -30,10 +32,10 @@
   "entity.oresandtools.emerald_arrow": "Emerald Arrow",
   "item.oresandtools.shulker_backpack" : "Shulker Backpack",
 
-  "item.oresandtools.smithing_template.enderite_upgrade.additions_slot_description": "Add Enderite Ingot",
-  "item.oresandtools.smithing_template.enderite_upgrade.applies_to": "Netherite Equipment",
-  "item.oresandtools.smithing_template.enderite_upgrade.base_slot_description": "Add netherite armor, weapon, or tool",
-  "item.oresandtools.smithing_template.enderite_upgrade.ingredients": "Enderite Ingot",
+  "item.oresandtools.smithing_template.enderite_upgrade.additions_slot_description": "Add Enderite Ingot, or Dragon Wings to an Elytra",
+  "item.oresandtools.smithing_template.enderite_upgrade.applies_to": "Netherite Equipment, Elytra",
+  "item.oresandtools.smithing_template.enderite_upgrade.base_slot_description": "Add netherite armor, weapon, or tool, or an Elytra",
+  "item.oresandtools.smithing_template.enderite_upgrade.ingredients": "Enderite Ingot, Dragon Wings",
 
   "item.oresandtools.wooden_hammer" : "Wooden Hammer",
   "item.oresandtools.copper_hammer" : "Copper Hammer",
@@ -294,6 +296,8 @@
 
   "tooltip.oresandtools.hold_shift": "Hold SHIFT for more info",
   "tooltip.oresandtools.magnet": "Pulls items to you while you hold it. Sneak and use it to switch it off.",
+  "tooltip.oresandtools.dragon_wings": "Upgrades an Elytra into the Enderite Elytra at a smithing table.",
+  "tooltip.oresandtools.enderite_elytra": "Glides like an Elytra and protects. Counts as Enderite armor for the set bonus.",
   "tooltip.oresandtools.tome": "Put it on a lectern to keep experience in it.",
   "tooltip.oresandtools.ender_tome": "Put it on a lectern to keep experience. Only you get it back, from any Ender Tome.",
   "tooltip.oresandtools.stored_experience": "Experience: level %s",

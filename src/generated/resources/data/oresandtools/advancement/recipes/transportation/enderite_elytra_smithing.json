@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dragon_wings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:dragon_wings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:enderite_elytra_smithing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dragon_wings"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:enderite_elytra_smithing"
+    ]
+  }
+}

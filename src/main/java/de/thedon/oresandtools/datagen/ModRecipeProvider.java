@@ -154,6 +154,26 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("VVV")
                 .unlockedBy(getHasMaterials(ModItems.ENDERITE_LEATHER.get()), has(ModTags.Items.ENDERITE_LEATHER_MATERIALS))
                 .save(output);
+        shaped(RecipeCategory.MISC, ModItems.DRAGON_WINGS.get())
+                .define('I', ModItems.ENDERITE_INGOT.get())
+                .define('L', ModItems.ENDERITE_LEATHER.get())
+                .define('B', Items.DRAGON_BREATH)
+                .define('M', Items.PHANTOM_MEMBRANE)
+                .pattern("III")
+                .pattern("LBL")
+                .pattern("MMM")
+                .unlockedBy(getHasName(ModItems.ENDERITE_LEATHER.get()), has(ModItems.ENDERITE_LEATHER.get()))
+                .save(output);
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(Items.ELYTRA),
+                        Ingredient.of(ModItems.DRAGON_WINGS),
+                        RecipeCategory.TRANSPORTATION,
+                        ModItems.ENDERITE_ELYTRA.get()
+                )
+                .unlocks(getHasName(ModItems.DRAGON_WINGS.get()), this.has(ModItems.DRAGON_WINGS.get()))
+                .save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID,
+                        getItemName(ModItems.ENDERITE_ELYTRA.get()) + "_smithing")));
         // Like vanilla arrows, with a shard as the head
         shaped(RecipeCategory.COMBAT, ModItems.OBSIDIAN_ARROW.get(), 4)
                 .define('X', ModItems.OBSIDIAN_SHARD.get())

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "oresandtools:dragon_wings",
+  "base": "minecraft:elytra",
+  "result": {
+    "id": "oresandtools:enderite_elytra"
+  },
+  "template": "oresandtools:enderite_upgrade_smithing_template"
+}

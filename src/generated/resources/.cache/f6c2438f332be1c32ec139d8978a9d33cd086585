@@ -1,4 +1,4 @@
-// 26.3	2026-12-30T23:32:59.113233898	Model Definitions - oresandtools
+// 26.3	2026-12-31T01:17:22.504642457	Model Definitions - oresandtools
 560afe2c48452cc18b97eafd30d27121c1241d4d assets/oresandtools/blockstates/andesite_coal_ore.json
 86ef85215cc9ef7068d50272b0a4f687b24f2391 assets/oresandtools/blockstates/andesite_copper_ore.json
 a612c86bd5a6dbae04139fb67f80d2e18b693a9b assets/oresandtools/blockstates/andesite_diamond_ore.json
@@ -228,6 +228,7 @@ e75a380d323e4c915c3a34f030b37721711178fc assets/oresandtools/items/diorite_obsid
 ee7162380e48610055e82f73bc74ac342e9ffcc6 assets/oresandtools/items/diorite_redstone_ore.json
 e42182be334f9642c400202cc841b6923beb1430 assets/oresandtools/items/diorite_uranium_ore.json
 554124b67fa6e74589e9473bef82bf35e4c732fe assets/oresandtools/items/diorite_xp_ore.json
+ef30038b5012096928fedbfe82c5e3df3d796e2b assets/oresandtools/items/dragon_wings.json
 e212ad10d8db0dd1d14938ec2f2b2afdb0320a67 assets/oresandtools/items/dragons_apple.json
 ac42fea8b282a896c04c78074a5a1e068b140193 assets/oresandtools/items/dripstone_coal_ore.json
 2433c586873e2a8b902710c1626e1f02f95f0c40 assets/oresandtools/items/dripstone_copper_ore.json
@@ -267,6 +268,7 @@ f071b09cd78a7d3cae640dc982bd0e048caeab74 assets/oresandtools/items/enderite_bow.
 ba7be0d42216e5de0669dcb6eab1b5eed53d6333 assets/oresandtools/items/enderite_chest_upgrade.json
 fa5467ebc70007164f4588f38863e98e22f1389e assets/oresandtools/items/enderite_chestplate.json
 06a1e84542cfd61ac265759f0313bc07b47de7fc assets/oresandtools/items/enderite_dust.json
+2cb336416908c42c505e3dcb0ec063def7f9fae8 assets/oresandtools/items/enderite_elytra.json
 845d33be2ab5ea0247111006151a342a01eddb58 assets/oresandtools/items/enderite_hammer.json
 b6ca9365e726b4e5f4eb40a652310abf880a2345 assets/oresandtools/items/enderite_helmet.json
 654429019892476f5c59bd558a5629abb3fe0bb4 assets/oresandtools/items/enderite_hoe.json
@@ -590,6 +592,7 @@ b18fcc2b3a0bb880a3119e2f3c52237e6813c093 assets/oresandtools/models/item/copper_
 5e78056bce748a1f442d4936dd7d8b170bb08715 assets/oresandtools/models/item/diamond_arrow.json
 3b06351688aba465eb47f1dabeff535c63bb902b assets/oresandtools/models/item/diamond_hammer.json
 82887d276bcf67d4f64616daceba50dcf5372a16 assets/oresandtools/models/item/diamond_shard.json
+f78297eeef6127652516fa707bbf7aecb0b0067b assets/oresandtools/models/item/dragon_wings.json
 d0786092e3e72315af7f9fcc2462e7b3663af9b5 assets/oresandtools/models/item/dragons_apple.json
 47d694f5c5ef106f72bb504079d86bfeb85df4d6 assets/oresandtools/models/item/emerald_arrow.json
 7c1169ef28e6eac08ffdcdff256780a4f2b1a703 assets/oresandtools/models/item/emerald_axe.json
@@ -618,6 +621,8 @@ bb739333b4841c4249206e3fbb897b9d2070853f assets/oresandtools/models/item/enderit
 fe082f4455d688dcc5ffa93b370fcad73b127baf assets/oresandtools/models/item/enderite_chest_upgrade.json
 1c2abbff458274d39985c251113bcaed77981b56 assets/oresandtools/models/item/enderite_chestplate.json
 0c8cf7f2efff8859249f3df3dad63e5f3cd3d900 assets/oresandtools/models/item/enderite_dust.json
+2001b1abf86ba2ee9ee86b6c9a69f25c9497e01e assets/oresandtools/models/item/enderite_elytra.json
+d7a78ee57ff16fd7f8cf063a4e8fa0652c5982a1 assets/oresandtools/models/item/enderite_elytra_broken.json
 4b38ce289220e0d142c80a7bab3cb0bb19c35975 assets/oresandtools/models/item/enderite_hammer.json
 ef20b3a2e9487b061c4fc1f61ec07c251a7d692b assets/oresandtools/models/item/enderite_helmet.json
 71e74688d42c2e1081703206ea4eda5187de19a5 assets/oresandtools/models/item/enderite_hoe.json

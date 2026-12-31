@@ -43,6 +43,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE);
                 output.accept(ModItems.ENDERITE_CHEST_UPGRADE);
                 output.accept(ModItems.ENDERITE_LEATHER);
+                output.accept(ModItems.DRAGON_WINGS);
                 output.accept(ModItems.SHULKER_BACKPACK);
                 output.accept(ModItems.MAGNET);
                 output.accept(ModItems.TOME);
@@ -187,6 +188,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.ENDERITE_CHESTPLATE);
                 output.accept(ModItems.ENDERITE_LEGGINGS);
                 output.accept(ModItems.ENDERITE_BOOTS);
+                output.accept(ModItems.ENDERITE_ELYTRA);
                 output.accept(ModItems.STEEL_WOLF_ARMOR);
                 output.accept(ModItems.STEEL_HORSE_ARMOR);
                 output.accept(ModItems.EMERALD_HORSE_ARMOR);

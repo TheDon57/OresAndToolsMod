@@ -38,6 +38,7 @@ public class ModItems {
     public static final DeferredItem<Item> EMERALD_SHARD = ITEMS.registerItem("emerald_shard", Item::new);
     public static final DeferredItem<Item> IMPROVISED_REACTOR = ITEMS.registerItem("improvised_reactor", properties -> new Item(properties.cookingFuel(ModFuels.IMPROVISED_REACTOR_TIME)));
     public static final DeferredItem<Item> ENDERITE_LEATHER = ITEMS.registerItem("enderite_leather", Item::new);
+    public static final DeferredItem<Item> DRAGON_WINGS = ITEMS.registerItem("dragon_wings", properties -> new ModItem(properties.fireResistant().rarity(Rarity.RARE), true));
     public static final DeferredItem<Item> SHULKER_BACKPACK = ITEMS.registerItem("shulker_backpack", properties -> new BackpackItem(properties.fireResistant(), false));
 
     public static final DeferredItem<Item> MAGNET = ITEMS.registerItem("magnet", MagnetItem::new);
@@ -131,6 +132,7 @@ public class ModItems {
     public static final DeferredItem<Item> ENDERITE_CHESTPLATE = ITEMS.registerItem("enderite_chestplate", properties -> new ModArmorItem(ModArmorMaterials.ENDERITE, ArmorType.CHESTPLATE, properties.fireResistant(), true));
     public static final DeferredItem<Item> ENDERITE_LEGGINGS = ITEMS.registerItem("enderite_leggings", properties -> new ModArmorItem(ModArmorMaterials.ENDERITE, ArmorType.LEGGINGS, properties.fireResistant(), true));
     public static final DeferredItem<Item> ENDERITE_BOOTS = ITEMS.registerItem("enderite_boots", properties -> new ModArmorItem(ModArmorMaterials.ENDERITE, ArmorType.BOOTS, properties.fireResistant(), true));
+    public static final DeferredItem<Item> ENDERITE_ELYTRA = ITEMS.registerItem("enderite_elytra", properties -> new ModElytraItem(properties.fireResistant()));
     public static final DeferredItem<Item> URANIUM_HELMET = ITEMS.registerItem("uranium_helmet", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.HELMET, properties, true));
     public static final DeferredItem<Item> URANIUM_CHESTPLATE = ITEMS.registerItem("uranium_chestplate", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.CHESTPLATE, properties, true));
     public static final DeferredItem<Item> URANIUM_LEGGINGS = ITEMS.registerItem("uranium_leggings", properties -> new ModArmorItem(ModArmorMaterials.URANIUM, ArmorType.LEGGINGS, properties, true));

@@ -112,6 +112,9 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.ENDERITE_UPGRADE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ENDERITE_CHEST_UPGRADE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ENDERITE_LEATHER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.DRAGON_WINGS.get(), ModelTemplates.FLAT_ITEM);
+        // With another icon once it is too worn to glide, like vanilla's
+        itemModels.generateElytra(ModItems.ENDERITE_ELYTRA.get());
         itemModels.generateFlatItem(ModItems.DRAGONS_APPLE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SHULKER_BACKPACK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateBooleanDispatch(ModItems.MAGNET.get(), ItemModelUtils.hasComponent(ModDataComponents.MAGNET_OFF.get()),

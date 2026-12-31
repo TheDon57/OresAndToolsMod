@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor, tome, arrow and armor trim textures from vanilla and existing mod textures.
+"""Builds the ore, storage block, nugget/shard, radiation, armor bar, anvil, uranium gear, spear, animal and wolf armor, tome, arrow and armor trim textures and those of the Enderite Elytra from vanilla and existing mod textures.
 
 Run from anywhere after Gradle has downloaded Minecraft:  python3 tools/generate_textures.py
 Needs Pillow. The generated files are committed, so this is only needed when the sources change.
@@ -568,6 +568,140 @@ def magnet(tips):
     return icon
 
 
+# The Enderite Elytra's icon and the Dragon Wings', the left half each: P claw, L and S light and shaded bone,
+# M and m membrane
+ELYTRA_ICON = [
+    "........",
+    "..P.....",
+    "..LL....",
+    ".LSSLL..",
+    ".LMMSSL.",
+    "LSMMMMSL",
+    "LMSMMMmL",
+    "LMSMMMmS",
+    "LMMSMMm.",
+    "LMMSMMM.",
+    ".LMMSMm.",
+    ".mMMMMm.",
+    ".m.mMM..",
+    "....mM..",
+    "....m...",
+    "........",
+]
+WINGS_ICON = [
+    "........",
+    "........",
+    "P.......",
+    "LP......",
+    "LSL.....",
+    "LMSLL...",
+    "LMMSSLL.",
+    "LMMSMSSP",
+    "LMSMMMSL",
+    "LMSMMSML",
+    "mMSMMSMm",
+    "m.mMm.mm",
+    "...m....",
+    "........",
+    "........",
+    "........",
+]
+# Where the worn out Elytra is torn
+TEARS = [(3, 6), (4, 6), (4, 7), (2, 9), (5, 8), (5, 9), (3, 11), (4, 11)]
+# The colours of the Ender Dragon's wings, with the Enderite's purple for the claws
+DRAGON_MEMBRANE = [(15, 15, 15), (14, 14, 14), (15, 15, 15), (11, 11, 11)]
+DRAGON_BONE = [(125, 125, 125), (133, 133, 133), (112, 112, 112), (105, 105, 105), (138, 138, 138)]
+CLAW = [(224, 121, 250), (162, 102, 172)]
+# Lighter and darker than the dragon's bones, which would vanish on the gray of an inventory slot
+WING_ICON_COLORS = {"P": CLAW[0], "L": (190, 190, 196), "S": (82, 82, 90), "M": (15, 15, 15), "m": (44, 34, 50)}
+
+
+def wing_icon(half, tears=()):
+    """An icon from its left half, mirrored for the right one."""
+    icon = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(half):
+        for x, key in enumerate(row):
+            if key == "." or (x, y) in tears:
+                continue
+            icon.putpixel((x, y), WING_ICON_COLORS[key] + (255,))
+            icon.putpixel((15 - x, y), WING_ICON_COLORS[key] + (255,))
+    return icon
+
+
+# The harness holding the wings, the left half of each side of the body: D, M and L from dark to the lightest
+# part of the Enderite Chestplate. Straps over the shoulders meet in a buckle, the plate on the back carries the wings
+HARNESS_FRONT = ["ML..", "ML..", "DML.", ".DML", "..DL", "..ML", "...D", "...M", "...D", "MMML", "DDDM", "...."]
+HARNESS_BACK = ["MMLD", "MLLM", "MLMD", "DMML", "DDML", "..DM", "...L", "...M", "...L", "MMML", "DDDM", "...."]
+
+
+def harness(jar):
+    """The part of the Enderite Elytra on the body, in the humanoid armor layout."""
+    chestplate = mod_texture("entity/equipment/humanoid/enderite")
+    shades = sorted({p for p in chestplate.get_flattened_data() if p[3] == 255}, key=luminance)
+    colors = {key: shades[round(rank * (len(shades) - 1))]
+              for key, rank in {"D": 0.25, "M": 0.6, "L": 0.85}.items()}
+    image = Image.new("RGBA", chestplate.size)
+    # Front and back of the body start at these columns, both 8 wide and 12 high
+    for left, half in [(20, HARNESS_FRONT), (32, HARNESS_BACK)]:
+        for y, row in enumerate(half):
+            for x, key in enumerate(row):
+                if key != ".":
+                    image.putpixel((left + x, 20 + y), colors[key])
+                    image.putpixel((left + 7 - x, 20 + y), colors[key])
+    # The straps go over the shoulders
+    for y in range(16, 20):
+        for x, key in enumerate("ML"):
+            image.putpixel((20 + x, y), colors[key])
+            image.putpixel((27 - x, y), colors[key])
+    # And the belt around the sides
+    for left in [16, 28]:
+        for x in range(4):
+            image.putpixel((left + x, 29), colors["M"])
+            image.putpixel((left + x, 30), colors["D"])
+    return image
+
+
+def pick(colors, x, y):
+    """A colour for a speckled surface, the same on every run."""
+    return colors[(x * 7 + y * 13 + x * y * 3) % len(colors)] + (255,)
+
+
+def dragon_wings():
+    """The texture of the DragonWingsModel: bones, claw and the membranes of arm and tip."""
+    image = Image.new("RGBA", (64, 64))
+
+    def box(u, v, width, height, depth, colors):
+        for x in range(u, u + 2 * (width + depth)):
+            for y in range(v, v + depth + height):
+                if y >= v + depth or u + depth <= x < u + depth + 2 * width:
+                    image.putpixel((x, y), pick(colors, x, y))
+
+    box(0, 0, 2, 11, 2, DRAGON_BONE)
+    box(8, 0, 1, 16, 1, DRAGON_BONE)
+    box(12, 0, 1, 3, 1, CLAW)
+
+    def membrane(u, v, width, length, reach, fingers):
+        # A flat box shows its back face right of the front one. There x counts away from the bone, y along it
+        for y in range(length):
+            for x in range(reach(y)):
+                image.putpixel((u + width + x, v + y), pick(DRAGON_MEMBRANE, x, y))
+        for end_x, end_y in fingers:
+            steps = max(end_x, end_y)
+            for i in range(steps + 1):
+                x, y = round(end_x * i / steps), round(end_y * i / steps)
+                image.putpixel((u + width + x, v + y), pick(DRAGON_BONE[2:4], x, y))
+
+    # The far edge hangs in between the points, like the Ender Dragon's
+    membrane(16, 0, 10, 11, lambda y: 10 - round(3 * math.sin(math.pi * (y + 0.5) / 11)), [])
+
+    def tip_reach(y):
+        return max(1, round(11 - 9 * ((y + 0.5) / 16) ** 1.5 - 3 * abs(math.sin(math.pi * (y + 0.5) / 8))))
+
+    # The finger bones end in the points of the edge
+    membrane(16, 20, 11, 16, tip_reach, [(tip_reach(y) - 1, y) for y in (7, 12)])
+    return image
+
+
 def radiation_icon():
     """The radiation warning symbol as an 18x18 effect icon."""
     size, centre = 18, 9
@@ -636,6 +770,12 @@ def main():
     for path, texture in wolf_armor(jar):
         (TEXTURES / path).parent.mkdir(parents=True, exist_ok=True)
         texture.save(TEXTURES / f"{path}.png")
+    wing_icon(ELYTRA_ICON).save(TEXTURES / "item/enderite_elytra.png")
+    wing_icon(ELYTRA_ICON, TEARS).save(TEXTURES / "item/enderite_elytra_broken.png")
+    wing_icon(WINGS_ICON).save(TEXTURES / "item/dragon_wings.png")
+    (TEXTURES / "entity/equipment/wings").mkdir(parents=True, exist_ok=True)
+    dragon_wings().save(TEXTURES / "entity/equipment/wings/enderite_elytra.png")
+    harness(jar).save(TEXTURES / "entity/equipment/humanoid/enderite_elytra.png")
     magnet({"R": (184, 24, 16), "r": (255, 96, 72)}).save(TEXTURES / "item/magnet.png")
     # Switched off the tips lose their color
     magnet({"R": (74, 58, 58), "r": (104, 88, 88)}).save(TEXTURES / "item/magnet_off.png")
@@ -672,7 +812,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet, the tomes, the arrows and the trim palettes")
+    print(f"Wrote {count + 8} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal and wolf armor, the magnet, the tomes, the arrows, the Enderite Elytra and the trim palettes")
 
 
 if __name__ == "__main__":

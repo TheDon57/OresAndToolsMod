@@ -501,6 +501,7 @@ def draw_recipes():
     single("hardened_diamond", "hardened_diamond_shaped")
     single("enderite_ingot", "enderite_ingot_2")
     single("enderite_leather", "enderite_leather")
+    single("dragon_wings", "dragon_wings")
     single("steel_anvil", "steel_anvil")
     single("enderite_anvil", "enderite_anvil")
     single("obsidian_shards", "obsidian_shard")
@@ -543,6 +544,7 @@ def draw_recipes():
                                                             for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]))
     save_recipe("smithing_uranium", smithing_frames((f"uranium_{piece}_smithing" for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]), MOD))
     save_recipe("smithing_steel_wolf_armor", smithing_frames(["steel_wolf_armor_smithing"], MOD))
+    save_recipe("smithing_enderite_elytra", smithing_frames(["enderite_elytra_smithing"], MOD))
     save_recipe("smithing_netherite_hammer", smithing_frames(["netherite_hammer_smithing"]))
 
 
@@ -560,7 +562,7 @@ def draw_icons():
     for name in ["steel_chunk", "steel_ingot", "hardened_diamond", "molten_ingot", "obsidian_shard", "raw_uranium",
                  "uranium_nugget", "uranium_ingot", "enderite_dust", "enderite_ingot", "enderite_leather",
                  "enderite_upgrade_smithing_template", "diamond_shard", "emerald_shard", "shulker_backpack",
-                 "enderite_chest_upgrade", "enderite_bow", "obsidian_shield", "dragons_apple", "improvised_reactor",
+                 "enderite_chest_upgrade", "enderite_bow", "dragon_wings", "enderite_elytra", "obsidian_shield", "dragons_apple", "improvised_reactor",
                  "steel_wolf_armor", "magnet", "tome", "ender_tome",
                  "obsidian_arrow", "diamond_arrow", "emerald_arrow",
                  *[f"{material}_{piece}" for material in SETS for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]],

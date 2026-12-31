@@ -8,6 +8,7 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 public interface ModEquipmentAssets {
     ResourceKey<EquipmentAsset> STEEL = createId("steel");
     ResourceKey<EquipmentAsset> ENDERITE = createId("enderite");
+    ResourceKey<EquipmentAsset> ENDERITE_ELYTRA = createId("enderite_elytra");
     ResourceKey<EquipmentAsset> H_DIAMOND = createId("hardened_diamond");
     ResourceKey<EquipmentAsset> MOLTEN = createId("molten");
     ResourceKey<EquipmentAsset> EMERALD = createId("emerald");

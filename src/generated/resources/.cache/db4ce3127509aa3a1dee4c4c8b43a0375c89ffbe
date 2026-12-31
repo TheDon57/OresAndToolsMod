@@ -1,4 +1,4 @@
-// 26.3	2026-12-31T00:38:00.939308676	Tags for minecraft:item mod id oresandtools
+// 26.3	2026-12-31T01:17:22.504047723	Tags for minecraft:item mod id oresandtools
 77b464a9b0ba6d8678125a976f413405bbddc309 data/c/tags/item/ores.json
 6441f5e178ac382491ed40af83c73328f2275de8 data/c/tags/item/ores/quartz.json
 57704dbe3c9cb41c0ff41d27be41a740597dcdfa data/minecraft/tags/item/arrows.json
@@ -11,7 +11,8 @@ a89046ac7a9af46b6ce66bd51e805952086eed51 data/minecraft/tags/item/copper_ores.js
 ecc2e28c4d09044a3801844dc55253798ffbaad5 data/minecraft/tags/item/diamond_ores.json
 177a302b550506287e522d3e729df801e884655d data/minecraft/tags/item/emerald_ores.json
 36e2d46defa8b715d6e757c51b8f035f5de6e118 data/minecraft/tags/item/enchantable/bow.json
-be9b089e552885fdd7029ab49db9cb8dee37cc2d data/minecraft/tags/item/enchantable/durability.json
+c7933b0de016538ab6d102ece87993f3cf89bcf1 data/minecraft/tags/item/enchantable/durability.json
+d4a046a5889c5154101050ae7876a25012935d1e data/minecraft/tags/item/enchantable/equippable.json
 6da359d828afda5ce977b3f2af52f49b187f2825 data/minecraft/tags/item/foot_armor.json
 24e6434829fc77132c38a0a34d08475eb883ff7c data/minecraft/tags/item/gold_ores.json
 ead6d575afab48e03c20d1b91df28191c463fc17 data/minecraft/tags/item/head_armor.json
@@ -31,7 +32,7 @@ cfc1e662169128866a8cbab8b3a83c01bb835054 data/minecraft/tags/item/trimmable_armo
 c01dfd73eafb996fa2ad431e3826f659d1318e49 data/oresandtools/tags/item/emerald_armor_set.json
 8c4f379d97e2cd8c7f9297bf4fab7e60083ecb0d data/oresandtools/tags/item/emerald_tool_materials.json
 12f4ba20ac015c82adc377d45f24eb68e3a8aeea data/oresandtools/tags/item/emerald_xp_tools.json
-22a8ac2af5baa129e22c26107f473f4f9d5eed5c data/oresandtools/tags/item/enderite_armor_set.json
+36acbace3aa39694c246e9c24a82f7d7012b2c5c data/oresandtools/tags/item/enderite_armor_set.json
 fb7b0977b75c623ccec257485950cfe5ac5ec32f data/oresandtools/tags/item/enderite_chest_materials.json
 b077321915cf731c7e978ee31296bd70b115753d data/oresandtools/tags/item/enderite_chest_upgrade_materials.json
 47a889342b4e4e1fa7b23ccaaa0983074f0295f5 data/oresandtools/tags/item/enderite_ingot_materials.json

@@ -1,5 +1,8 @@
 package de.thedon.oresandtools;
 
+import de.thedon.oresandtools.render.DragonWingsExtensions;
+import de.thedon.oresandtools.render.DragonWingsModel;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import de.thedon.oresandtools.render.TomeLecternRenderer;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import de.thedon.oresandtools.attachment.ModAttachments;
@@ -124,6 +127,16 @@ public class OresAndToolsMod {
             event.registerEntityRenderer(ModEntities.OBSIDIAN_ARROW.get(), context -> new ShardArrowRenderer(context, "obsidian_arrow"));
             event.registerEntityRenderer(ModEntities.DIAMOND_ARROW.get(), context -> new ShardArrowRenderer(context, "diamond_arrow"));
             event.registerEntityRenderer(ModEntities.EMERALD_ARROW.get(), context -> new ShardArrowRenderer(context, "emerald_arrow"));
+        }
+
+        @SubscribeEvent
+        public static void onRegisterLayerDefinitions(final EntityRenderersEvent.RegisterLayerDefinitions event) {
+            event.registerLayerDefinition(DragonWingsModel.LAYER, DragonWingsModel::createLayer);
+        }
+
+        @SubscribeEvent
+        public static void onRegisterClientExtensions(final RegisterClientExtensionsEvent event) {
+            event.registerItem(new DragonWingsExtensions(), ModItems.ENDERITE_ELYTRA.get());
         }
 
         @SubscribeEvent
