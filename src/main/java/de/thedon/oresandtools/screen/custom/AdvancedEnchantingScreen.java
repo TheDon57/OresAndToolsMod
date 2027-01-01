@@ -6,6 +6,7 @@ import de.thedon.oresandtools.enchanting.AdvancedEnchanting;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.EnchantmentNames;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -18,6 +19,7 @@ import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -30,7 +32,7 @@ import java.util.Optional;
 /**
  * The Advanced Enchanting Table: the item and the material on the left, the enchantments it could take in a list and
  * next to it the levels of the selected one. A click on a level enchants right away, on the level the item already has
- * it removes the enchantment.
+ * it removes the enchantment. Those not discovered yet are only listed in the runes of vanilla's table.
  */
 public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEnchantingMenu> {
     private static final Identifier TEXTURE =
@@ -92,13 +94,27 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
                 AdvancedEnchanting.maxLevel(enchantment));
     }
 
+    // What is on the item is no secret any more
+    private boolean isKnown(Holder<Enchantment> enchantment) {
+        return menu.canPick(minecraft.player, enchantment)
+                || AdvancedEnchanting.levelOn(menu.item(), enchantment) > 0;
+    }
+
+    /* The known ones first. The order of the others must not give their names away */
     private List<Holder<Enchantment>> enchantments() {
         List<Holder<Enchantment>> list = new ArrayList<>(
                 AdvancedEnchanting.enchantmentsFor(menu.item(), minecraft.level.registryAccess()));
-        list.sort(Comparator.<Holder<Enchantment>, AdvancedEnchanting.Tier>comparing(
-                        enchantment -> AdvancedEnchanting.tier(enchantment, nextLevel(enchantment)))
-                .thenComparing(enchantment -> enchantment.value().description().getString()));
+        list.sort(Comparator.<Holder<Enchantment>, Boolean>comparing(enchantment -> !isKnown(enchantment))
+                .thenComparing(enchantment -> AdvancedEnchanting.tier(enchantment, nextLevel(enchantment)))
+                .thenComparing(enchantment -> isKnown(enchantment)
+                        ? enchantment.value().description().getString() : "")
+                .thenComparingLong(AdvancedEnchantingScreen::runeSeed));
         return list;
+    }
+
+    // Each has runes of its own, which stay the same
+    private static long runeSeed(Holder<Enchantment> enchantment) {
+        return enchantment.getRegisteredName().hashCode() * 0x9E3779B97F4A7C15L;
     }
 
     /* Whether the button of this level takes the enchantment off instead of putting it on */
@@ -170,7 +186,7 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
     @Override
     protected void containerTick() {
         List<Holder<Enchantment>> list = enchantments();
-        if (selected != null && !list.contains(selected)) {
+        if (selected != null && (!list.contains(selected) || !isKnown(selected))) {
             selected = null;
         }
         scroll = Math.min(scroll, maxScroll(list));
@@ -185,6 +201,11 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         // How many shelves the table sees
         graphics.fakeItem(new ItemStack(ModBlocks.ENDER_BOOKSHELF.get()), leftPos + 14, topPos + 88);
         centered(graphics, Component.literal(menu.shelves() + "/" + AdvancedEnchanting.MAX_SHELVES), 22, 107, TEXT);
+        // And how many enchantments the world has discovered
+        if (menu.needsDiscovery()) {
+            graphics.fakeItem(new ItemStack(Items.ENCHANTED_BOOK), leftPos + 14, topPos + 120);
+            centered(graphics, Component.literal(menu.discoveredCount() + "/" + menu.enchantmentCount()), 22, 139, TEXT);
+        }
 
         List<Holder<Enchantment>> list = enchantments();
         for (int row = 0; row < ROWS && scroll + row < list.size(); row++) {
@@ -210,6 +231,13 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
     }
 
     private void row(GuiGraphicsExtractor graphics, Holder<Enchantment> enchantment, int y, int mouseX, int mouseY) {
+        if (!isKnown(enchantment)) {
+            EnchantmentNames runes = EnchantmentNames.getInstance();
+            runes.initSeed(runeSeed(enchantment));
+            graphics.textWithWordWrap(font, runes.getRandomName(font, LIST_WIDTH - 4), leftPos + LIST_X + 2,
+                    topPos + y + 2, LIST_WIDTH - 4, TEXT_DIM, false);
+            return;
+        }
         int level = nextLevel(enchantment);
         int color;
         if (AdvancedEnchanting.conflict(menu.item(), enchantment).isPresent()) {
@@ -290,6 +318,10 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
             lines.add(Component.translatable(KEY + "shelves", menu.shelves(), AdvancedEnchanting.MAX_SHELVES));
             return lines;
         }
+        if (menu.needsDiscovery() && isOver(mouseX, mouseY, 7, 118, 31, 30)) {
+            lines.add(Component.translatable(KEY + "discovered", menu.discoveredCount(), menu.enchantmentCount()));
+            return lines;
+        }
         int level = levelAt(mouseX, mouseY);
         if (level > 0) {
             AdvancedEnchanting.Price price = price(selected, level);
@@ -320,6 +352,10 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         }
         // A row only needs a tooltip if it has something to add: why it is grayed out, or the rest of its name
         rowAt(enchantments(), mouseX, mouseY).ifPresent(enchantment -> {
+            if (!isKnown(enchantment)) {
+                lines.add(Component.translatable(KEY + "undiscovered"));
+                return;
+            }
             Optional<Component> problem = problem(enchantment, nextLevel(enchantment));
             Component name = enchantment.value().description();
             int present = AdvancedEnchanting.levelOn(menu.item(), enchantment);
@@ -343,8 +379,10 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         List<Holder<Enchantment>> list = enchantments();
         Optional<Holder<Enchantment>> row = rowAt(list, event.x(), event.y());
         if (row.isPresent()) {
-            selected = row.get();
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            if (isKnown(row.get())) {
+                selected = row.get();
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            }
             return true;
         }
         int level = levelAt(event.x(), event.y());

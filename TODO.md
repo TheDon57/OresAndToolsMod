@@ -42,6 +42,8 @@ Planned features in the suggested order. "Decide" marks what is still open, with
   Breath or upgraded in the smithing table. Taken off with shears. No saddle
 - [x] **Removing enchantments** at the advanced enchanting table, one at a time, for Amethyst Shards. Curses need all
   shelves and cost 15 levels on top
+- [x] **Discovering enchantments**: the advanced enchanting table only offers those which somebody in the world has put
+  into it, the others are listed in runes
 - [ ] **Achievements**: an own tab with a tree through the mod, which shows players what there is to do (uranium and
   radiation, Hardened Diamond, Molten, Enderite, Elytra, enchanting table, tomes, Ender Bucket, potions, dragon pet and its armor)
 - [ ] **Fewer tooltips**: drop those which the achievements cover, as vanilla leaves things to be discovered

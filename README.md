@@ -379,7 +379,7 @@ Anything alive or undead standing on the block, players included, gets [Radiatio
 
 ### Advanced Enchanting Table
 
-The last thing to build: it takes the Dragon Egg, which now floats above it. Instead of three random offers it lists every enchantment the item can carry. Pick one, then the level.
+The last thing to build: it takes the Dragon Egg, which now floats above it. Instead of three random offers it lists every enchantment the item can carry. Pick one you have [discovered](#discovering-enchantments), then the level.
 
 - **One at a time**, also on items which are already enchanted. Enchantments which exclude each other still do. Books work too and become enchanted books.
 - **Every level** up to the usual maximum, and [Infinity II and III](#infinity-ii-and-iii), even if Infinity III is turned off for the anvil.
@@ -396,6 +396,14 @@ The last thing to build: it takes the Dragon Egg, which now floats above it. Ins
 | 15 | Rarest treasure: Soul Speed, Swift Sneak, Infinity III | 34 + 2 per level | Enderite Dust |
 
 The levels are spent, so Sharpness V costs 13, Mending 30 and Soul Speed III 40. Besides them it takes **1 Lapis Lazuli** per enchantment level, or for treasure **4 Enderite Dust** per level.
+
+#### Discovering enchantments
+
+At first the list is written in the runes of vanilla's enchanting table. Putting an item or book with an enchantment into the table discovers it, and the item isn't used up.
+
+- A discovery unlocks the whole enchantment with **all its levels**.
+- Discoveries belong to the **world**, so players collect them together. The table shows how many there are so far.
+- Creative players can pick everything, and it can be [turned off](#configuration) altogether.
 
 #### Removing enchantments
 
@@ -535,6 +543,7 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | `emerald_arrow_xp_multiplier` | 2.0 | How much more experience a mob drops when an Emerald Arrow kills it, 1 turns it off |
 | `emerald_tool_xp_bonus` | 0.25 | Share of extra experience from kills and mining with emerald tools and weapons |
 | `emerald_set_xp_bonus` | 0.25 | Share of extra experience from kills and mining in full Emerald armor |
+| `advanced_enchanting_discovery` | true | The Advanced Enchanting Table only offers [discovered](#discovering-enchantments) enchantments |
 | `disable_anvil_infinity_3` | false | Stops the anvil from making Infinity III, see [Infinity II and III](#infinity-ii-and-iii) |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |
 | `molten_damage_reflect_percentage` | 0.25 | Share of damage the Molten set reflects |

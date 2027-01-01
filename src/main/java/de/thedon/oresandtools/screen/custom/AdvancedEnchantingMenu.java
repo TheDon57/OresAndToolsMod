@@ -1,8 +1,10 @@
 package de.thedon.oresandtools.screen.custom;
 
+import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.custom.AdvancedEnchantingTableBlock;
 import de.thedon.oresandtools.enchanting.AdvancedEnchanting;
+import de.thedon.oresandtools.enchanting.DiscoveredEnchantments;
 import de.thedon.oresandtools.item.ModItems;
 import de.thedon.oresandtools.screen.ModMenuTypes;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
@@ -34,6 +36,7 @@ import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.stream.StreamSupport;
 
 /**
  * The menu of the Advanced Enchanting Table: a slot for the item and one for the material, which is lapis or Enderite
@@ -60,6 +63,11 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
     };
     private final ContainerLevelAccess access;
     private final DataSlot shelves = DataSlot.standalone();
+    // 1 if the config lets everything be picked without being discovered first
+    private final DataSlot unrestricted = DataSlot.standalone();
+    // What the world has discovered, a bit for each enchantment in the order of their ids
+    private final DataSlot[] discovered;
+    private final IdMap<Holder<Enchantment>> enchantments;
 
     public AdvancedEnchantingMenu(int containerId, Inventory inventory, FriendlyByteBuf extraData) {
         this(containerId, inventory, ContainerLevelAccess.NULL);
@@ -72,6 +80,14 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
             @Override
             public int getMaxStackSize() {
                 return 1;
+            }
+
+            // What a player puts in is discovered, not what the table makes of it
+            @Override
+            public void setByPlayer(@NotNull ItemStack stack, @NotNull ItemStack previous) {
+                super.setByPlayer(stack, previous);
+                access.execute((level, pos) -> DiscoveredEnchantments.get(level.getServer()).discover(stack));
+                readDiscovered();
             }
         });
         addSlot(new Slot(container, MATERIAL_SLOT, 14, 57) {
@@ -87,7 +103,55 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         });
         addStandardInventorySlots(inventory, 44, 140);
         addDataSlot(shelves);
+        addDataSlot(unrestricted);
+        enchantments = inventory.player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).asHolderIdMap();
+        discovered = new DataSlot[(enchantments.size() + 15) / 16];
+        for (int i = 0; i < discovered.length; i++) {
+            discovered[i] = addDataSlot(DataSlot.standalone());
+        }
         countShelves();
+        readDiscovered();
+    }
+
+    private void readDiscovered() {
+        access.execute((level, pos) -> {
+            unrestricted.set(Config.advancedEnchantingDiscovery ? 0 : 1);
+            DiscoveredEnchantments data = DiscoveredEnchantments.get(level.getServer());
+            int[] bits = new int[discovered.length];
+            for (Holder<Enchantment> enchantment : enchantments) {
+                if (data.contains(enchantment)) {
+                    int id = enchantments.getId(enchantment);
+                    bits[id / 16] |= 1 << id % 16;
+                }
+            }
+            for (int i = 0; i < bits.length; i++) {
+                // Data slots are sent as shorts
+                discovered[i].set((short) bits[i]);
+            }
+        });
+    }
+
+    /** Whether the table only offers what has been discovered. */
+    public boolean needsDiscovery() {
+        return unrestricted.get() == 0;
+    }
+
+    public boolean isDiscovered(Holder<Enchantment> enchantment) {
+        int id = enchantments.getId(enchantment);
+        return (discovered[id / 16].get() & 1 << id % 16) != 0;
+    }
+
+    public int discoveredCount() {
+        return (int) StreamSupport.stream(enchantments.spliterator(), false).filter(this::isDiscovered).count();
+    }
+
+    public int enchantmentCount() {
+        return enchantments.size();
+    }
+
+    /** Whether the player may pick it. Creative players need no discoveries, as they need nothing else. */
+    public boolean canPick(Player player, Holder<Enchantment> enchantment) {
+        return !needsDiscovery() || player.hasInfiniteMaterials() || isDiscovered(enchantment);
     }
 
     private static boolean isMaterial(ItemStack stack) {
@@ -98,10 +162,11 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         access.execute((level, pos) -> shelves.set(AdvancedEnchantingTableBlock.countShelves(level, pos)));
     }
 
-    // Shelves may be added or broken while the menu is open
+    // Shelves may be added or broken while the menu is open, and other players may discover something
     @Override
     public void broadcastChanges() {
         countShelves();
+        readDiscovered();
         super.broadcastChanges();
     }
 
@@ -143,7 +208,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         if (remove) {
             return remove(player, enchantment, level);
         }
-        if (!AdvancedEnchanting.isOffered(item(), enchantment, level, shelves())) {
+        if (!canPick(player, enchantment) || !AdvancedEnchanting.isOffered(item(), enchantment, level, shelves())) {
             return false;
         }
         AdvancedEnchanting.Price price = AdvancedEnchanting.price(enchantment, level);

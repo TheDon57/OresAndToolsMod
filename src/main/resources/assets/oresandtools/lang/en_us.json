@@ -164,6 +164,8 @@
   "container.oresandtools.advanced_enchanting.on_item" : "On the item",
   "container.oresandtools.advanced_enchanting.remove" : "Remove",
   "container.oresandtools.advanced_enchanting.removes" : "Takes it off the item",
+  "container.oresandtools.advanced_enchanting.undiscovered" : "Not discovered yet",
+  "container.oresandtools.advanced_enchanting.discovered" : "Discovered enchantments: %s of %s",
   "container.oresandtools.advanced_enchanting.levels" : "Costs %s levels",
   "container.oresandtools.advanced_enchanting.material" : "%s x %s",
   "block.oresandtools.ender_bookshelf" : "Ender Bookshelf",
@@ -486,6 +488,8 @@
   "oresandtools.configuration.emerald_set_xp_bonus.tooltip": "Share of extra experience from mobs and blocks when you wear full Emerald armor",
   "oresandtools.configuration.disable_anvil_infinity_3": "Disable Infinity III in the Anvil",
   "oresandtools.configuration.disable_anvil_infinity_3.tooltip": "Stops the anvil from making Infinity III out of two Infinity II. Existing Infinity III keeps working",
+  "oresandtools.configuration.advanced_enchanting_discovery": "Discover Enchantments",
+  "oresandtools.configuration.advanced_enchanting_discovery.tooltip": "Whether the Advanced Enchanting Table only offers enchantments which somebody has put into it, on an item or book",
   "oresandtools.configuration.radiation_aura_range": "Radiation Aura Range",
   "oresandtools.configuration.radiation_aura_range.tooltip": "How far in blocks the full uranium armor irradiates hostile mobs. 0 turns the aura off",
 
