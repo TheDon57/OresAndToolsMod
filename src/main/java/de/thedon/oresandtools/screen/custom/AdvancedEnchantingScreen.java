@@ -56,7 +56,6 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
     private static final int TEXT_DIM = 0xFF75687F;
     private static final int TEXT_CONFLICT = 0xFF9C4A5C;
     private static final int TEXT_CURSE = 0xFFE0707A;
-    private static final int TEXT_HINT = 0xFFA995B8;
     private static final int TEXT_ON_ITEM = 0xFF8FE0C0;
     private static final int TEXT_REMOVE = 0xFFFF8A8A;
 
@@ -188,11 +187,6 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         centered(graphics, Component.literal(menu.shelves() + "/" + AdvancedEnchanting.MAX_SHELVES), 22, 107, TEXT);
 
         List<Holder<Enchantment>> list = enchantments();
-        if (menu.item().isEmpty()) {
-            hint(graphics, "no_item", LIST_X, LIST_WIDTH);
-        } else if (list.isEmpty()) {
-            hint(graphics, "nothing", LIST_X, LIST_WIDTH);
-        }
         for (int row = 0; row < ROWS && scroll + row < list.size(); row++) {
             row(graphics, list.get(scroll + row), LIST_Y + row * ROW_HEIGHT, mouseX, mouseY);
         }
@@ -203,9 +197,6 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
                 topPos + LIST_Y + thumb + THUMB_HEIGHT, maxScroll(list) == 0 ? 0xFF3A2C46 : 0xFFA266AC);
 
         if (selected == null) {
-            if (!list.isEmpty()) {
-                hint(graphics, "pick", LEVEL_X, LEVEL_WIDTH);
-            }
             return;
         }
         int first = firstLevel(selected);
@@ -216,11 +207,6 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
 
     private void centered(GuiGraphicsExtractor graphics, Component text, int x, int y, int color) {
         graphics.text(font, text, leftPos + x - font.width(text) / 2, topPos + y, color, false);
-    }
-
-    private void hint(GuiGraphicsExtractor graphics, String key, int x, int width) {
-        graphics.textWithWordWrap(font, Component.translatable(KEY + key), leftPos + x + 4, topPos + LIST_Y + 4,
-                width - 8, TEXT_HINT, false);
     }
 
     private void row(GuiGraphicsExtractor graphics, Holder<Enchantment> enchantment, int y, int mouseX, int mouseY) {
