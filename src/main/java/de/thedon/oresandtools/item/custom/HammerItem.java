@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item.custom;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,21 +12,13 @@ import net.minecraft.world.phys.HitResult;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HammerItem extends ModItem {
+public class HammerItem extends Item {
     public HammerItem(ToolMaterial material, Properties properties) {
-        this(material, properties, false);
-    }
-
-    public HammerItem(ToolMaterial material, Properties properties, boolean withToolTip) {
-        this(material, 1f, -2.8f, properties, withToolTip);
+        this(material, 1f, -2.8f, properties);
     }
 
     public HammerItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties) {
-        this(material, attackDamage, attackSpeed, properties, false);
-    }
-
-    public HammerItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties, boolean withToolTip) {
-        super(properties.pickaxe(material, attackDamage, attackSpeed), withToolTip);
+        super(properties.pickaxe(material, attackDamage, attackSpeed));
     }
 
     public static List<BlockPos> getBlocksToBeDestroyed(int range, BlockPos initalBlockPos, ServerPlayer player) {

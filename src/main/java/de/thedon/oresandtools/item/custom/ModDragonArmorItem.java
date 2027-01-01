@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item.custom;
 
+import net.minecraft.world.item.Item;
 import de.thedon.oresandtools.entity.ModEntities;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
@@ -10,7 +11,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 
 /** Armor for the grown dragon pet. Like horse armor it never wears out and is taken off with shears. */
-public class ModDragonArmorItem extends ModItem {
+public class ModDragonArmorItem extends Item {
     private final String wornTexture;
 
     /** The worn texture is textures/entity/dragon_pet_armor/[wornTexture].png. */
@@ -23,7 +24,7 @@ public class ModDragonArmorItem extends ModItem {
                         .setCanBeSheared(true)
                         .setShearingSound(SoundEvents.HORSE_ARMOR_UNEQUIP)
                         .build())
-                .stacksTo(1), false);
+                .stacksTo(1));
         this.wornTexture = wornTexture;
     }
 

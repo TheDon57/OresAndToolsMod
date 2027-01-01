@@ -49,7 +49,7 @@ Planned features in the suggested order. "Decide" marks what is still open, with
   land beyond the crater
 - [x] **Achievements**: an own tab with a tree through the mod, which shows players what there is to do (uranium and
   radiation, Hardened Diamond, Molten, Enderite, Elytra, enchanting table, tomes, Ender Bucket, potions, dragon pet and its armor, the nuke)
-- [ ] **Fewer tooltips**: drop those which the achievements cover, as vanilla leaves things to be discovered
+- [x] **Fewer tooltips**: drop those which the achievements cover, as vanilla leaves things to be discovered
   - These stay: the saved experience of a tome, what can't be guessed (switching off the Magnet and auto-smelt), what
     the Dragon Wings upgrade, like a smithing template, and the joke tooltips
 

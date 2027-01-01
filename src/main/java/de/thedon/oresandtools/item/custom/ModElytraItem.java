@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item.custom;
 
+import net.minecraft.world.item.Item;
 import de.thedon.oresandtools.item.equipment.ModEquipmentAssets;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -18,7 +19,7 @@ import net.minecraft.world.item.equipment.Equippable;
  * An Elytra which protects. It glides like vanilla's, but hits wear it down like any armor, so unlike vanilla's it can
  * break in a fight. Gliding alone never breaks it.
  */
-public class ModElytraItem extends ModItem {
+public class ModElytraItem extends Item {
     /** Four times vanilla's. */
     public static final int DURABILITY = 4 * 432;
     /** Makes exactly 20 points with the other three pieces of Enderite armor. */
@@ -37,6 +38,6 @@ public class ModElytraItem extends ModItem {
                 .attributes(ItemAttributeModifiers.builder()
                         .add(Attributes.ARMOR, new AttributeModifier(Identifier.withDefaultNamespace("armor.chestplate"),
                                 ARMOR, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.CHEST)
-                        .build()), true);
+                        .build()));
     }
 }

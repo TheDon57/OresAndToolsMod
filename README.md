@@ -453,7 +453,7 @@ The mod has a tab of its own on the advancement screen, which leads through what
 | &nbsp;&nbsp;&nbsp;&nbsp;└ **Hot to the Touch** | Catch Radiation. Milk helps |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Half-Life in a Bottle** | Brew a Uranium Ingot into an Awkward Potion |
 | &nbsp;&nbsp;&nbsp;&nbsp;└ **Weapons Grade** | Get a uranium tool and share the Radiation |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Walking Reactor** ★ | Wear full uranium armor. Monsters nearby won't like it |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Walking Reactor** ★ | Wear full uranium armor. You are immune, monsters nearby aren't |
 | &nbsp;&nbsp;&nbsp;&nbsp;└ **The Nuclear Option** ★ | Give a Nuke a redstone signal. Don't stay to watch |
 | **Quick Learner** | Get an emerald tool or armor piece and gain more experience |
 | **Sharp Edges** | Get Obsidian Shards |
@@ -469,7 +469,7 @@ The mod has a tab of its own on the advancement screen, which leads through what
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Dressed to Kill** | Give your dragon armor |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Circle of Life** ★ | Serve your dragon an apple, then give it a seat |
 | **Out of This World** | Get an Enderite Ingot |
-| &nbsp;&nbsp;&nbsp;&nbsp;└ **The End of the Line** ★★ | Wear full Enderite armor |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **The End of the Line** ★★ | Wear full Enderite armor. Fire can't touch you then |
 | &nbsp;&nbsp;&nbsp;&nbsp;└ **Bottomless** | Get a bucket which never runs dry |
 | &nbsp;&nbsp;&nbsp;&nbsp;└ **Wingspan** | Get Dragon Wings |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Frequent Flyer** ★ | Give an Elytra the wings, then take off |

@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item.custom;
 
+import net.minecraft.world.item.Item;
 import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.item.ModDataComponents;
@@ -22,11 +23,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /** Pulls nearby items to the player, but only while it is held. */
-public class MagnetItem extends ModItem {
+public class MagnetItem extends Item {
     private static final double PULL_SPEED = 0.35;
 
     public MagnetItem(Properties properties) {
-        super(properties.stacksTo(1), true);
+        super(properties.stacksTo(1));
     }
 
     @Override

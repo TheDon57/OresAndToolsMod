@@ -1,8 +1,9 @@
 package de.thedon.oresandtools.item.custom;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 
-public class ModSpearItem extends ModItem {
+public class ModSpearItem extends Item {
 
     /** Vanilla's spears differ per tier in more than their damage, each set takes the numbers of the closest one. */
     public enum Timing {
@@ -40,10 +41,6 @@ public class ModSpearItem extends ModItem {
     }
 
     public ModSpearItem(ToolMaterial material, Timing timing, Properties properties) {
-        this(material, timing, properties, false);
-    }
-
-    public ModSpearItem(ToolMaterial material, Timing timing, Properties properties, boolean withToolTip) {
-        super(timing.apply(properties, material), withToolTip);
+        super(timing.apply(properties, material));
     }
 }

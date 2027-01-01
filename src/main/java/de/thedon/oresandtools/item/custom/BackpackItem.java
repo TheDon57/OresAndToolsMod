@@ -9,9 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-public class BackpackItem extends ModItem {
-    public BackpackItem(Properties properties, boolean withToolTip) {
-        super(properties.stacksTo(1), withToolTip);
+public class BackpackItem extends Item {
+    public BackpackItem(Properties properties) {
+        super(properties.stacksTo(1));
     }
 
     @Override

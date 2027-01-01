@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.item.custom;
 
+import net.minecraft.world.item.Item;
 import de.thedon.oresandtools.item.ModDataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -7,10 +8,10 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 /** A book which holds experience. It is opened by putting it on a lectern. */
-public class TomeItem extends ModItem {
+public class TomeItem extends Item {
 
     public TomeItem(Properties properties) {
-        super(properties, true);
+        super(properties);
     }
 
     /** The points the player finds in this tome. */
