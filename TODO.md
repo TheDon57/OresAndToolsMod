@@ -55,5 +55,5 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 
 ## Before the next release
 
-- [ ] Raise the version to **3.0.0-26.3**, once the features above are in (still 2.4.0-26.3)
-- [ ] Mention in the release notes that the `hot_dia_*` settings are now `molten_*` and custom values are lost
+- [x] Raise the version to **3.0.0-26.3**
+- [x] Mention in the [release notes](CHANGELOG.md) that the `hot_dia_*` settings are now `molten_*` and the `uranium_damage_*` ones `radiation_*`, and that custom values are lost

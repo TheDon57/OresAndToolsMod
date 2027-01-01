@@ -9,7 +9,7 @@
 | Minecraft | 26.3 |
 | Mod loader | NeoForge (developed against 26.3.0.119) |
 | Java | 25 |
-| Mod version | 2.4.0-26.3 |
+| Mod version | 3.0.0-26.3 |
 | Mod id | `oresandtools` |
 
 ## Contents
