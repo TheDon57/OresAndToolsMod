@@ -519,7 +519,7 @@ def draw_recipes():
         single(name, name)
     single("tome", "tome")
     single("ender_bucket", "ender_bucket")
-    for name in ["advanced_enchanting_table", "ender_bookshelf", "chiseled_ender_bookshelf"]:
+    for name in ["advanced_enchanting_table", "ender_bookshelf", "chiseled_ender_bookshelf", "nuke"]:
         single(name, name)
     single("dragon_egg_back", "dragon_egg_from_advanced_enchanting_table")
     single("ender_tome", "ender_tome")

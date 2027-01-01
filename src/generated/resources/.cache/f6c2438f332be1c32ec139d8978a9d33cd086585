@@ -1,4 +1,4 @@
-// 26.3	2027-01-01T18:32:08.243253941	Model Definitions - oresandtools
+// 26.3	2027-01-01T20:21:56.700770087	Model Definitions - oresandtools
 bb695b82d6829e9dc18d294ced5a67d9d7dac8fa assets/oresandtools/blockstates/advanced_enchanting_table.json
 560afe2c48452cc18b97eafd30d27121c1241d4d assets/oresandtools/blockstates/andesite_coal_ore.json
 86ef85215cc9ef7068d50272b0a4f687b24f2391 assets/oresandtools/blockstates/andesite_copper_ore.json
@@ -123,6 +123,7 @@ bf2b4bb7f8f03d9b6849f9979b5bbff892f75f86 assets/oresandtools/blockstates/netherr
 bbf279fd52417b25f915ad83be7cbb47195b6b32 assets/oresandtools/blockstates/netherrack_redstone_ore.json
 c6744f32ffba3bd05d6e45a8fbdc661fde9a942e assets/oresandtools/blockstates/netherrack_uranium_ore.json
 c720cefd8922fb854139646aba41a4d11bbe118c assets/oresandtools/blockstates/netherrack_xp_ore.json
+ad29b8cc45454205f1c6882ae0f43045f2841207 assets/oresandtools/blockstates/nuke.json
 826359450f8bf0eec81ecc4228e8d03fe96c4121 assets/oresandtools/blockstates/obsidian_ore.json
 88264695b1c6eaa27d25147761531b1d1a677f50 assets/oresandtools/blockstates/quartz_ore.json
 b255ee4667318acdb3e4a936cdc5e5fa5bc09a8f assets/oresandtools/blockstates/raw_uranium_block.json
@@ -369,6 +370,7 @@ e71b1aacd73a2357e8a2d723d21b28701ffadf0c assets/oresandtools/items/netherrack_la
 4537db3cdfe850597dddc6a0339264d48c6847e7 assets/oresandtools/items/netherrack_redstone_ore.json
 c366d028538c3e76ebe7db956a5bec05a9a23015 assets/oresandtools/items/netherrack_uranium_ore.json
 cd175047b83514b599f9435b741ad6e019127756 assets/oresandtools/items/netherrack_xp_ore.json
+c7af89e7dc950a13d38eca0fbbf6106d9140c356 assets/oresandtools/items/nuke.json
 ac0220b3643d38ce8664a27dbbe8e125e59301a2 assets/oresandtools/items/obsidian_arrow.json
 77c35a6350c21bd35b4792e8a2c52f98fb5c6228 assets/oresandtools/items/obsidian_axe.json
 b1f2c4cd2335f58e22ebcc256abeb8db665f5974 assets/oresandtools/items/obsidian_boots.json
@@ -597,6 +599,7 @@ d082e76433d07b32d04e537ab90fc9f032e22b79 assets/oresandtools/models/block/nether
 9d5bbde234301b3aefcf5f1a3e8af22681a81fda assets/oresandtools/models/block/netherrack_redstone_ore.json
 94682f32a2825232246525da87bb9918add22944 assets/oresandtools/models/block/netherrack_uranium_ore.json
 cc3ce48f2dc9f8d6d4932e01bd4f2bd0716a2f06 assets/oresandtools/models/block/netherrack_xp_ore.json
+89f1fc7147c2b139f44e88f1c72b2a793fcb5e44 assets/oresandtools/models/block/nuke.json
 17840cb0e1b6080e96f6fd265a0e2707fe432781 assets/oresandtools/models/block/obsidian_ore.json
 2fb3fd35b2ed3e259d03a64cefb0177db6dfb7fc assets/oresandtools/models/block/quartz_ore.json
 45ff2a2d3f9f78129671d5b705146f714c1f06a1 assets/oresandtools/models/block/raw_uranium_block.json

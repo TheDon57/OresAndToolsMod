@@ -3,6 +3,7 @@ package de.thedon.oresandtools.block;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.custom.EnderiteChestBlock;
 import de.thedon.oresandtools.block.custom.MoltenBlock;
+import de.thedon.oresandtools.block.custom.NukeBlock;
 import de.thedon.oresandtools.block.custom.HatchingDragonEggBlock;
 import de.thedon.oresandtools.block.custom.UraniumBlock;
 import de.thedon.oresandtools.block.custom.XpOreBlock;
@@ -44,6 +45,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> URANIUM_BLOCK = registerBlock("uranium_block", properties -> new UraniumBlock(properties.strength(5f, 6f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_LIGHT_GREEN).sound(SoundType.METAL)));
     public static final DeferredBlock<Block> RAW_URANIUM_BLOCK = registerBlock("raw_uranium_block", properties -> new Block(properties.strength(5f, 6f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_LIGHT_GREEN)));
     public static final DeferredBlock<Block> ENDERITE_BLOCK = registerBlock("enderite_block", properties -> new Block(properties.strength(80f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK)));
+    // Goes by redstone alone, so no explosion may destroy it, and it breaks like TNT
+    public static final DeferredBlock<Block> NUKE = registerBlock("nuke", properties -> new NukeBlock(properties.instabreak().explosionResistance(1200f).mapColor(MapColor.COLOR_GREEN).sound(SoundType.METAL)));
     // Glows like the ingots it is made of, and is as tough and fireproof as netherite
     public static final DeferredBlock<Block> MOLTEN_BLOCK = registerFireproofBlock("molten_block", properties -> new MoltenBlock(properties.strength(50f, 1200f).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> 10).emissiveRendering(state -> true).isValidSpawn((state, level, pos, type) -> type.fireImmune())));
     // No item of its own: it is what becomes of a Dragon Egg set on a Block of Molten

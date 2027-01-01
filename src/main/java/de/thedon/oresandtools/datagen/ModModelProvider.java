@@ -4,6 +4,7 @@ import de.thedon.oresandtools.item.ModDataComponents;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import de.thedon.oresandtools.OresAndToolsMod;
 import de.thedon.oresandtools.block.ModBlocks;
+import net.minecraft.client.data.models.model.TexturedModel;
 import de.thedon.oresandtools.block.ModOres;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -151,6 +152,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.RAW_URANIUM_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.ENDERITE_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.MOLTEN_BLOCK.get());
+        blockModels.createTrivialBlock(ModBlocks.NUKE.get(), TexturedModel.CUBE_BOTTOM_TOP);
         createEnderBookshelf(blockModels, ModBlocks.ENDER_BOOKSHELF.get());
         createHatchingDragonEgg(blockModels, ModBlocks.HATCHING_DRAGON_EGG.get());
         createChiseledBookshelf(blockModels, ModBlocks.CHISELED_ENDER_BOOKSHELF.get());

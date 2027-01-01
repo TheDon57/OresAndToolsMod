@@ -44,8 +44,11 @@ Planned features in the suggested order. "Decide" marks what is still open, with
   shelves and cost 15 levels on top (configurable, as is the price of treasure)
 - [x] **Discovering enchantments**: the advanced enchanting table only offers those which somebody in the world has put
   into it, the others are listed in runes
+- [x] **Nuke**: 8 TNT around a Block of Uranium, ignited by redstone, sets off TNT and other nukes. Ten seconds of warning, a crater of
+  configurable size, nothing drops and the place stays radioactive for a while. It boils water away, takes lava with it and scorches the
+  land beyond the crater
 - [ ] **Achievements**: an own tab with a tree through the mod, which shows players what there is to do (uranium and
-  radiation, Hardened Diamond, Molten, Enderite, Elytra, enchanting table, tomes, Ender Bucket, potions, dragon pet and its armor)
+  radiation, Hardened Diamond, Molten, Enderite, Elytra, enchanting table, tomes, Ender Bucket, potions, dragon pet and its armor, the nuke)
 - [ ] **Fewer tooltips**: drop those which the achievements cover, as vanilla leaves things to be discovered
   - These stay: the saved experience of a tome, what can't be guessed (switching off the Magnet and auto-smelt), what
     the Dragon Wings upgrade, like a smithing template, and the joke tooltips

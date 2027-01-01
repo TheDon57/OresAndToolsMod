@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "oresandtools:block/nuke_bottom",
+    "side": "oresandtools:block/nuke_side",
+    "top": "oresandtools:block/nuke_top"
+  }
+}

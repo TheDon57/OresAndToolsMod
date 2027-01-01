@@ -60,6 +60,7 @@ import de.thedon.oresandtools.screen.custom.AdvancedEnchantingScreen;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import de.thedon.oresandtools.entity.DragonPet;
 import de.thedon.oresandtools.render.DragonPetRenderer;
+import de.thedon.oresandtools.render.PrimedNukeRenderer;
 import de.thedon.oresandtools.render.DragonPetModel;
 import de.thedon.oresandtools.render.DragonPetHatchlingModel;
 
@@ -148,6 +149,7 @@ public class OresAndToolsMod {
             // Replaces vanilla's, to give tomes their own look
             event.registerBlockEntityRenderer(BlockEntityTypes.LECTERN, TomeLecternRenderer::new);
             event.registerEntityRenderer(ModEntities.DRAGON_PET.get(), DragonPetRenderer::new);
+            event.registerEntityRenderer(ModEntities.PRIMED_NUKE.get(), PrimedNukeRenderer::new);
             event.registerEntityRenderer(ModEntities.OBSIDIAN_ARROW.get(), context -> new ShardArrowRenderer(context, "obsidian_arrow"));
             event.registerEntityRenderer(ModEntities.DIAMOND_ARROW.get(), context -> new ShardArrowRenderer(context, "diamond_arrow"));
             event.registerEntityRenderer(ModEntities.EMERALD_ARROW.get(), context -> new ShardArrowRenderer(context, "emerald_arrow"));

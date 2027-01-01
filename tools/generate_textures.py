@@ -821,6 +821,57 @@ def dragon_wings():
     return image
 
 
+# The ribs of the nuke's casing. Mirrored they stay where they are, so that they meet at every edge of the block
+RIBS = (3, 4, 7, 8, 11, 12)
+
+
+def nuke_block():
+    """A dark ribbed casing with warning tape around it, and on top the green glow of the uranium core."""
+    casing, dark, light, black = (62, 68, 60), (44, 48, 44), (96, 104, 92), (22, 22, 20)
+    yellow = (236, 200, 28)
+    green, bright = (96, 200, 16), (170, 255, 80)
+
+    def fill(image, x0, y0, x1, y1, color):
+        for x in range(x0, x1):
+            for y in range(y0, y1):
+                image.putpixel((x, y), color + (255,))
+
+    def plate():
+        """A face whose ribs run in from all four edges."""
+        image = Image.new("RGBA", (16, 16), casing + (255,))
+        for rib in RIBS:
+            for depth in (0, 1):
+                for pos in [(rib, depth), (rib, 15 - depth), (depth, rib), (15 - depth, rib)]:
+                    image.putpixel(pos, light + (255,))
+        return image
+
+    # On the sides the ribs run from top to bottom, under the tape. Its stripes go on around the corners
+    side = Image.new("RGBA", (16, 16), casing + (255,))
+    for rib in RIBS:
+        fill(side, rib, 0, rib + 1, 16, light)
+    fill(side, 0, 4, 16, 12, black)
+    for x in range(16):
+        for y in range(5, 11):
+            if (x + y) % 8 < 4:
+                side.putpixel((x, y), yellow + (255,))
+
+    top = plate()
+    fill(top, 2, 2, 14, 14, black)
+    fill(top, 3, 3, 13, 13, light)
+    fill(top, 4, 4, 12, 12, dark)
+    fill(top, 5, 5, 11, 11, green)
+    fill(top, 7, 7, 9, 9, bright)
+
+    bottom = plate()
+    fill(bottom, 2, 2, 14, 14, black)
+    fill(bottom, 3, 3, 13, 13, dark)
+    for x in [4, 11]:
+        for y in [4, 11]:
+            bottom.putpixel((x, y), light + (255,))
+    fill(bottom, 6, 6, 10, 10, casing)
+    return {"side": side, "top": top, "bottom": bottom}
+
+
 def molten_block(jar):
     """Netherite's block in glowing colors, with the top still liquid and running down the face."""
     base = jar.texture("block/netherite_block")
@@ -1443,6 +1494,8 @@ def main():
     recolor(jar.texture("block/iron_block"), mod_texture("item/uranium_ingot")).save(TEXTURES / "block/uranium_block.png")
     recolor(jar.texture("block/raw_iron_block"), mod_texture("item/raw_uranium")).save(TEXTURES / "block/raw_uranium_block.png")
     molten_block(jar).save(TEXTURES / "block/molten_block.png")
+    for side, texture in nuke_block().items():
+        texture.save(TEXTURES / f"block/nuke_{side}.png")
     ender_bookshelf(jar).save(TEXTURES / "block/ender_bookshelf.png")
     for suffix, texture in chiseled_ender_bookshelf(jar).items():
         texture.save(TEXTURES / f"block/chiseled_ender_bookshelf{suffix}.png")
@@ -1545,7 +1598,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf, dragon and baby armor, the magnet, the Ender Bucket, the tomes, the arrows, the Enderite Elytra, the enchanting screen, the dragon pet with its cracking egg and the trim palettes")
+    print(f"Wrote {count + 19} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf, dragon and baby armor, the magnet, the Ender Bucket, the tomes, the arrows, the Enderite Elytra, the enchanting screen, the dragon pet with its cracking egg and the trim palettes")
 
 
 if __name__ == "__main__":

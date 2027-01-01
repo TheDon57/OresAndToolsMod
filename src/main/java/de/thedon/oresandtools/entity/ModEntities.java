@@ -23,6 +23,16 @@ public final class ModEntities {
                     .fireImmune()
                     .clientTrackingRange(10));
 
+    // The same properties as vanilla's primed TNT
+    public static final DeferredHolder<EntityType<?>, EntityType<PrimedNuke>> PRIMED_NUKE =
+            ENTITY_TYPES.registerEntityType("primed_nuke", PrimedNuke::new, MobCategory.MISC, builder -> builder
+                    .noLootTable()
+                    .fireImmune()
+                    .sized(0.98F, 0.98F)
+                    .eyeHeight(0.15F)
+                    .clientTrackingRange(10)
+                    .updateInterval(10));
+
     private ModEntities() {
     }
 

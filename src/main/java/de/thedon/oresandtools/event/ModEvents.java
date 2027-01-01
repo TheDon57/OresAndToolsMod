@@ -12,6 +12,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import de.thedon.oresandtools.effect.RadiationEffect;
+import de.thedon.oresandtools.nuke.NukeAftermath;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -76,6 +78,14 @@ import de.thedon.oresandtools.screen.custom.ModAnvilMenu;
 public class ModEvents {
     @EventBusSubscriber(modid = OresAndToolsMod.MOD_ID)
     public static class NeoForgeEvents {
+        /* Craters, mushroom clouds and fallout of nukes */
+        @SubscribeEvent
+        public static void onLevelTick(LevelTickEvent.Post event) {
+            if (event.getLevel() instanceof ServerLevel level) {
+                NukeAftermath.get(level).tick(level);
+            }
+        }
+
         private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
         /* The emerald experience bonuses, as shares added to what is dropped anyway */
         private static final String KILL_XP_BONUS = OresAndToolsMod.MOD_ID + ":kill_xp_bonus";

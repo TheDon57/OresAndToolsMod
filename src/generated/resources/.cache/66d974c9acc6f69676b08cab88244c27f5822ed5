@@ -1,4 +1,4 @@
-// 26.3	2027-01-01T19:00:58.81737039	Registries for Ores and Tools reloadable registries
+// 26.3	2027-01-01T20:21:56.689847301	Registries for Ores and Tools reloadable registries
 d78a76d89acfcd9997a4655d6628ecdaeec1b050 data/minecraft/advancement/recipes/building_blocks/crying_obsidian.json
 547d351a2a7fe4659a9577f8c18226220bc83bbd data/minecraft/advancement/recipes/combat/enderite_boots_smithing.json
 88b5644207fe3aaf397901871bf1588d23f2cc1b data/minecraft/advancement/recipes/combat/enderite_chestplate_smithing.json
@@ -441,6 +441,7 @@ dde70bf206e0b95569f77b5c942a38520c56e46f data/oresandtools/advancement/recipes/m
 8b8e201e5cbed99594e1b5c9ad54a33b540e2e55 data/oresandtools/advancement/recipes/misc/uranium_ingot.json
 86c017873b8c6f6cce9c53411255a968de9aa106 data/oresandtools/advancement/recipes/misc/uranium_ingot_from_nuggets.json
 89f817bec721a81d2626c812541020eb387f4ce5 data/oresandtools/advancement/recipes/misc/uranium_nugget.json
+dbb90e14e910a577c736869492180804c3ef5a0b data/oresandtools/advancement/recipes/redstone/nuke.json
 af92b022d29401ca74767f0fa442f63363e06748 data/oresandtools/advancement/recipes/tools/copper_hammer.json
 9ec7e18532d45cc6cd9f3935a4ae6fca8c089adc data/oresandtools/advancement/recipes/tools/diamond_hammer.json
 5f9874f1727e67762a68ac8074a1fa0f2938b43f data/oresandtools/advancement/recipes/tools/emerald_axe.json
@@ -604,6 +605,7 @@ ed9babb50fe50a8a2241d9330d96ec6af6df3db9 data/oresandtools/loot_table/blocks/net
 87de3870c2c7099a414425ad9ce6f051635fa894 data/oresandtools/loot_table/blocks/netherrack_redstone_ore.json
 66e5a316aefd05056e9da776f501a9d18469aa86 data/oresandtools/loot_table/blocks/netherrack_uranium_ore.json
 2f37542a950033349ad19755766ee85a05e7b813 data/oresandtools/loot_table/blocks/netherrack_xp_ore.json
+303b3b76e432a6a755a0bf11443310b49945938f data/oresandtools/loot_table/blocks/nuke.json
 2b2d871338cec9f32608d811c38fcae186f982e6 data/oresandtools/loot_table/blocks/obsidian_ore.json
 4534247e62992be1f0f7a46cab1aab10c0086127 data/oresandtools/loot_table/blocks/quartz_ore.json
 30266f34018ed93f99e8b2b721ca2d14bb52809b data/oresandtools/loot_table/blocks/raw_uranium_block.json
@@ -905,6 +907,7 @@ b05a434ccbc14f3fb9c6f3737dc0d2092aa40215 data/oresandtools/recipe/lapis_lazuli_f
 638e3b0b77769f6ed4a528e225f1864e051387cd data/oresandtools/recipe/molten_ingot.json
 a59c85cdb88fcda1c6f07ee46953e113ac30c519 data/oresandtools/recipe/netherrack_from_blasting_netherrack_xp_ore.json
 0fb5379e26bb754a652ebe15ad23d5aab0ba691b data/oresandtools/recipe/netherrack_from_smelting_netherrack_xp_ore.json
+257f45701793db9e1dc0a1e6cef679c5c5e7e384 data/oresandtools/recipe/nuke.json
 a0989c6abc07ce328a87a96a951e41f320407fb8 data/oresandtools/recipe/obsidian.json
 f04b0ff3750091803a358d551b727f309f6deab0 data/oresandtools/recipe/obsidian_arrow.json
 862dccc0ef666fc2166a38fa3ec2f11f5142f7b6 data/oresandtools/recipe/obsidian_axe.json

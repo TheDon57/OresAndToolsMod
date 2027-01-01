@@ -43,6 +43,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.RAW_URANIUM_BLOCK.get());
         dropSelf(ModBlocks.ENDERITE_BLOCK.get());
         dropSelf(ModBlocks.MOLTEN_BLOCK.get());
+        dropSelf(ModBlocks.NUKE.get());
         // Without the condition for explosions: the egg in it must not get lost
         add(ModBlocks.ADVANCED_ENCHANTING_TABLE.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(LootItem.lootTableItem(block).apply(CopyComponentsFunction

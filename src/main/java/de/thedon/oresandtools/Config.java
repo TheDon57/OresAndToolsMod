@@ -85,6 +85,22 @@ public class Config
             .comment("Experience levels the Advanced Enchanting Table takes to remove a curse")
             .defineInRange("advanced_enchanting_curse_removal_levels", 15, 0, 1000);
 
+    private static final ModConfigSpec.IntValue NUKE_RADIUS = BUILDER
+            .comment("Radius of a nuke's crater in blocks. TNT reaches about 4")
+            .defineInRange("nuke_radius", 24, 8, 48);
+
+    private static final ModConfigSpec.DoubleValue NUKE_SCORCH_MULTIPLIER = BUILDER
+            .comment("How many times as far as its crater a nuke kills what grows. Its blast hits as far, at least half as far again as the crater")
+            .defineInRange("nuke_scorch_multiplier", 2.0, 1.0, 3.0);
+
+    private static final ModConfigSpec.BooleanValue NUKE_BLOCK_DAMAGE = BUILDER
+            .comment("Whether a nuke leaves a crater and scorches the land. Without it, it still hurts and irradiates")
+            .define("nuke_block_damage", true);
+
+    private static final ModConfigSpec.IntValue NUKE_FALLOUT_DURATION = BUILDER
+            .comment("How long the place stays radioactive after a nuke, in ticks. 0 leaves no fallout")
+            .defineInRange("nuke_fallout_duration", 3600, 0, 72000);
+
     private static final ModConfigSpec.BooleanValue DISABLE_SET_BONUSES = BUILDER
             .comment("Disables all armor set bonuses")
             .define("disable_set_bonuses", false);
@@ -143,6 +159,10 @@ public class Config
     public static int advancedEnchantingTreasureLevels;
     public static int advancedEnchantingRarestTreasureLevels;
     public static int advancedEnchantingCurseRemovalLevels;
+    public static int nukeRadius;
+    public static double nukeScorchMultiplier;
+    public static boolean nukeBlockDamage;
+    public static int nukeFalloutDuration;
     /* Indexed by the effect's amplifier, so level 1 comes first */
     public static int[] radiationDamage;
     public static int[] radiationDuration;
@@ -173,6 +193,10 @@ public class Config
         advancedEnchantingTreasureLevels = ADVANCED_ENCHANTING_TREASURE_LEVELS.get();
         advancedEnchantingRarestTreasureLevels = ADVANCED_ENCHANTING_RAREST_TREASURE_LEVELS.get();
         advancedEnchantingCurseRemovalLevels = ADVANCED_ENCHANTING_CURSE_REMOVAL_LEVELS.get();
+        nukeRadius = NUKE_RADIUS.get();
+        nukeScorchMultiplier = NUKE_SCORCH_MULTIPLIER.get();
+        nukeBlockDamage = NUKE_BLOCK_DAMAGE.get();
+        nukeFalloutDuration = NUKE_FALLOUT_DURATION.get();
         radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
         radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
         disableSetBonuses = DISABLE_SET_BONUSES.get();

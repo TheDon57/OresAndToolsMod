@@ -292,6 +292,16 @@ public class ModRecipeProvider extends RecipeProvider {
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.MOLTEN_INGOT.get(),
                 RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOLTEN_BLOCK.get());
 
+        // A core of uranium with TNT all around it
+        shaped(RecipeCategory.REDSTONE, ModBlocks.NUKE.get())
+                .define('T', Blocks.TNT)
+                .define('U', ModBlocks.URANIUM_BLOCK.get())
+                .pattern("TTT")
+                .pattern("TUT")
+                .pattern("TTT")
+                .unlockedBy("has_uranium_block", has(ModBlocks.URANIUM_BLOCK.get()))
+                .save(output);
+
         shaped(RecipeCategory.DECORATIONS, ModBlocks.ADVANCED_ENCHANTING_TABLE.get())
                 .define('E', Items.DRAGON_EGG)
                 .define('M', ModItems.MOLTEN_INGOT.get())

@@ -355,6 +355,7 @@ Besides the ores:
 | <img src="docs/images/icons/enderite_block.png" width="32" alt="Block of Enderite" title="Block of Enderite"> | Block of Enderite | Storage block, can be used for beacons |
 | <img src="docs/images/icons/uranium_block.png" width="32" alt="Block of Uranium" title="Block of Uranium"> | Block of Uranium | Storage block, can be used for beacons. [Irradiates whatever stands on it](#block-of-uranium) |
 | <img src="docs/images/icons/raw_uranium_block.png" width="32" alt="Block of Raw Uranium" title="Block of Raw Uranium"> | Block of Raw Uranium | Storage block for Raw Uranium, harmless |
+| <img src="docs/images/icons/nuke.png" width="32" alt="Nuke" title="Nuke"> | Nuke | Set off by redstone, see [Nuke](#nuke) |
 | <img src="docs/images/icons/molten_block.png" width="32" alt="Block of Molten" title="Block of Molten"> | Block of Molten | Storage block, can be used for beacons. It glows, doesn't burn and is as tough as a Block of Netherite. It burns whatever stands on it like a Magma Block, **sneaking protects** |
 | <img src="docs/images/icons/advanced_enchanting_table.png" width="32" alt="Advanced Enchanting Table" title="Advanced Enchanting Table"> | Advanced Enchanting Table | Pick the enchantment you want, see [Advanced Enchanting Table](#advanced-enchanting-table) |
 | <img src="docs/images/icons/ender_bookshelf.png" width="32" alt="Ender Bookshelf" title="Ender Bookshelf"> | Ender Bookshelf | Widens the choice at the Advanced Enchanting Table. Also counts as a bookshelf for vanilla's table. Drops its 3 Tomes without Silk Touch |
@@ -362,6 +363,8 @@ Besides the ores:
 | <img src="docs/images/icons/enderite_chest.png" width="32" alt="Enderite Chest" title="Enderite Chest"> | Enderite Chest | See [Special gear](#special-gear) |
 | <img src="docs/images/icons/steel_anvil.png" width="32" alt="Steel Anvil" title="Steel Anvil"> | Steel Anvil | Lasts longer than an iron anvil, see [Anvils](#anvils) |
 | <img src="docs/images/icons/enderite_anvil.png" width="32" alt="Enderite Anvil" title="Enderite Anvil"> | Enderite Anvil | Never wears out and takes on more expensive work, see [Anvils](#anvils) |
+
+Everything made of Enderite, the Block of Molten and the Advanced Enchanting Table are as **blast resistant** as obsidian. Creepers and TNT can't harm an Enderite Chest or what is in it, and neither can a [Nuke](#nuke).
 
 ### Anvils
 
@@ -376,6 +379,25 @@ A Steel Anvil has a chipped and a damaged stage like vanilla's, and takes less d
 ### Block of Uranium
 
 Anything alive or undead standing on the block, players included, gets [Radiation](#radiation). **Sneaking protects**, like on a Magma Block. Carrying the block is harmless. It can be used for mob farms: a zombie staying on it dies in about 20 seconds, and the effect stays on mobs which have left the block. As with a Magma Block, mobs killed this way only drop experience if a player hit them shortly before.
+
+### Nuke
+
+<img src="docs/images/icons/nuke.png" width="48" alt="Nuke" align="left">
+
+Eight TNT around a Block of Uranium. It is set off by **redstone**, or by the blast of another Nuke: fire, flint and steel, burning arrows and other explosions do nothing, and a dispenser just drops it. Once ignited it beeps for **10 seconds**, faster towards the end.
+
+| | |
+|---|---|
+| Crater | 24 blocks around and about 14 deep, dug out within seconds. The size can be [configured](#configuration) from 8 to 48 |
+| Survives | Bedrock, obsidian and everything as tough: Ender Chests, anvils, enchanting tables, everything made of Enderite |
+| Lost | Everything else, **without drops**, and what is in chests and other containers goes with it |
+| Scorched land | Up to **twice as far** as the crater everything that grows dies: grass turns to coarse dirt, plants to dry grass and dead bushes, corals die, leaves, crops and snow are gone. Trunks are left standing, and built blocks aren't touched. Walls don't protect plants |
+| Damage | Reaches as far as the scorching and is deadly close by. Beyond the crater walls give cover |
+| Fallout | For 3 minutes everything within the crater's range gets [Radiation](#radiation). The full uranium set protects |
+| Chain reaction | TNT and other Nukes in the crater are set off and follow within about a second |
+| Water and lava | Unlike TNT it isn't held back by water. It **boils water away** and takes lava with it. The sea or a river then floods back into the crater within seconds. Lakes and lava only spill in from their cut sides, as usual |
+
+With the game rule `tntExplodes` turned off it can't be ignited, and the config can keep it from damaging blocks at all.
 
 ### Advanced Enchanting Table
 
@@ -497,6 +519,7 @@ The same shape for planks, cobblestone, copper, iron, gold, diamonds, Steel, Eme
 
 | Result | Ingredients | Recipe<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|
+| **Nuke** | TNT, Block of Uranium | <img src="docs/images/recipes/nuke.png" width="268" alt="Recipe: Nuke"> |
 | **Magnet** | Redstone, Steel Ingots | <img src="docs/images/recipes/magnet.png" width="268" alt="Recipe: Magnet"> |
 | **Dragon Wings** | Enderite Ingots, Enderite Leather, dragon's breath, phantom membranes | <img src="docs/images/recipes/dragon_wings.png" width="268" alt="Recipe: Dragon Wings"> |
 | **Ender Bucket** | Enderite Ingots, ender pearl<br>A filled one on its own empties it (shapeless) | <img src="docs/images/recipes/ender_bucket.png" width="268" alt="Recipe: Ender Bucket"> |
@@ -525,6 +548,10 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | Setting | Default | Description |
 |---|--:|---|
 | `impro_reactor_burn_time` | 204800 | Burn time of the Improvised Reactor in ticks |
+| `nuke_radius` | 24 | Size of the crater of a [Nuke](#nuke) in blocks, from 8 to 48 |
+| `nuke_scorch_multiplier` | 2.0 | How many times as far as the crater a Nuke kills what grows, from 1 to 3 |
+| `nuke_block_damage` | true | Whether a Nuke destroys and scorches blocks |
+| `nuke_fallout_duration` | 3600 | How long the place of a Nuke stays radioactive, in ticks, 0 turns it off |
 | `radiation_damage_interval` | 100 | Ticks between the damage of Radiation, on every level |
 | `radiation_level_1_damage` | 3 | Damage of Radiation I each time (2 = one heart) |
 | `radiation_level_1_duration` | 1200 | How long Radiation I lasts after the last contact, in ticks |

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": "minecraft:tnt",
+    "U": "oresandtools:uranium_block"
+  },
+  "pattern": [
+    "TTT",
+    "TUT",
+    "TTT"
+  ],
+  "result": {
+    "id": "oresandtools:nuke"
+  }
+}
