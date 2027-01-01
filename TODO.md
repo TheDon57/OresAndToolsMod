@@ -33,10 +33,10 @@ Planned features in the suggested order. "Decide" marks what is still open, with
 
 - [x] **Radiation potions**: Awkward Potion and a Uranium Ingot brew Radiation I, Redstone makes it longer (60 s instead
   of 30 s), Glowstone makes it Radiation II. With splash and lingering potions and tipped arrows
-- [ ] **Ender Bucket**: 3 Enderite Ingots in the shape of a bucket with an Ender Pearl between them
-  - Filled once with water or lava, it keeps that fluid and pours any number of source blocks
-  - Using it on a source block of its fluid removes that block
-  - Sneak and use pours once more and leaves it empty; crafting it alone empties it without pouring
+- [x] **Ender Bucket**: 3 Enderite Ingots in the shape of a bucket with an Ender Pearl between them
+  - Filled once with water or lava, it keeps that fluid and pours any number of source blocks, lava also on top of lava
+  - Sneaking, it takes sources away without changing what it holds
+  - Sneak and use on a block pours once more and leaves it empty; crafting it alone empties it without pouring
   - Lava in it is no furnace fuel; no milk
 - [ ] **Achievements**: an own tab with a tree through the mod, which shows players what there is to do (uranium and
   radiation, Hardened Diamond, Molten, Enderite, Elytra, enchanting table, tomes, Ender Bucket, potions, dragon pet)

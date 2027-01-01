@@ -1,4 +1,4 @@
-// 26.3	2027-01-01T17:36:58.459649611	Registries for Ores and Tools reloadable registries
+// 26.3	2027-01-01T17:43:00.995024316	Registries for Ores and Tools reloadable registries
 d78a76d89acfcd9997a4655d6628ecdaeec1b050 data/minecraft/advancement/recipes/building_blocks/crying_obsidian.json
 547d351a2a7fe4659a9577f8c18226220bc83bbd data/minecraft/advancement/recipes/combat/enderite_boots_smithing.json
 88b5644207fe3aaf397901871bf1588d23f2cc1b data/minecraft/advancement/recipes/combat/enderite_chestplate_smithing.json
@@ -436,6 +436,9 @@ b910c73469638653dc9511c2c337736751ae8e8b data/oresandtools/advancement/recipes/t
 c27a4651dffc4fbe9474203173ea48e249bf66c5 data/oresandtools/advancement/recipes/tools/emerald_hoe.json
 6c86891dc4e4f1aea360f2841e854f4d03453227 data/oresandtools/advancement/recipes/tools/emerald_pickaxe.json
 41c02240cce8882760ed3ddb467cf5ee640f4be9 data/oresandtools/advancement/recipes/tools/emerald_shovel.json
+f512c542ac721a4bb3a9022e9b6edb5abb790c8e data/oresandtools/advancement/recipes/tools/ender_bucket.json
+acccc2afae98ae28b70e014e57478cd6640212e9 data/oresandtools/advancement/recipes/tools/ender_bucket_from_lava.json
+4c6999d4370e7c77cdfec924f12b4e5f163f1e95 data/oresandtools/advancement/recipes/tools/ender_bucket_from_water.json
 ea9c74c2c8a3c02ee2ba57dcd9fec6e31a4e7a32 data/oresandtools/advancement/recipes/tools/ender_tome.json
 aca8508923dadf2f116d7dcaf188d38b6bae9e33 data/oresandtools/advancement/recipes/tools/golden_hammer.json
 9a435967c8ed0299493dbbc532fd7193dc4b2378 data/oresandtools/advancement/recipes/tools/hardened_diamond_axe.json
@@ -761,6 +764,9 @@ ef763d596bbbb125b93e5a27b5591ab16ada1ccc data/oresandtools/recipe/emerald_hoe.js
 c47782e382feaad2d5a37aaacdab72848cf47ef4 data/oresandtools/recipe/emerald_spear.json
 7f8bf87331d486683e914ed81f531a5e227c6df3 data/oresandtools/recipe/emerald_sword.json
 bef635df5c2a2368b7ee56a4d4bf012a4eb7410e data/oresandtools/recipe/ender_bookshelf.json
+aae27d080038e7e77e7bef8d038f068c5083ff8b data/oresandtools/recipe/ender_bucket.json
+22206f3a7ed5c4e0444ced114137e18a180cec42 data/oresandtools/recipe/ender_bucket_from_lava.json
+4f45996867666852f2d9b116d98b21b91a76ed8a data/oresandtools/recipe/ender_bucket_from_water.json
 834200c2079d0e7d72054b0721d0f8cb5fa18555 data/oresandtools/recipe/ender_tome.json
 03b4236f1155b363b3eae27403c0528de1f3ad3b data/oresandtools/recipe/enderite_anvil.json
 ce88f1720cb8fc2b289d86fc6f13de75614a3df4 data/oresandtools/recipe/enderite_block.json

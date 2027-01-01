@@ -68,7 +68,9 @@ public final class ModTooltips {
         if (stack.is(ModBlocks.ENDERITE_ANVIL.asItem())) {
             return OresAndToolsMod.MOD_ID + ".enderite_anvil";
         }
-        if (stack.getItem() instanceof ModItem item && item.hasModTooltip() || stack.getItem() instanceof ModArrowItem) {
+        // What sneaking does with an Ender Bucket can't be guessed
+        if (stack.getItem() instanceof ModItem item && item.hasModTooltip() || stack.getItem() instanceof ModArrowItem
+                || stack.getItem() instanceof EnderBucketItem) {
             return stack.getItem().getDescriptionId().substring("item.".length());
         }
         return null;

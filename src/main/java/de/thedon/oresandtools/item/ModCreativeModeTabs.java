@@ -50,6 +50,9 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.DRAGON_WINGS);
                 output.accept(ModItems.SHULKER_BACKPACK);
                 output.accept(ModItems.MAGNET);
+                output.accept(ModItems.ENDER_BUCKET);
+                output.accept(ModItems.ENDER_WATER_BUCKET);
+                output.accept(ModItems.ENDER_LAVA_BUCKET);
                 output.accept(ModItems.TOME);
                 output.accept(ModItems.ENDER_TOME);
                 output.accept(ModItems.DRAGONS_APPLE);

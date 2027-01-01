@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -46,6 +47,11 @@ public class ModItems {
     public static final DeferredItem<Item> SHULKER_BACKPACK = ITEMS.registerItem("shulker_backpack", properties -> new BackpackItem(properties.fireResistant(), false));
 
     public static final DeferredItem<Item> MAGNET = ITEMS.registerItem("magnet", MagnetItem::new);
+
+    /* ENDER BUCKETS */
+    public static final DeferredItem<Item> ENDER_BUCKET = ITEMS.registerItem("ender_bucket", properties -> new EnderBucketItem(Fluids.EMPTY, properties.stacksTo(1).fireResistant()));
+    public static final DeferredItem<Item> ENDER_WATER_BUCKET = ITEMS.registerItem("ender_water_bucket", properties -> new EnderBucketItem(Fluids.WATER, properties.stacksTo(1).fireResistant()));
+    public static final DeferredItem<Item> ENDER_LAVA_BUCKET = ITEMS.registerItem("ender_lava_bucket", properties -> new EnderBucketItem(Fluids.LAVA, properties.stacksTo(1).fireResistant()));
 
     /* TOMES */
     public static final DeferredItem<Item> TOME = ITEMS.registerItem("tome", TomeItem::new);

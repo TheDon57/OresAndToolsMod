@@ -1,4 +1,4 @@
-// 26.3	2026-12-31T16:08:49.747229321	Model Definitions - oresandtools
+// 26.3	2027-01-01T17:43:01.002652464	Model Definitions - oresandtools
 bb695b82d6829e9dc18d294ced5a67d9d7dac8fa assets/oresandtools/blockstates/advanced_enchanting_table.json
 560afe2c48452cc18b97eafd30d27121c1241d4d assets/oresandtools/blockstates/andesite_coal_ore.json
 86ef85215cc9ef7068d50272b0a4f687b24f2391 assets/oresandtools/blockstates/andesite_copper_ore.json
@@ -268,7 +268,10 @@ e8ba1dd5ac2c9fab11398c50974b475570592546 assets/oresandtools/items/emerald_shove
 bbec6f309b7adc1c1464d5dc825dcba8d6104c23 assets/oresandtools/items/emerald_spear.json
 1ce75199fee1bfce6f272a58e96c01e3273419ae assets/oresandtools/items/emerald_sword.json
 8bb4340cbc02726cde2d5122aee1ba21302f2c31 assets/oresandtools/items/ender_bookshelf.json
+d7c22522d4f894f492b3a2b4f6ceeb7dcc00f74f assets/oresandtools/items/ender_bucket.json
+dbc92d765e7d7c75fc4d821d1e226c4879ac6f2f assets/oresandtools/items/ender_lava_bucket.json
 07ccb8a3df20c10f8ecc12bb147816fc84d7ec18 assets/oresandtools/items/ender_tome.json
+cd8413d85fce234123e72985c8f883e43bc9b892 assets/oresandtools/items/ender_water_bucket.json
 35c6694f64170676facce7c2ce2fba6dfdc198b2 assets/oresandtools/items/enderite_anvil.json
 7f7693da4e992bc1963d15bcce721ead793f30b8 assets/oresandtools/items/enderite_axe.json
 3e9e0681e9ca7e286e987e8f111119ce54ef6dd2 assets/oresandtools/items/enderite_block.json
@@ -643,7 +646,10 @@ f7f1d05eeeb056400c39268ba1d4ad254886f56c assets/oresandtools/models/item/emerald
 9f69e62ee5b237eb892547292dce8819976fdbc3 assets/oresandtools/models/item/emerald_spear.json
 3a09767e68b6daf37409abf4cc1614201f72621a assets/oresandtools/models/item/emerald_spear_in_hand.json
 99601a2593150752f87552ad9ff156b1a6a79cc6 assets/oresandtools/models/item/emerald_sword.json
+d1ff00ccb3df20b59895c98918aee8deca6b8a2f assets/oresandtools/models/item/ender_bucket.json
+ea5fb0d7c49f9ccec4453ca8d9e61b93c8bfe71d assets/oresandtools/models/item/ender_lava_bucket.json
 f48266feb7a62043561ce26b4134d9839d2f952f assets/oresandtools/models/item/ender_tome.json
+ae974070bff27c0266b7c7b7f22809c4af8770e7 assets/oresandtools/models/item/ender_water_bucket.json
 90199b3175717635582fd34383ed9e87926df636 assets/oresandtools/models/item/enderite_axe.json
 a36a25f3fbc1467954902da844b626eaef8f79ae assets/oresandtools/models/item/enderite_boots.json
 0cdc4698f9826dce028e8163c3a1dcdd315e915e assets/oresandtools/models/item/enderite_bow.json

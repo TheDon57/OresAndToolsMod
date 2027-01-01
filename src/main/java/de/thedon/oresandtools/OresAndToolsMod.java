@@ -16,6 +16,7 @@ import de.thedon.oresandtools.render.ShardArrowRenderer;
 import de.thedon.oresandtools.entity.ModEntities;
 import net.minecraft.world.level.block.DispenserBlock;
 import de.thedon.oresandtools.effect.ModEffects;
+import de.thedon.oresandtools.item.inventory.EnderBucketBehaviors;
 import de.thedon.oresandtools.effect.ModPotions;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.item.custom.ModTooltips;
@@ -93,6 +94,7 @@ public class OresAndToolsMod {
         ModMenuTypes.register(modEventBus);
         ModRecipes.register(modEventBus);
 
+        modEventBus.addListener(EnderBucketBehaviors::registerCauldronInteractions);
         modEventBus.addListener(this::addCreative);
         // The file name of the former COMMON type, so existing settings are kept
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC, "oresandtools-common.toml");
@@ -100,6 +102,7 @@ public class OresAndToolsMod {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            EnderBucketBehaviors.registerDispenserBehaviors();
             DispenserBlock.registerProjectileBehavior(ModItems.OBSIDIAN_ARROW.get());
             DispenserBlock.registerProjectileBehavior(ModItems.DIAMOND_ARROW.get());
             DispenserBlock.registerProjectileBehavior(ModItems.EMERALD_ARROW.get());

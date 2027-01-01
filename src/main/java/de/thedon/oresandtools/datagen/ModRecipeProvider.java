@@ -221,6 +221,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(Items.BOOK), has(Items.EMERALD))
                 .save(output);
 
+        shaped(RecipeCategory.TOOLS, ModItems.ENDER_BUCKET.get())
+                .define('I', ModItems.ENDERITE_INGOT.get())
+                .define('P', Items.ENDER_PEARL)
+                .pattern("IPI")
+                .pattern(" I ")
+                .unlockedBy(getHasMaterials(ModItems.ENDER_BUCKET.get()), has(ModItems.ENDERITE_INGOT.get()))
+                .save(output);
+        emptyingRecipe(ModItems.ENDER_WATER_BUCKET.get(), "water");
+        emptyingRecipe(ModItems.ENDER_LAVA_BUCKET.get(), "lava");
         shaped(RecipeCategory.TOOLS, ModItems.ENDER_TOME.get())
                 .define('T', EmptyTomeIngredient.INSTANCE.toVanilla())
                 .define('L', ModItems.ENDERITE_LEATHER.get())
@@ -757,6 +766,15 @@ public class ModRecipeProvider extends RecipeProvider {
     
     protected static String getHasName(TagKey<?> tagKey) {
         return "has_" + tagKey.location().getPath();
+    }
+
+    /* Crafted alone, a filled Ender Bucket is empty again without pouring anything */
+    private void emptyingRecipe(Item filled, String fluid) {
+        shapeless(RecipeCategory.TOOLS, ModItems.ENDER_BUCKET.get())
+                .requires(filled)
+                .unlockedBy(getHasMaterials(filled), has(filled))
+                .save(output, ResourceKey.create(Registries.RECIPE,
+                        Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "ender_bucket_from_" + fluid)));
     }
 
     private void brewingRecipes() {

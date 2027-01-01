@@ -584,6 +584,29 @@ def lectern_book(jar, cover, metal, binding, emblem, paper=None):
     return image
 
 
+# The Ender Bucket: brightness of vanilla's iron -> Enderite, and the Ender Pearl on its front
+ENDERITE_BUCKET = [(54, (25, 14, 27)), (100, (52, 29, 56)), (170, (92, 52, 98)), (215, (124, 72, 133)),
+                   (255, (190, 130, 200))]
+BUCKET_PEARL = {(7, 8): (44, 150, 128), (8, 8): (44, 150, 128),
+                (6, 9): (44, 150, 128), (7, 9): (176, 250, 232), (8, 9): (72, 202, 172), (9, 9): (28, 112, 98),
+                (6, 10): (44, 150, 128), (7, 10): (72, 202, 172), (8, 10): (44, 150, 128), (9, 10): (12, 72, 64),
+                (7, 11): (28, 112, 98), (8, 11): (12, 72, 64)}
+
+
+def ender_bucket(jar, content):
+    """Vanilla's bucket, empty or filled, with its iron turned to Enderite and a pearl set into it."""
+    image = jar.texture(f"item/{content}bucket")
+    metal = ramp(image, ENDERITE_BUCKET)
+    for y in range(16):
+        for x in range(16):
+            pixel = image.getpixel((x, y))
+            if pixel[3] and is_gray(pixel):
+                image.putpixel((x, y), metal.getpixel((x, y)))
+    for pos, color in BUCKET_PEARL.items():
+        image.putpixel(pos, (*color, 255))
+    return image
+
+
 def magnet(tips):
     """The magnet's icon with the given colors of the tips, R and r."""
     colors = MAGNET_STEEL | tips
@@ -1214,6 +1237,9 @@ def main():
          [(16, 52, 130), (38, 86, 190), (116, 160, 240)]).save(TEXTURES / "item/tome.png")
     tome(jar, [(6, 12, 14), (13, 26, 30), (21, 40, 45), (28, 52, 58), (34, 63, 69), (46, 82, 88)],
          [(20, 110, 84), (52, 180, 130), (190, 255, 210)]).save(TEXTURES / "item/ender_tome.png")
+    ender_bucket(jar, "").save(TEXTURES / "item/ender_bucket.png")
+    for content in ["water", "lava"]:
+        ender_bucket(jar, f"{content}_").save(TEXTURES / f"item/ender_{content}_bucket.png")
     (TEXTURES / "gui").mkdir(exist_ok=True)
     tome_gui(jar, (20, 98, 44), (44, 92, 196), (206, 164, 62)).save(TEXTURES / "gui/tome.png")
     tome_gui(jar, (34, 62, 70), (40, 160, 118), (104, 196, 160)).save(TEXTURES / "gui/ender_tome.png")
@@ -1242,7 +1268,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the tomes, the arrows, the Enderite Elytra, the enchanting screen, the dragon pet with its cracking egg and the trim palettes")
+    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the Ender Bucket, the tomes, the arrows, the Enderite Elytra, the enchanting screen, the dragon pet with its cracking egg and the trim palettes")
 
 
 if __name__ == "__main__":

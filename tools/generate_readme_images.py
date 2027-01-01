@@ -518,6 +518,7 @@ def draw_recipes():
                  "dragons_apple", "improvised_reactor", "magnet"]:
         single(name, name)
     single("tome", "tome")
+    single("ender_bucket", "ender_bucket")
     for name in ["advanced_enchanting_table", "ender_bookshelf", "chiseled_ender_bookshelf"]:
         single(name, name)
     single("dragon_egg_back", "dragon_egg_from_advanced_enchanting_table")
@@ -569,6 +570,7 @@ def draw_icons():
                  "enderite_upgrade_smithing_template", "diamond_shard", "emerald_shard", "shulker_backpack",
                  "enderite_chest_upgrade", "enderite_bow", "dragon_wings", "enderite_elytra", "obsidian_shield", "dragons_apple", "improvised_reactor",
                  "steel_wolf_armor", "magnet", "tome", "ender_tome",
+                 "ender_bucket", "ender_water_bucket", "ender_lava_bucket",
                  "obsidian_arrow", "diamond_arrow", "emerald_arrow",
                  *[f"{material}_{piece}" for material in SETS for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]],
                  *[f"{material}_hammer" for material in [*HAMMERS, "netherite"]]]:

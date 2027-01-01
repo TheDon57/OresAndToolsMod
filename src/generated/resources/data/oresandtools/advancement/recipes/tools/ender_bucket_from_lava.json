@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ender_lava_bucket_materials": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:ender_lava_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "oresandtools:ender_bucket_from_lava"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ender_lava_bucket_materials"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oresandtools:ender_bucket_from_lava"
+    ]
+  }
+}
