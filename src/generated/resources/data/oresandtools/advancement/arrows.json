@@ -1,0 +1,60 @@
+{
+  "parent": "oresandtools:obsidian_shard",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "direct_entity": {
+              "minecraft:entity_type": "oresandtools:obsidian_arrow"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:player_hurt_entity"
+    },
+    "criterion_1": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "direct_entity": {
+              "minecraft:entity_type": "oresandtools:diamond_arrow"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:player_hurt_entity"
+    },
+    "criterion_2": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "direct_entity": {
+              "minecraft:entity_type": "oresandtools:emerald_arrow"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:player_hurt_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.arrows.description"
+    },
+    "icon": {
+      "id": "oresandtools:obsidian_arrow"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.arrows.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0",
+      "criterion_1",
+      "criterion_2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

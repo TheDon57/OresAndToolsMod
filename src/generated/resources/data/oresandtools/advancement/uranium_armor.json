@@ -1,0 +1,48 @@
+{
+  "parent": "oresandtools:uranium_tool",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "chest": {
+                "items": "oresandtools:uranium_chestplate"
+              },
+              "feet": {
+                "items": "oresandtools:uranium_boots"
+              },
+              "head": {
+                "items": "oresandtools:uranium_helmet"
+              },
+              "legs": {
+                "items": "oresandtools:uranium_leggings"
+              }
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.uranium_armor.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "oresandtools:uranium_chestplate"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.uranium_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

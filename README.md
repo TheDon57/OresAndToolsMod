@@ -23,6 +23,7 @@
 - [Special gear](#special-gear)
 - [Dragon Pet](#dragon-pet)
 - [Blocks](#blocks)
+- [Advancements](#advancements)
 - [Recipes](#recipes)
 - [Configuration](#configuration)
 - [Building from source](#building-from-source)
@@ -438,6 +439,48 @@ The table also takes a single enchantment off an item or an enchanted book: pick
 | Curses, which vanilla can't remove at all (needs all 15 shelves) | 32 | 15 |
 
 The table drops whatever breaks it, explosions, the Wither and the Ender Dragon don't destroy it, and the item survives lava and explosions. Craft it on its own to **get the Dragon Egg back**; everything else in it is lost. A [Dragon Pet](#dragon-pet) can lay new eggs.
+
+## Advancements
+
+The mod has a tab of its own on the advancement screen, which leads through what there is to do. As in vanilla, it only shows what is up to two steps ahead. An indented one follows the one above it. ★ marks the harder goals, ★★ the challenges, which also reward 100 experience.
+
+| Advancement | How to get it |
+|---|---|
+| **Stronger Than Iron** | Get a Steel Ingot |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Opposites Attract** | Hold a Magnet and let the drops come to you |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Stop! Hammer Time** | Get a hammer and mine nine blocks at once |
+| **Yellowcake** | Find Raw Uranium. Careful what you make of it |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Hot to the Touch** | Catch Radiation. Milk helps |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Half-Life in a Bottle** | Brew a Uranium Ingot into an Awkward Potion |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Weapons Grade** | Get a uranium tool and share the Radiation |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Walking Reactor** ★ | Wear full uranium armor. Monsters nearby won't like it |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **The Nuclear Option** ★ | Give a Nuke a redstone signal. Don't stay to watch |
+| **Quick Learner** | Get an emerald tool or armor piece and gain more experience |
+| **Sharp Edges** | Get Obsidian Shards |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Something Extra in the Quiver** | Hit with an Obsidian, Diamond or Emerald Arrow |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Behind a Black Wall** | Get an Obsidian Shield. It even stops magic |
+| **Pressure Makes Diamonds** | Get a Hardened Diamond |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Harder Than Hard** ★ | Wear full Hardened Diamond armor |
+| **The Floor Is Lava** | Netherite likes it hot. Really hot. |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Forged in Fire** ★ | Wear full Molten armor. Whoever hits you burns |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Incubation Period** | A Dragon Egg just needs a warm place to lie on |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **They Grow Up So Fast** | Your dragon grows up. Chorus Fruit speeds it up |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Bad Breath** | Hold a bottle up to your dragon |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Dressed to Kill** | Give your dragon armor |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Circle of Life** ★ | Serve your dragon an apple, then give it a seat |
+| **Out of This World** | Get an Enderite Ingot |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **The End of the Line** ★★ | Wear full Enderite armor |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Bottomless** | Get a bucket which never runs dry |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Wingspan** | Get Dragon Wings |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Frequent Flyer** ★ | Give an Elytra the wings, then take off |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Forbidden Knowledge** ★ | Give a Dragon Egg a table to float over |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Shelf Awareness** | Use the table with 15 Ender Bookshelves around it |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Lost in Translation** | Put something enchanted into the table to learn from it |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Walking Encyclopedia** ★★ | Discover every enchantment there is |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Second Thoughts** | Pay with Amethyst Shards to take an enchantment off |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ **Curse Breaker** ★ | Remove a curse, which takes all the bookshelves |
+| **Saving for Later** | Put a Tome on a lectern and store experience in it |
+| &nbsp;&nbsp;&nbsp;&nbsp;└ **Cloud Storage** | Store experience in an Ender Tome, out of death's reach |
 
 ## Recipes
 

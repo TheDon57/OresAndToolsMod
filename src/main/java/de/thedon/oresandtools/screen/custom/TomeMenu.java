@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.screen.custom;
 
+import de.thedon.oresandtools.advancement.Milestone;
+import de.thedon.oresandtools.item.custom.EnderTomeItem;
 import de.thedon.oresandtools.item.custom.TomeItem;
 import de.thedon.oresandtools.screen.ModMenuTypes;
 import de.thedon.oresandtools.util.ExperiencePoints;
@@ -111,6 +113,9 @@ public class TomeMenu extends AbstractContainerMenu {
 
         ExperiencePoints.set(serverPlayer, owned - moved);
         tome.setStored(serverPlayer, stack, stored + moved);
+        if (moved > 0) {
+            (tome instanceof EnderTomeItem ? Milestone.ENDER_TOME_STORED : Milestone.TOME_STORED).reachedBy(player);
+        }
         lectern.setChanged();
         player.level().playSound(null, lectern.getBlockPos(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS,
                 0.3F, moved > 0 ? 0.7F : 1.1F);

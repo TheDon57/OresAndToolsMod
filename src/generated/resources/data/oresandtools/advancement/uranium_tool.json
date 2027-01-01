@@ -1,0 +1,40 @@
+{
+  "parent": "oresandtools:raw_uranium",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "oresandtools:uranium_shovel",
+              "oresandtools:uranium_pickaxe",
+              "oresandtools:uranium_axe",
+              "oresandtools:uranium_hoe",
+              "oresandtools:uranium_hammer",
+              "oresandtools:uranium_sword",
+              "oresandtools:uranium_spear"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.uranium_tool.description"
+    },
+    "icon": {
+      "id": "oresandtools:uranium_sword"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.uranium_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

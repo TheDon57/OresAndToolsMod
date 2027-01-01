@@ -1,0 +1,29 @@
+{
+  "parent": "oresandtools:dragon_grown",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "dragon_laid_egg"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.dragon_egg_laid.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "oresandtools:dragons_apple"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.dragon_egg_laid.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

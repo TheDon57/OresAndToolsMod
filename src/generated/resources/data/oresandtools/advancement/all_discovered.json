@@ -1,0 +1,32 @@
+{
+  "parent": "oresandtools:discovery",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "all_enchantments_discovered"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.all_discovered.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:written_book"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.all_discovered.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "oresandtools:root",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:obsidian_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.obsidian_shard.description"
+    },
+    "icon": {
+      "id": "oresandtools:obsidian_shard"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.obsidian_shard.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

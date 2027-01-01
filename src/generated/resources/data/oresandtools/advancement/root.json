@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:block/tuff",
+    "description": {
+      "translate": "advancements.oresandtools.root.description"
+    },
+    "icon": {
+      "id": "oresandtools:enderite_ore"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.oresandtools.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "joined"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

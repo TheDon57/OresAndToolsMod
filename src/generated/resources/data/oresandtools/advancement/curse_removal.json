@@ -1,0 +1,29 @@
+{
+  "parent": "oresandtools:removal",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "curse_removed"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.curse_removal.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:grindstone"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.curse_removal.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

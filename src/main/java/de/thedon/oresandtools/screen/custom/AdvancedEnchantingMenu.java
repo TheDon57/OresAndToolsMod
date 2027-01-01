@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.screen.custom;
 
+import de.thedon.oresandtools.advancement.Milestone;
 import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.custom.AdvancedEnchantingTableBlock;
@@ -28,6 +29,7 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
@@ -62,6 +64,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         }
     };
     private final ContainerLevelAccess access;
+    private final Player player;
     private final DataSlot shelves = DataSlot.standalone();
     // 1 if the config lets everything be picked without being discovered first
     private final DataSlot unrestricted = DataSlot.standalone();
@@ -90,7 +93,11 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
             @Override
             public void setByPlayer(@NotNull ItemStack stack, @NotNull ItemStack previous) {
                 super.setByPlayer(stack, previous);
-                access.execute((level, pos) -> DiscoveredEnchantments.get(level.getServer()).discover(stack));
+                access.execute((level, pos) -> {
+                    if (DiscoveredEnchantments.get(level.getServer()).discover(stack)) {
+                        Milestone.ENCHANTMENT_DISCOVERED.reachedBy(inventory.player);
+                    }
+                });
                 readDiscovered();
             }
         });
@@ -119,6 +126,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         countShelves();
         readDiscovered();
         readPrices();
+        this.player = inventory.player;
     }
 
     private void readPrices() {
@@ -193,6 +201,10 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         readDiscovered();
         readPrices();
         super.broadcastChanges();
+        // Others may have completed the collection, which counts for whoever uses it
+        if (discoveredCount() == enchantmentCount()) {
+            Milestone.ALL_ENCHANTMENTS_DISCOVERED.reachedBy(player);
+        }
     }
 
     public int shelves() {
@@ -250,6 +262,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
             CommonHooks.onPlayerEnchantItem(player, result, List.of(new EnchantmentInstance(enchantment, level)));
 
             player.awardStat(Stats.ENCHANT_ITEM);
+            reachShelfMilestone(player);
             if (player instanceof ServerPlayer serverPlayer) {
                 CriteriaTriggers.ENCHANTED_ITEM.trigger(serverPlayer, result, price.levels());
             }
@@ -280,11 +293,22 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
             }
             pay(player, result, price);
             container.setItem(ITEM_SLOT, result);
+            reachShelfMilestone(player);
+            Milestone.ENCHANTMENT_REMOVED.reachedBy(player);
+            if (enchantment.is(EnchantmentTags.CURSE)) {
+                Milestone.CURSE_REMOVED.reachedBy(player);
+            }
             world.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1.0F,
                     world.getRandom().nextFloat() * 0.1F + 0.9F);
             broadcastChanges();
         });
         return true;
+    }
+
+    private void reachShelfMilestone(Player player) {
+        if (shelves() >= AdvancedEnchanting.MAX_SHELVES) {
+            Milestone.ALL_SHELVES_USED.reachedBy(player);
+        }
     }
 
     private void pay(Player player, ItemStack result, AdvancedEnchanting.Price price) {

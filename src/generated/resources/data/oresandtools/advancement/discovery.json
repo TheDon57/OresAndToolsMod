@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:advanced_enchanting_table",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "enchantment_discovered"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.discovery.description"
+    },
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.discovery.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

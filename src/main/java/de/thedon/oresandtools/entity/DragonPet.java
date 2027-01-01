@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.entity;
 
+import de.thedon.oresandtools.advancement.Milestone;
 import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.item.ModDataComponents;
 import de.thedon.oresandtools.item.ModItems;
@@ -86,6 +87,8 @@ public class DragonPet extends TamableAnimal {
     private int eggTime = NO_EGG;
     // Ticks until it can fill the next bottle
     private int breathCooldown;
+    // Remembered, as the owner may be away when it happens
+    private boolean laidEgg;
 
     public DragonPet(EntityType<? extends DragonPet> type, Level level) {
         super(type, level);
@@ -203,11 +206,29 @@ public class DragonPet extends TamableAnimal {
             if (eggTime != NO_EGG) {
                 tickEgg(level);
             }
+            // Looked at every second, as it hatches and grows up whether the owner is there or not
+            if (tickCount % 20 == 0 && isTame() && getOwner() instanceof ServerPlayer owner) {
+                reachMilestones(owner);
+            }
         }
         // Its wings slow down a fall. Not while it flies, or it could hardly get down to a low opening
         Vec3 movement = getDeltaMovement();
         if (!onGround() && !isNoGravity() && movement.y < 0) {
             setDeltaMovement(movement.multiply(1, 0.6, 1));
+        }
+    }
+
+    // For the owner's advancements
+    private void reachMilestones(ServerPlayer owner) {
+        Milestone.DRAGON_HATCHED.reachedBy(owner);
+        if (!isBaby()) {
+            Milestone.DRAGON_GROWN.reachedBy(owner);
+        }
+        if (isWearingBodyArmor()) {
+            Milestone.DRAGON_ARMORED.reachedBy(owner);
+        }
+        if (laidEgg) {
+            Milestone.DRAGON_LAID_EGG.reachedBy(owner);
         }
     }
 
@@ -322,6 +343,7 @@ public class DragonPet extends TamableAnimal {
         breathCooldown = Config.dragonPetBreathCooldown;
         playSound(SoundEvents.BOTTLE_FILL_DRAGONBREATH, 1, 1);
         player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.DRAGON_BREATH)));
+        Milestone.DRAGON_BREATH.reachedBy(player);
     }
 
     // Particles like the Dragon Egg's show that it carries one, more of them that it is ready
@@ -345,6 +367,7 @@ public class DragonPet extends TamableAnimal {
                 owner.sendSystemMessage(Component.translatable("message.oresandtools.dragon_pet.laid_egg", getDisplayName()));
             }
             eggTime = NO_EGG;
+            laidEgg = true;
         }
     }
 
@@ -353,6 +376,7 @@ public class DragonPet extends TamableAnimal {
         super.addAdditionalSaveData(output);
         output.putInt("EggTime", eggTime);
         output.putInt("BreathCooldown", breathCooldown);
+        output.putBoolean("LaidEgg", laidEgg);
     }
 
     @Override
@@ -360,6 +384,7 @@ public class DragonPet extends TamableAnimal {
         super.readAdditionalSaveData(input);
         eggTime = input.getIntOr("EggTime", NO_EGG);
         breathCooldown = input.getIntOr("BreathCooldown", 0);
+        laidEgg = input.getBooleanOr("LaidEgg", false);
     }
 
     // It hatches from an egg, it isn't bred

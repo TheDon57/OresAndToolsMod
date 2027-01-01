@@ -1,0 +1,30 @@
+{
+  "parent": "oresandtools:raw_uranium",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "effects": {
+          "oresandtools:radiation": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.radiation.description"
+    },
+    "icon": {
+      "id": "oresandtools:uranium_ingot"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.radiation.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

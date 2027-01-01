@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:advanced_enchanting_table",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "enchantment_removed"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.removal.description"
+    },
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.removal.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

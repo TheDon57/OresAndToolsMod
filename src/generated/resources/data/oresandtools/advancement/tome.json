@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:root",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "tome_stored"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.tome.description"
+    },
+    "icon": {
+      "id": "oresandtools:tome"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.tome.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

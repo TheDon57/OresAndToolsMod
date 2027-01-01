@@ -9,6 +9,7 @@ import de.thedon.oresandtools.worldgen.VanillaOreOverrides;
 import de.thedon.oresandtools.worldgen.ModPlacedFeatures;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -38,5 +39,6 @@ public class ModDatapackProvider {
             .add(Registries.CONTEXT_INT_PROVIDER, ModFuels::bootstrap)
             .add(Registries.LOOT_TABLE, new LootTableProvider(Set.of(),
                     List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK))))
-            .add(ModRecipeProvider.create());
+            .add(ModRecipeProvider.create())
+            .add(Registries.ADVANCEMENT, new AdvancementProvider(List.of(ModAdvancements::new)));
 }

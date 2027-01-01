@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:dragon_grown",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "dragon_armored"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.dragon_armor.description"
+    },
+    "icon": {
+      "id": "oresandtools:diamond_dragon_armor"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.dragon_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

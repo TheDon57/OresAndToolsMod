@@ -1,0 +1,48 @@
+{
+  "parent": "oresandtools:hardened_diamond",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "chest": {
+                "items": "oresandtools:hardened_diamond_chestplate"
+              },
+              "feet": {
+                "items": "oresandtools:hardened_diamond_boots"
+              },
+              "head": {
+                "items": "oresandtools:hardened_diamond_helmet"
+              },
+              "legs": {
+                "items": "oresandtools:hardened_diamond_leggings"
+              }
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.hardened_diamond_armor.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "oresandtools:hardened_diamond_chestplate"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.hardened_diamond_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

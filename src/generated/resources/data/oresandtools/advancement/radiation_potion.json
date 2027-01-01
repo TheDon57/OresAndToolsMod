@@ -1,0 +1,53 @@
+{
+  "parent": "oresandtools:radiation",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "potion": {
+          "potions": "oresandtools:radiation"
+        }
+      },
+      "trigger": "minecraft:brewed_potion"
+    },
+    "criterion_1": {
+      "conditions": {
+        "potion": {
+          "potions": "oresandtools:long_radiation"
+        }
+      },
+      "trigger": "minecraft:brewed_potion"
+    },
+    "criterion_2": {
+      "conditions": {
+        "potion": {
+          "potions": "oresandtools:strong_radiation"
+        }
+      },
+      "trigger": "minecraft:brewed_potion"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.radiation_potion.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "oresandtools:radiation"
+        }
+      },
+      "id": "minecraft:potion"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.radiation_potion.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0",
+      "criterion_1",
+      "criterion_2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

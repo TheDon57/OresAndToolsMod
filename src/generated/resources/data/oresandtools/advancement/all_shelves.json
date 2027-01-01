@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:advanced_enchanting_table",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "all_shelves_used"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.all_shelves.description"
+    },
+    "icon": {
+      "id": "oresandtools:ender_bookshelf"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.all_shelves.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

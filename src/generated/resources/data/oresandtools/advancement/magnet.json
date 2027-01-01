@@ -1,0 +1,32 @@
+{
+  "parent": "oresandtools:steel_ingot",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:magnet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.magnet.description"
+    },
+    "icon": {
+      "id": "oresandtools:magnet"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.magnet.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

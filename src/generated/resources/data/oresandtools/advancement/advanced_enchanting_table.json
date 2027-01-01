@@ -1,0 +1,33 @@
+{
+  "parent": "oresandtools:enderite_ingot",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:advanced_enchanting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.advanced_enchanting_table.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "oresandtools:advanced_enchanting_table"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.advanced_enchanting_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

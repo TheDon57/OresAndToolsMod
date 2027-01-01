@@ -1,5 +1,6 @@
 package de.thedon.oresandtools;
 
+import de.thedon.oresandtools.advancement.ModTriggers;
 import net.minecraft.world.item.CreativeModeTabs;
 import de.thedon.oresandtools.render.DragonWingsExtensions;
 import de.thedon.oresandtools.render.DragonWingsModel;
@@ -81,6 +82,7 @@ public class OresAndToolsMod {
         ModEffects.register(modEventBus);
         ModPotions.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModTriggers.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent event) ->
                 event.put(ModEntities.DRAGON_PET.get(), DragonPet.createAttributes().build()));
         ModAttachments.register(modEventBus);

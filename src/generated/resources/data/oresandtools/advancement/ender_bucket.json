@@ -1,0 +1,36 @@
+{
+  "parent": "oresandtools:enderite_ingot",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "oresandtools:ender_bucket",
+              "oresandtools:ender_water_bucket",
+              "oresandtools:ender_lava_bucket"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.ender_bucket.description"
+    },
+    "icon": {
+      "id": "oresandtools:ender_bucket"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.ender_bucket.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

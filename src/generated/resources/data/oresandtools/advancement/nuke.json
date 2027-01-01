@@ -1,0 +1,29 @@
+{
+  "parent": "oresandtools:raw_uranium",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "nuke_ignited"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.nuke.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "oresandtools:nuke"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.nuke.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

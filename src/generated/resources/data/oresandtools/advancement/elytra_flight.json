@@ -1,0 +1,42 @@
+{
+  "parent": "oresandtools:dragon_wings",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "chest": {
+                "items": "oresandtools:enderite_elytra"
+              }
+            },
+            "minecraft:flags": {
+              "is_fall_flying": true
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.elytra_flight.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "oresandtools:enderite_elytra"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.elytra_flight.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

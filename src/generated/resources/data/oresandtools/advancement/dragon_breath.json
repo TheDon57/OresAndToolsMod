@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:dragon_grown",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "dragon_breath"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.dragon_breath.description"
+    },
+    "icon": {
+      "id": "minecraft:dragon_breath"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.dragon_breath.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:dragon_hatched",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "dragon_grown"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.dragon_grown.description"
+    },
+    "icon": {
+      "id": "oresandtools:dragon_pet_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.dragon_grown.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

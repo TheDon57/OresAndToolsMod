@@ -1,0 +1,47 @@
+{
+  "parent": "oresandtools:steel_ingot",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "oresandtools:wooden_hammer",
+              "oresandtools:copper_hammer",
+              "oresandtools:stone_hammer",
+              "oresandtools:golden_hammer",
+              "oresandtools:iron_hammer",
+              "oresandtools:diamond_hammer",
+              "oresandtools:netherite_hammer",
+              "oresandtools:steel_hammer",
+              "oresandtools:emerald_hammer",
+              "oresandtools:molten_hammer",
+              "oresandtools:hardened_diamond_hammer",
+              "oresandtools:obsidian_hammer",
+              "oresandtools:enderite_hammer",
+              "oresandtools:uranium_hammer"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.hammer.description"
+    },
+    "icon": {
+      "id": "oresandtools:steel_hammer"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.hammer.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

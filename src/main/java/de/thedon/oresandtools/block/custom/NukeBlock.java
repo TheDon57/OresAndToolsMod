@@ -1,5 +1,6 @@
 package de.thedon.oresandtools.block.custom;
 
+import de.thedon.oresandtools.advancement.Milestone;
 import de.thedon.oresandtools.entity.PrimedNuke;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +20,9 @@ import org.jetbrains.annotations.Nullable;
  * other explosions ignite as well.
  */
 public class NukeBlock extends Block {
+    // How close a player has to be for the advancement
+    private static final int WITNESS_RANGE = 64;
+
     public NukeBlock(Properties properties) {
         super(properties);
     }
@@ -44,6 +48,10 @@ public class NukeBlock extends Block {
             return;
         }
         prime(server, pos, PrimedNuke.FUSE);
+        // Redstone doesn't tell who set it off, so it counts for everybody close by
+        server.players().stream()
+                .filter(player -> player.blockPosition().closerThan(pos, WITNESS_RANGE))
+                .forEach(Milestone.NUKE_IGNITED::reachedBy);
     }
 
     /** Turns the block into the ignited nuke, which goes off after the fuse. */

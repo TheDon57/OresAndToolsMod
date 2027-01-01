@@ -1,0 +1,48 @@
+{
+  "parent": "oresandtools:molten_ingot",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "chest": {
+                "items": "oresandtools:molten_chestplate"
+              },
+              "feet": {
+                "items": "oresandtools:molten_boots"
+              },
+              "head": {
+                "items": "oresandtools:molten_helmet"
+              },
+              "legs": {
+                "items": "oresandtools:molten_leggings"
+              }
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.molten_armor.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "oresandtools:molten_chestplate"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.molten_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

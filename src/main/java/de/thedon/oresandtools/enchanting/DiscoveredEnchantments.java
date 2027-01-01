@@ -43,14 +43,15 @@ public class DiscoveredEnchantments extends SavedData {
         return enchantment.unwrapKey().map(key -> discovered.contains(key.identifier())).orElse(false);
     }
 
-    /** Takes note of everything on the item or stored in the book. */
-    public void discover(ItemStack stack) {
+    /** Takes note of everything on the item or stored in the book. Returns whether any of it was new. */
+    public boolean discover(ItemStack stack) {
+        boolean found = false;
         for (Holder<Enchantment> enchantment : EnchantmentHelper.getEnchantmentsForCrafting(stack).keySet()) {
-            enchantment.unwrapKey().ifPresent(key -> {
-                if (discovered.add(key.identifier())) {
-                    setDirty();
-                }
-            });
+            if (enchantment.unwrapKey().map(key -> discovered.add(key.identifier())).orElse(false)) {
+                found = true;
+                setDirty();
+            }
         }
+        return found;
     }
 }

@@ -1,0 +1,28 @@
+{
+  "parent": "oresandtools:molten_ingot",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "milestone": "dragon_hatched"
+      },
+      "trigger": "oresandtools:milestone"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.dragon_hatched.description"
+    },
+    "icon": {
+      "id": "minecraft:dragon_egg"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.dragon_hatched.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

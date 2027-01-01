@@ -1,0 +1,54 @@
+{
+  "parent": "oresandtools:enderite_ingot",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "chest": {
+                "items": [
+                  "oresandtools:enderite_chestplate",
+                  "oresandtools:enderite_elytra"
+                ]
+              },
+              "feet": {
+                "items": "oresandtools:enderite_boots"
+              },
+              "head": {
+                "items": "oresandtools:enderite_helmet"
+              },
+              "legs": {
+                "items": "oresandtools:enderite_leggings"
+              }
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.enderite_armor.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "oresandtools:enderite_chestplate"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.enderite_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

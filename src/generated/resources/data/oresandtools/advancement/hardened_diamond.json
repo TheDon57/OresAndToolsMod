@@ -1,0 +1,32 @@
+{
+  "parent": "oresandtools:root",
+  "criteria": {
+    "criterion_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "oresandtools:hardened_diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oresandtools.hardened_diamond.description"
+    },
+    "icon": {
+      "id": "oresandtools:hardened_diamond"
+    },
+    "title": {
+      "translate": "advancements.oresandtools.hardened_diamond.title"
+    }
+  },
+  "requirements": [
+    [
+      "criterion_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
