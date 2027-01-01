@@ -392,10 +392,10 @@ The last thing to build: it takes the Dragon Egg, which now floats above it. Ins
 | 8 | Rare: Fortune, Looting, ... | 10 + 2 per level | Lapis Lazuli |
 | 12 | Very rare: Silk Touch, Infinity, Infinity II, ... | 16 + 2 per level | Lapis Lazuli |
 | 15 | Curses | 5 | Lapis Lazuli |
-| 15 | Treasure: Mending, Frost Walker, Wind Burst | 15 | Enderite Dust |
-| 15 | Rarest treasure: Soul Speed, Swift Sneak, Infinity III | 15 | Enderite Dust |
+| 15 | Treasure: Mending, Frost Walker, Wind Burst | 20 | Enderite Dust |
+| 15 | Rarest treasure: Soul Speed, Swift Sneak, Infinity III | 30 | Enderite Dust |
 
-The levels are spent, so Sharpness V costs 13 and Mending 15. Treasure costs the same for each of its levels, and that price can be [configured](#configuration). Besides them it takes **1 Lapis Lazuli** per enchantment level, or for treasure **4 Enderite Dust** per level.
+The levels are spent, so Sharpness V costs 13, Mending 20 and Soul Speed III 30. Treasure costs the same for each of its levels, and both treasure prices can be [configured](#configuration). Besides them it takes **1 Lapis Lazuli** per enchantment level, or for treasure **4 Enderite Dust** per level.
 
 #### Discovering enchantments
 
@@ -544,7 +544,8 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | `emerald_tool_xp_bonus` | 0.25 | Share of extra experience from kills and mining with emerald tools and weapons |
 | `emerald_set_xp_bonus` | 0.25 | Share of extra experience from kills and mining in full Emerald armor |
 | `advanced_enchanting_discovery` | true | The Advanced Enchanting Table only offers [discovered](#discovering-enchantments) enchantments |
-| `advanced_enchanting_treasure_levels` | 15 | Levels the Advanced Enchanting Table takes for each level of a treasure enchantment |
+| `advanced_enchanting_treasure_levels` | 20 | Levels the Advanced Enchanting Table takes for each level of a treasure enchantment |
+| `advanced_enchanting_rarest_treasure_levels` | 30 | The same for Soul Speed, Swift Sneak and Infinity III |
 | `advanced_enchanting_curse_removal_levels` | 15 | Levels it takes to remove a curse |
 | `disable_anvil_infinity_3` | false | Stops the anvil from making Infinity III, see [Infinity II and III](#infinity-ii-and-iii) |
 | `disable_set_bonuses` | false | Turns off the armor set bonuses |

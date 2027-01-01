@@ -81,9 +81,11 @@ public final class AdvancedEnchanting {
         return weight >= 10 ? Tier.COMMON : weight >= 5 ? Tier.UNCOMMON : weight >= 2 ? Tier.RARE : Tier.VERY_RARE;
     }
 
-    public static Price price(Holder<Enchantment> enchantment, int level, int treasureLevels) {
+    public static Price price(Holder<Enchantment> enchantment, int level, int treasureLevels,
+                              int rarestTreasureLevels) {
         Tier tier = tier(enchantment, level);
-        return tier.isTreasure() ? new Price(treasureLevels, ModItems.ENDERITE_DUST.get(), 4 * level)
+        return tier.isTreasure() ? new Price(tier == Tier.TREASURE ? treasureLevels : rarestTreasureLevels,
+                ModItems.ENDERITE_DUST.get(), 4 * level)
                 : new Price(tier.baseLevels + 2 * level, Items.LAPIS_LAZULI, level);
     }
 

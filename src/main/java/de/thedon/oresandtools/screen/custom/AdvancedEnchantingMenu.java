@@ -67,6 +67,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
     private final DataSlot unrestricted = DataSlot.standalone();
     // The prices of the server's config, which the screen has to show
     private final DataSlot treasureLevels = DataSlot.standalone();
+    private final DataSlot rarestTreasureLevels = DataSlot.standalone();
     private final DataSlot curseRemovalLevels = DataSlot.standalone();
     // What the world has discovered, a bit for each enchantment in the order of their ids
     private final DataSlot[] discovered;
@@ -108,6 +109,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         addDataSlot(shelves);
         addDataSlot(unrestricted);
         addDataSlot(treasureLevels);
+        addDataSlot(rarestTreasureLevels);
         addDataSlot(curseRemovalLevels);
         enchantments = inventory.player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).asHolderIdMap();
         discovered = new DataSlot[(enchantments.size() + 15) / 16];
@@ -122,12 +124,13 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
     private void readPrices() {
         access.execute((level, pos) -> {
             treasureLevels.set(Config.advancedEnchantingTreasureLevels);
+            rarestTreasureLevels.set(Config.advancedEnchantingRarestTreasureLevels);
             curseRemovalLevels.set(Config.advancedEnchantingCurseRemovalLevels);
         });
     }
 
     public AdvancedEnchanting.Price price(Holder<Enchantment> enchantment, int level) {
-        return AdvancedEnchanting.price(enchantment, level, treasureLevels.get());
+        return AdvancedEnchanting.price(enchantment, level, treasureLevels.get(), rarestTreasureLevels.get());
     }
 
     public AdvancedEnchanting.Price removalPrice(Holder<Enchantment> enchantment, int level) {

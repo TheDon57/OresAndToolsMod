@@ -492,6 +492,8 @@
   "oresandtools.configuration.advanced_enchanting_discovery.tooltip": "Whether the Advanced Enchanting Table only offers enchantments which somebody has put into it, on an item or book",
   "oresandtools.configuration.advanced_enchanting_treasure_levels": "Treasure Enchantment Levels",
   "oresandtools.configuration.advanced_enchanting_treasure_levels.tooltip": "Experience levels the Advanced Enchanting Table takes for each level of a treasure enchantment",
+  "oresandtools.configuration.advanced_enchanting_rarest_treasure_levels": "Rarest Treasure Levels",
+  "oresandtools.configuration.advanced_enchanting_rarest_treasure_levels.tooltip": "The same for the rarest treasure: Soul Speed, Swift Sneak and Infinity III",
   "oresandtools.configuration.advanced_enchanting_curse_removal_levels": "Curse Removal Levels",
   "oresandtools.configuration.advanced_enchanting_curse_removal_levels.tooltip": "Experience levels the Advanced Enchanting Table takes to remove a curse",
   "oresandtools.configuration.radiation_aura_range": "Radiation Aura Range",

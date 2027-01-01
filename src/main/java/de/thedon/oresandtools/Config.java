@@ -75,7 +75,11 @@ public class Config
 
     private static final ModConfigSpec.IntValue ADVANCED_ENCHANTING_TREASURE_LEVELS = BUILDER
             .comment("Experience levels the Advanced Enchanting Table takes for each level of a treasure enchantment")
-            .defineInRange("advanced_enchanting_treasure_levels", 15, 0, 1000);
+            .defineInRange("advanced_enchanting_treasure_levels", 20, 0, 1000);
+
+    private static final ModConfigSpec.IntValue ADVANCED_ENCHANTING_RAREST_TREASURE_LEVELS = BUILDER
+            .comment("The same for the rarest treasure: Soul Speed, Swift Sneak and Infinity III")
+            .defineInRange("advanced_enchanting_rarest_treasure_levels", 30, 0, 1000);
 
     private static final ModConfigSpec.IntValue ADVANCED_ENCHANTING_CURSE_REMOVAL_LEVELS = BUILDER
             .comment("Experience levels the Advanced Enchanting Table takes to remove a curse")
@@ -137,6 +141,7 @@ public class Config
     public static boolean disableAnvilInfinity3;
     public static boolean advancedEnchantingDiscovery;
     public static int advancedEnchantingTreasureLevels;
+    public static int advancedEnchantingRarestTreasureLevels;
     public static int advancedEnchantingCurseRemovalLevels;
     /* Indexed by the effect's amplifier, so level 1 comes first */
     public static int[] radiationDamage;
@@ -166,6 +171,7 @@ public class Config
         disableAnvilInfinity3 = DISABLE_ANVIL_INFINITY_3.get();
         advancedEnchantingDiscovery = ADVANCED_ENCHANTING_DISCOVERY.get();
         advancedEnchantingTreasureLevels = ADVANCED_ENCHANTING_TREASURE_LEVELS.get();
+        advancedEnchantingRarestTreasureLevels = ADVANCED_ENCHANTING_RAREST_TREASURE_LEVELS.get();
         advancedEnchantingCurseRemovalLevels = ADVANCED_ENCHANTING_CURSE_REMOVAL_LEVELS.get();
         radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
         radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
