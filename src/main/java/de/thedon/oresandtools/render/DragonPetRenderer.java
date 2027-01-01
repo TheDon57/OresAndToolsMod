@@ -78,6 +78,7 @@ public class DragonPetRenderer
     public void extractRenderState(@NotNull DragonPet dragon, @NotNull DragonPetRenderState state, float partialTick) {
         super.extractRenderState(dragon, state, partialTick);
         state.sitting = dragon.isInSittingPose();
+        state.bite = dragon.getSwingAnimation(partialTick);
         // The client only hears late whether a mob which hasn't moved yet is on the ground, so look below it as well
         state.flying = !dragon.onGround() && !dragon.isInWater() && !dragon.isPassenger()
                 && dragon.level().noCollision(dragon, dragon.getBoundingBox().move(0, -0.1, 0));

@@ -45,6 +45,14 @@ public class Config
             .comment("Ticks a dragon hatchling needs to grow up. Each chorus fruit takes off a tenth of what is left")
             .defineInRange("dragon_pet_growth_time", 72000, 20, 1728000);
 
+    private static final ModConfigSpec.IntValue DRAGON_PET_EGG_TIME = BUILDER
+            .comment("Ticks a dragon pet needs for an egg after its Dragon's Apple. 20 ticks are one second")
+            .defineInRange("dragon_pet_egg_time", 72000, 20, 1728000);
+
+    private static final ModConfigSpec.IntValue DRAGON_PET_BREATH_COOLDOWN = BUILDER
+            .comment("Ticks before a dragon pet can fill another bottle with Dragon's Breath")
+            .defineInRange("dragon_pet_breath_cooldown", 24000, 0, 1728000);
+
     private static final ModConfigSpec.DoubleValue EMERALD_ARROW_XP_MULTIPLIER = BUILDER
             .comment("How much more experience a mob drops when an Emerald Arrow kills it. 1 turns it off")
             .defineInRange("emerald_arrow_xp_multiplier", 2.0, 1.0, 10.0);
@@ -109,6 +117,8 @@ public class Config
     public static int magnetRange;
     public static int dragonPetHatchTime;
     public static int dragonPetGrowthTime;
+    public static int dragonPetEggTime;
+    public static int dragonPetBreathCooldown;
     public static double emeraldArrowXpMultiplier;
     public static double emeraldToolXpBonus;
     public static double emeraldSetXpBonus;
@@ -133,6 +143,8 @@ public class Config
         magnetRange = MAGNET_RANGE.get();
         dragonPetHatchTime = DRAGON_PET_HATCH_TIME.get();
         dragonPetGrowthTime = DRAGON_PET_GROWTH_TIME.get();
+        dragonPetEggTime = DRAGON_PET_EGG_TIME.get();
+        dragonPetBreathCooldown = DRAGON_PET_BREATH_COOLDOWN.get();
         emeraldArrowXpMultiplier = EMERALD_ARROW_XP_MULTIPLIER.get();
         emeraldToolXpBonus = EMERALD_TOOL_XP_BONUS.get();
         emeraldSetXpBonus = EMERALD_SET_XP_BONUS.get();

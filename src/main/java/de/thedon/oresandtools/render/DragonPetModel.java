@@ -24,6 +24,7 @@ public class DragonPetModel extends EntityModel<DragonPetRenderState> {
     private static final float NECK_LENGTH = 8;
 
     private final ModelPart head;
+    private final ModelPart jaw;
     private final ModelPart neck;
     private final ModelPart body;
     private final ModelPart rightFrontLeg;
@@ -41,6 +42,7 @@ public class DragonPetModel extends EntityModel<DragonPetRenderState> {
     public DragonPetModel(ModelPart root) {
         super(root);
         head = root.getChild("head");
+        jaw = head.getChild("jaw");
         neck = root.getChild("neck");
         body = root.getChild("body");
         rightFrontLeg = root.getChild("right_front_leg");
@@ -63,11 +65,12 @@ public class DragonPetModel extends EntityModel<DragonPetRenderState> {
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(0, 0).addBox(-4, -5, -7, 8, 7, 8)
                 .texOffs(32, 0).addBox(-3, -1, -12, 6, 3, 5)
-                // The lower jaw
-                .texOffs(54, 0).addBox(-3, 2, -12, 6, 1, 5)
                 // Nostrils
                 .texOffs(90, 0).addBox(-1.5F, -2, -12, 1, 1, 1)
                 .texOffs(90, 0).addBox(0.5F, -2, -12, 1, 1, 1), PartPose.offset(0, 7, -11));
+        // The lower jaw, hinged at the back so that it can bite
+        head.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(54, 0).addBox(-3, 0, -5, 6, 1, 5),
+                PartPose.offset(0, 2, -7));
         head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(76, 0).addBox(-1, -1, 0, 2, 2, 5),
                 PartPose.offsetAndRotation(-2.5F, -4.5F, 0, 0.4F, -0.25F, 0));
         head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(76, 0).addBox(-1, -1, 0, 2, 2, 5),
@@ -134,6 +137,11 @@ public class DragonPetModel extends EntityModel<DragonPetRenderState> {
         } else {
             walkingPose(state.walkAnimationPos, state.walkAnimationSpeed, age);
         }
+
+        // A bite: the neck stretches out to it and the mouth opens
+        float bite = Mth.sin(state.bite * Mth.PI);
+        neck.xRot += bite * 0.45F;
+        jaw.xRot = bite * 0.7F;
 
         // The head sits at the end of the neck, however that is held
         head.y = neck.y + NECK_LENGTH * Mth.sin(neck.xRot);

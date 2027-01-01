@@ -21,6 +21,7 @@
 - [Tools](#tools)
 - [Armor](#armor)
 - [Special gear](#special-gear)
+- [Dragon Pet](#dragon-pet)
 - [Blocks](#blocks)
 - [Recipes](#recipes)
 - [Configuration](#configuration)
@@ -268,7 +269,7 @@ Six of the new materials work as armor trim materials in the smithing table, tog
 | <img src="docs/images/icons/diamond_arrow.png" width="32" alt="Diamond Arrow" title="Diamond Arrow"> | **Diamond Arrow** | Hits harder: 9 damage from a fully drawn bow instead of 6, as much as Power I does, and adds to Power. |
 | <img src="docs/images/icons/emerald_arrow.png" width="32" alt="Emerald Arrow" title="Emerald Arrow"> | **Emerald Arrow** | A mob killed by it drops double experience. Only the killing shot counts, and players are excluded. |
 | <img src="docs/images/icons/obsidian_shield.png" width="32" alt="Obsidian Shield" title="Obsidian Shield"> | **Obsidian Shield** | Durability 1250. Also blocks magic damage from the front, isn't worn down by blocking explosions and recovers a bit faster after being disabled, but takes longer to raise. Can be decorated with banners. |
-| <img src="docs/images/icons/dragons_apple.png" width="32" alt="Dragon's Apple" title="Dragon's Apple"> | **Dragon's Apple** | Always edible. Gives Fire Resistance II for 90 seconds. |
+| <img src="docs/images/icons/dragons_apple.png" width="32" alt="Dragon's Apple" title="Dragon's Apple"> | **Dragon's Apple** | Always edible. Gives Fire Resistance II for 90 seconds. Also what a [Dragon Pet](#dragon-pet) needs to lay an egg. |
 | <img src="docs/images/icons/improvised_reactor.png" width="32" alt="Improvised Reactor" title="Improvised Reactor"> | **Improvised Reactor** | A furnace fuel which lasts for 1024 items. |
 
 The three arrows work with bows, crossbows, the Enderite Bow and dispensers, and can be picked up again like normal arrows. Only [Infinity II and III](#infinity-ii-and-iii) keep them from being used up.
@@ -304,6 +305,27 @@ Put a tome on a **lectern** and use the lectern to open it: your experience is o
 Empty Tomes stack to 64 like books; one holding experience takes a slot of its own.
 
 A tome with experience in it (for an Ender Tome: yours) shimmers like an enchanted item and has a cyan name. On a lectern, both tomes look different from other books and from each other.
+
+## Dragon Pet
+
+A small Ender Dragon of your own. **Set the Dragon Egg by hand on a Block of Molten**: it cracks and, after 10 minutes, a hatchling comes out which belongs to you. Breaking the egg or removing the block under it gives you the Dragon Egg back.
+
+| | Hatchling | Grown dragon |
+|---|:-:|:-:|
+| Health | 10 hearts | 20 hearts |
+| Follows you, sits, can be leashed | yes | yes |
+| Fights | no | yes |
+| Gives Dragon's Breath | no | yes |
+| Lays eggs | no | yes |
+
+- It flies after you and only teleports when you get more than 24 blocks away. Both sizes fit through a gap of 2x2 blocks. Use it to make it sit or follow; like a wolf it gets up when it is hurt.
+- **Growing up** takes an hour. **Chorus fruit** heals it and takes off a tenth of the remaining time.
+- **Fighting:** like a wolf, it bites what you attack and what attacks you, for 3 hearts of damage. It stays out of it while sitting and leaves creepers, ghasts and other pets alone.
+- **Dragon's Breath:** use a Glass Bottle on it, once every 20 minutes.
+- **Eggs:** feed it a **Dragon's Apple**. Purple particles show that it carries an egg, and after an hour there are many more of them. It then **lays the egg as soon as it sits**, so you choose where.
+- **Death:** a dragon turns back into its Dragon Egg, which can't be destroyed and doesn't despawn. Hatch it again to get a new hatchling. There is no limit on the number of dragons.
+
+The times can be changed in the [config](#configuration). In creative mode there are spawn eggs for both sizes; a dragon from one is wild until you give it chorus fruit.
 
 ## Blocks
 
@@ -358,7 +380,7 @@ The last thing to build: it takes the Dragon Egg, which now floats above it. Ins
 
 The levels are spent, so Sharpness V costs 13, Mending 30 and Soul Speed III 40. Besides them it takes **1 Lapis Lazuli** per enchantment level, or for treasure **4 Enderite Dust** per level.
 
-The table drops whatever breaks it, explosions, the Wither and the Ender Dragon don't destroy it, and the item survives lava and explosions. Craft it on its own to **get the Dragon Egg back**; everything else in it is lost.
+The table drops whatever breaks it, explosions, the Wither and the Ender Dragon don't destroy it, and the item survives lava and explosions. Craft it on its own to **get the Dragon Egg back**; everything else in it is lost. A [Dragon Pet](#dragon-pet) can lay new eggs.
 
 ## Recipes
 
@@ -477,6 +499,10 @@ The settings can be changed in game with the **Config** button in the mod list, 
 | `radiation_level_3_damage` | 12 | Damage of Radiation III each time |
 | `radiation_level_3_duration` | 4800 | How long Radiation III lasts, in ticks |
 | `radiation_aura_range` | 3 | How far in blocks full uranium armor irradiates monsters, 0 turns it off |
+| `dragon_pet_hatch_time` | 12000 | How long a Dragon Egg takes to hatch, in ticks |
+| `dragon_pet_growth_time` | 72000 | How long a hatchling takes to grow up, in ticks |
+| `dragon_pet_egg_time` | 72000 | How long after a Dragon's Apple the egg is ready, in ticks |
+| `dragon_pet_breath_cooldown` | 24000 | Ticks between two bottles of Dragon's Breath |
 | `magnet_range` | 5 | How far in blocks a held Magnet pulls items to you, 0 turns it off |
 | `emerald_arrow_xp_multiplier` | 2.0 | How much more experience a mob drops when an Emerald Arrow kills it, 1 turns it off |
 | `emerald_tool_xp_bonus` | 0.25 | Share of extra experience from kills and mining with emerald tools and weapons |
