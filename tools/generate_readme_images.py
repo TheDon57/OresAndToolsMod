@@ -13,7 +13,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance, ImageChops
 
 ROOT = Path(__file__).resolve().parent.parent
 RESOURCES = [ROOT / "src/main/resources", ROOT / "src/generated/resources"]
@@ -561,7 +561,8 @@ def draw_icons():
     lang = SOURCES.json(f"assets/{MOD}/lang/en_us.json")
     for key in lang:
         kind, _, rest = key.partition(f".{MOD}.")
-        if kind == "block" and "." not in rest:
+        # The hatching egg is no item, nothing shows it
+        if kind == "block" and "." not in rest and rest != "hatching_dragon_egg":
             save_icon(f"{MOD}:{rest}")
     for name in ["steel_chunk", "steel_ingot", "hardened_diamond", "molten_ingot", "obsidian_shard", "raw_uranium",
                  "uranium_nugget", "uranium_ingot", "enderite_dust", "enderite_ingot", "enderite_leather",
@@ -577,11 +578,16 @@ def draw_icons():
 
 
 def draw_radiation():
-    """The radiation effect's icon, and a heart of an irradiated player."""
+    """The radiation effect's icon, a heart of an irradiated player and the potion."""
     flat(SOURCES.texture(f"{MOD}:mob_effect/radiation")).save(OUT / "icons/radiation.png", optimize=True)
     heart = SOURCES.texture("minecraft:gui/sprites/hud/heart/container")
     heart.alpha_composite(SOURCES.texture(f"{MOD}:gui/sprites/hud/heart/radiation_full"))
     flat(heart).save(OUT / "icons/radiation_heart.png", optimize=True)
+    # The liquid of the potion, in the colour of the effect, with the bottle over it
+    liquid = SOURCES.texture("minecraft:item/potion_overlay").convert("RGBA")
+    potion = ImageChops.multiply(liquid, Image.new("RGBA", liquid.size, (0x78, 0xFF, 0x00, 255)))
+    potion.alpha_composite(SOURCES.texture("minecraft:item/potion").convert("RGBA"))
+    flat(potion).save(OUT / "icons/radiation_potion.png", optimize=True)
 
 
 def main():

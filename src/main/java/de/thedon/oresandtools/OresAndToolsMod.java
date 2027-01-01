@@ -16,6 +16,7 @@ import de.thedon.oresandtools.render.ShardArrowRenderer;
 import de.thedon.oresandtools.entity.ModEntities;
 import net.minecraft.world.level.block.DispenserBlock;
 import de.thedon.oresandtools.effect.ModEffects;
+import de.thedon.oresandtools.effect.ModPotions;
 import de.thedon.oresandtools.item.fuel.ModFuels;
 import de.thedon.oresandtools.item.custom.ModTooltips;
 import de.thedon.oresandtools.item.ModDataComponents;
@@ -76,6 +77,7 @@ public class OresAndToolsMod {
         ModDataComponents.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
+        ModPotions.register(modEventBus);
         ModEntities.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent event) ->
                 event.put(ModEntities.DRAGON_PET.get(), DragonPet.createAttributes().build()));

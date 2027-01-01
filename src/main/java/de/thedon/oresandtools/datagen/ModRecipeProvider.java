@@ -12,6 +12,10 @@ import java.util.Set;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import de.thedon.oresandtools.OresAndToolsMod;
+import de.thedon.oresandtools.effect.ModPotions;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.Potions;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.ModOres;
 import de.thedon.oresandtools.item.ModItems;
@@ -54,6 +58,8 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
+        brewingRecipes();
+
         /* NORMAL ITEMS */
         shaped(RecipeCategory.FOOD, ModItems.DRAGONS_APPLE.get())
                 .define('V', ModItems.ENDERITE_DUST.get())
@@ -751,5 +757,33 @@ public class ModRecipeProvider extends RecipeProvider {
     
     protected static String getHasName(TagKey<?> tagKey) {
         return "has_" + tagKey.location().getPath();
+    }
+
+    private void brewingRecipes() {
+        Item uranium = ModItems.URANIUM_INGOT.get();
+        for (Item bottle : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+            brew(bottle, Potions.AWKWARD, uranium, ModPotions.RADIATION);
+            brew(bottle, ModPotions.RADIATION, Items.REDSTONE, ModPotions.LONG_RADIATION);
+            brew(bottle, ModPotions.RADIATION, Items.GLOWSTONE_DUST, ModPotions.STRONG_RADIATION);
+        }
+        // Vanilla only has the recipes to turn its own potions into splash and lingering ones
+        for (Holder<Potion> potion : ModPotions.all()) {
+            save(BrewingRecipeBuilder.brewingContainerTransform(Items.POTION, potion, Items.GUNPOWDER, Items.SPLASH_POTION),
+                    Items.POTION, potion, Items.GUNPOWDER);
+            save(BrewingRecipeBuilder.brewingContainerTransform(Items.SPLASH_POTION, potion, Items.DRAGON_BREATH,
+                    Items.LINGERING_POTION), Items.SPLASH_POTION, potion, Items.DRAGON_BREATH);
+        }
+    }
+
+    private void brew(Item bottle, Holder<Potion> input, Item reagent, Holder<Potion> result) {
+        save(BrewingRecipeBuilder.brewingMix(bottle, input, reagent, result), bottle, input, reagent);
+    }
+
+    /* Named like vanilla's, but in the mod's namespace and not in that of the bottle */
+    private void save(BrewingRecipeBuilder recipe, Item bottle, Holder<Potion> input, Item reagent) {
+        String name = "brewing/" + getItemName(bottle) + "_" + input.unwrapKey().orElseThrow().identifier().getPath()
+                + "_" + getItemName(reagent);
+        recipe.save(output, ResourceKey.create(Registries.RECIPE,
+                Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, name)));
     }
 }

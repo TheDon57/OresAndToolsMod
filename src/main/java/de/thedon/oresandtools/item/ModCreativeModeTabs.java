@@ -4,6 +4,10 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import de.thedon.oresandtools.OresAndToolsMod;
+import de.thedon.oresandtools.effect.ModPotions;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import de.thedon.oresandtools.block.ModBlocks;
 import de.thedon.oresandtools.block.ModOres;
 import de.thedon.oresandtools.block.OreHost;
@@ -51,6 +55,9 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.DRAGONS_APPLE);
                 output.accept(ModItems.DRAGON_PET_HATCHLING_SPAWN_EGG);
                 output.accept(ModItems.DRAGON_PET_SPAWN_EGG);
+                for (Item bottle : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+                    ModPotions.all().forEach(potion -> output.accept(PotionContents.createItemStack(bottle, potion)));
+                }
 
                 output.accept(ModBlocks.STEEL_BLOCK);
                 output.accept(ModBlocks.URANIUM_BLOCK);

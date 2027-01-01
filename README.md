@@ -60,9 +60,9 @@ The mod has four creative tabs: **OAT Mod**, **OAT Tools**, **OAT Combat** and *
 
 | | |
 |---|---|
-| You get it from | Holding a **Uranium Ingot** in your main hand, standing on a **Block of Uranium** (sneaking protects), being hit with [uranium tools](#uranium-tools), and as a monster from being near [uranium armor](#set-bonuses) |
+| You get it from | Holding a **Uranium Ingot** in your main hand, standing on a **Block of Uranium** (sneaking protects), being hit with [uranium tools](#uranium-tools), [potions](#potions-of-radiation), and as a monster from being near [uranium armor](#set-bonuses) |
 | Damage | Every 5 seconds, armor doesn't reduce it |
-| Strength | Grows with the contact time, see below. Uranium tools and armor only ever give Radiation I |
+| Strength | Grows with the contact time, see below. Uranium tools and armor only ever give Radiation I, potions have their own level |
 | Cure | Milk |
 | Affects | All creatures, the undead included |
 
@@ -75,6 +75,18 @@ The mod has four creative tabs: **OAT Mod**, **OAT Tools**, **OAT Combat** and *
 The contact time **adds up** while you are irradiated, so several short touches count together. It starts over once the effect has worn off or you drink milk.
 
 Raw Uranium, Uranium Nuggets and the Block of Raw Uranium are harmless. All these numbers can be changed in the [config](#configuration).
+
+### Potions of Radiation
+
+<img src="docs/images/icons/radiation_potion.png" width="48" alt="Potion of Radiation" align="left">
+
+An **Awkward Potion** and a **Uranium Ingot** brew a Potion of Radiation. As with any potion, Gunpowder turns it into a splash potion, Dragon's Breath then into a lingering one, and a lingering one makes tipped **Arrows of Radiation**. The full uranium set keeps potions off, too.
+
+| Potion | Brewed from | Lasts | Damage in total |
+|---|---|--:|--:|
+| Radiation | Awkward Potion + Uranium Ingot | 30 seconds | 9 hearts |
+| Radiation, long | Potion of Radiation + Redstone Dust | 1 minute | 18 hearts |
+| Radiation II | Potion of Radiation + Glowstone Dust | 15 seconds | 9 hearts |
 
 ## Ores
 

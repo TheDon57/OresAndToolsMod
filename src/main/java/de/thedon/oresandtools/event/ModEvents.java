@@ -1,5 +1,7 @@
 package de.thedon.oresandtools.event;
 
+import de.thedon.oresandtools.effect.ModEffects;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import de.thedon.oresandtools.item.custom.TomeItem;
@@ -219,6 +221,15 @@ public class ModEvents {
         }
 
         /* The aura of the uranium set: hostile mobs near the wearer get radiation */
+        /* The set bonus also keeps off potions of Radiation */
+        @SubscribeEvent
+        public static void onRadiationApplicable(MobEffectEvent.Applicable event) {
+            if (event.getEffectInstance().is(ModEffects.RADIATION)
+                    && RadiationEffect.wearsUraniumSet(event.getEntity())) {
+                event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            }
+        }
+
         @SubscribeEvent
         public static void onUraniumAura(PlayerTickEvent.Post event) {
             Player player = event.getEntity();

@@ -36,6 +36,10 @@ public class RadiationEffect extends MobEffect {
     private static final int MAX_CONTACT_GAP = 10;
     private static final String CONTACT_KEY = OresAndToolsMod.MOD_ID + ":radiation_contact";
     private static final String LAST_CONTACT_KEY = OresAndToolsMod.MOD_ID + ":radiation_last_contact";
+    /* How long ago the last hit was, whether there was one yet, and when the effect last ran */
+    private static final String WAITED_KEY = OresAndToolsMod.MOD_ID + ":radiation_waited";
+    private static final String HIT_KEY = OresAndToolsMod.MOD_ID + ":radiation_hit";
+    private static final String LAST_TICK_KEY = OresAndToolsMod.MOD_ID + ":radiation_last_tick";
 
     RadiationEffect() {
         super(MobEffectCategory.HARMFUL, COLOR);
@@ -66,10 +70,6 @@ public class RadiationEffect extends MobEffect {
         }
 
         MobEffectInstance current = entity.getEffect(ModEffects.RADIATION);
-        if (current == null) {
-            // Later contact counts from zero, not on top of an earlier exposure
-            entity.getPersistentData().putInt(CONTACT_KEY, 0);
-        }
         give(entity, current, current == null ? 0 : current.getAmplifier());
     }
 
@@ -94,8 +94,7 @@ public class RadiationEffect extends MobEffect {
             if (amplifier == current.getAmplifier() && current.getDuration() > duration - RENEW_AFTER_TICKS) {
                 return;
             }
-            // The damage follows the remaining duration. Keeping its remainder means that
-            // further exposure neither delays nor hastens the next hit.
+            // Keeping the remainder lets the infection still end with a hit
             duration += Math.floorMod(current.getDuration(), interval);
         }
         entity.addEffect(new MobEffectInstance(ModEffects.RADIATION, duration, amplifier));
@@ -129,13 +128,42 @@ public class RadiationEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int remainingDuration, int amplifier) {
-        // With a duration of whole intervals, the first hit comes one interval after the exposure
-        return remainingDuration % Config.radiationDamageInterval == 1;
+        return true;
     }
 
+    /**
+     * Hits once per interval. The time is counted here and not read from the remaining duration, because a lingering
+     * cloud renews that over and over.
+     */
     @Override
     public boolean applyEffectTick(@NotNull ServerLevel level, @NotNull LivingEntity entity, int amplifier) {
-        entity.hurtServer(level, level.damageSources().source(DAMAGE_TYPE), Config.radiationDamage[levelIndex(amplifier)]);
+        CompoundTag data = entity.getPersistentData();
+        long now = level.getGameTime();
+        if (now - data.getLongOr(LAST_TICK_KEY, -2) > 1) {
+            startInfection(entity, data);
+        }
+        data.putLong(LAST_TICK_KEY, now);
+
+        int waited = data.getIntOr(WAITED_KEY, 0) + 1;
+        // A dose shorter than the interval, as from a tipped arrow, still hits once when it runs out
+        MobEffectInstance current = entity.getEffect(ModEffects.RADIATION);
+        boolean onlyChance = current != null && current.endsWithin(1) && !data.getBooleanOr(HIT_KEY, false);
+        if (waited >= Config.radiationDamageInterval || onlyChance) {
+            entity.hurtServer(level, level.damageSources().source(DAMAGE_TYPE),
+                    Config.radiationDamage[levelIndex(amplifier)]);
+            data.putBoolean(HIT_KEY, true);
+            waited = 0;
+        }
+        data.putInt(WAITED_KEY, waited);
         return true;
+    }
+
+    private static void startInfection(LivingEntity entity, CompoundTag data) {
+        data.putInt(WAITED_KEY, 0);
+        data.putBoolean(HIT_KEY, false);
+        // Without recent contact, later contact counts from zero and not on top of an earlier exposure
+        if (entity.tickCount - data.getIntOr(LAST_CONTACT_KEY, 0) > MAX_CONTACT_GAP) {
+            data.putInt(CONTACT_KEY, 0);
+        }
     }
 }
