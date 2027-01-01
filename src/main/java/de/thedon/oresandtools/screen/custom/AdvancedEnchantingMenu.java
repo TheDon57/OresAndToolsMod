@@ -65,6 +65,9 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
     private final DataSlot shelves = DataSlot.standalone();
     // 1 if the config lets everything be picked without being discovered first
     private final DataSlot unrestricted = DataSlot.standalone();
+    // The prices of the server's config, which the screen has to show
+    private final DataSlot treasureLevels = DataSlot.standalone();
+    private final DataSlot curseRemovalLevels = DataSlot.standalone();
     // What the world has discovered, a bit for each enchantment in the order of their ids
     private final DataSlot[] discovered;
     private final IdMap<Holder<Enchantment>> enchantments;
@@ -104,6 +107,8 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         addStandardInventorySlots(inventory, 44, 140);
         addDataSlot(shelves);
         addDataSlot(unrestricted);
+        addDataSlot(treasureLevels);
+        addDataSlot(curseRemovalLevels);
         enchantments = inventory.player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).asHolderIdMap();
         discovered = new DataSlot[(enchantments.size() + 15) / 16];
         for (int i = 0; i < discovered.length; i++) {
@@ -111,6 +116,22 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         }
         countShelves();
         readDiscovered();
+        readPrices();
+    }
+
+    private void readPrices() {
+        access.execute((level, pos) -> {
+            treasureLevels.set(Config.advancedEnchantingTreasureLevels);
+            curseRemovalLevels.set(Config.advancedEnchantingCurseRemovalLevels);
+        });
+    }
+
+    public AdvancedEnchanting.Price price(Holder<Enchantment> enchantment, int level) {
+        return AdvancedEnchanting.price(enchantment, level, treasureLevels.get());
+    }
+
+    public AdvancedEnchanting.Price removalPrice(Holder<Enchantment> enchantment, int level) {
+        return AdvancedEnchanting.removalPrice(enchantment, level, curseRemovalLevels.get());
     }
 
     private void readDiscovered() {
@@ -167,6 +188,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
     public void broadcastChanges() {
         countShelves();
         readDiscovered();
+        readPrices();
         super.broadcastChanges();
     }
 
@@ -211,7 +233,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         if (!canPick(player, enchantment) || !AdvancedEnchanting.isOffered(item(), enchantment, level, shelves())) {
             return false;
         }
-        AdvancedEnchanting.Price price = AdvancedEnchanting.price(enchantment, level);
+        AdvancedEnchanting.Price price = price(enchantment, level);
         if (!canPay(player, price)) {
             return false;
         }
@@ -239,7 +261,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         if (!AdvancedEnchanting.isRemovable(item(), enchantment, level, shelves())) {
             return false;
         }
-        AdvancedEnchanting.Price price = AdvancedEnchanting.removalPrice(enchantment, level);
+        AdvancedEnchanting.Price price = removalPrice(enchantment, level);
         if (!canPay(player, price)) {
             return false;
         }

@@ -23,8 +23,6 @@ public final class AdvancedEnchanting {
     /** More Ender Bookshelves than this add nothing, like vanilla's bookshelves. */
     public static final int MAX_SHELVES = 15;
     private static final int INFINITY_MAX = 3;
-    /* Breaking a curse, which vanilla can't do at all, also costs experience */
-    private static final int CURSE_REMOVAL_LEVELS = 15;
 
     /**
      * How hard an enchantment is to get: the shelves it needs, what its levels cost and how many Amethyst Shards it
@@ -36,8 +34,9 @@ public final class AdvancedEnchanting {
         RARE(8, 10, 3),
         VERY_RARE(12, 16, 4),
         CURSE(15, 3, 32),
-        TREASURE(15, 28, 6),
-        RAREST_TREASURE(15, 34, 8);
+        // The config says what treasure costs
+        TREASURE(15, 0, 6),
+        RAREST_TREASURE(15, 0, 8);
 
         private final int shelves;
         private final int baseLevels;
@@ -82,19 +81,18 @@ public final class AdvancedEnchanting {
         return weight >= 10 ? Tier.COMMON : weight >= 5 ? Tier.UNCOMMON : weight >= 2 ? Tier.RARE : Tier.VERY_RARE;
     }
 
-    public static Price price(Holder<Enchantment> enchantment, int level) {
+    public static Price price(Holder<Enchantment> enchantment, int level, int treasureLevels) {
         Tier tier = tier(enchantment, level);
-        int levels = tier.baseLevels + 2 * level;
-        return tier.isTreasure() ? new Price(levels, ModItems.ENDERITE_DUST.get(), 4 * level)
-                : new Price(levels, Items.LAPIS_LAZULI, level);
+        return tier.isTreasure() ? new Price(treasureLevels, ModItems.ENDERITE_DUST.get(), 4 * level)
+                : new Price(tier.baseLevels + 2 * level, Items.LAPIS_LAZULI, level);
     }
 
     /** What removing an enchantment costs. Only a curse needs experience as well. */
-    public static Price removalPrice(Holder<Enchantment> enchantment, int level) {
+    public static Price removalPrice(Holder<Enchantment> enchantment, int level, int curseLevels) {
         Tier tier = tier(enchantment, level);
         // No more than fit into the slot
         int shards = Math.min(tier.shards * level, new ItemStack(Items.AMETHYST_SHARD).getMaxStackSize());
-        return new Price(tier == Tier.CURSE ? CURSE_REMOVAL_LEVELS : 0, Items.AMETHYST_SHARD, shards);
+        return new Price(tier == Tier.CURSE ? curseLevels : 0, Items.AMETHYST_SHARD, shards);
     }
 
     /** Only the level which is on the item can be removed. A curse gives in to nothing less than all the shelves. */

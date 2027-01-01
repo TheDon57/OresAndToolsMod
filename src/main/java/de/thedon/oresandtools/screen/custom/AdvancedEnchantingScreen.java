@@ -123,8 +123,7 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
     }
 
     private AdvancedEnchanting.Price price(Holder<Enchantment> enchantment, int level) {
-        return removes(enchantment, level) ? AdvancedEnchanting.removalPrice(enchantment, level)
-                : AdvancedEnchanting.price(enchantment, level);
+        return removes(enchantment, level) ? menu.removalPrice(enchantment, level) : menu.price(enchantment, level);
     }
 
     private static int maxScroll(List<?> list) {

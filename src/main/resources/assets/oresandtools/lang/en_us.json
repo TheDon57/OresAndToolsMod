@@ -490,6 +490,10 @@
   "oresandtools.configuration.disable_anvil_infinity_3.tooltip": "Stops the anvil from making Infinity III out of two Infinity II. Existing Infinity III keeps working",
   "oresandtools.configuration.advanced_enchanting_discovery": "Discover Enchantments",
   "oresandtools.configuration.advanced_enchanting_discovery.tooltip": "Whether the Advanced Enchanting Table only offers enchantments which somebody has put into it, on an item or book",
+  "oresandtools.configuration.advanced_enchanting_treasure_levels": "Treasure Enchantment Levels",
+  "oresandtools.configuration.advanced_enchanting_treasure_levels.tooltip": "Experience levels the Advanced Enchanting Table takes for each level of a treasure enchantment",
+  "oresandtools.configuration.advanced_enchanting_curse_removal_levels": "Curse Removal Levels",
+  "oresandtools.configuration.advanced_enchanting_curse_removal_levels.tooltip": "Experience levels the Advanced Enchanting Table takes to remove a curse",
   "oresandtools.configuration.radiation_aura_range": "Radiation Aura Range",
   "oresandtools.configuration.radiation_aura_range.tooltip": "How far in blocks the full uranium armor irradiates hostile mobs. 0 turns the aura off",
 

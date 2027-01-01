@@ -73,6 +73,14 @@ public class Config
             .comment("Whether the Advanced Enchanting Table only offers enchantments which somebody has put into it, on an item or book")
             .define("advanced_enchanting_discovery", true);
 
+    private static final ModConfigSpec.IntValue ADVANCED_ENCHANTING_TREASURE_LEVELS = BUILDER
+            .comment("Experience levels the Advanced Enchanting Table takes for each level of a treasure enchantment")
+            .defineInRange("advanced_enchanting_treasure_levels", 15, 0, 1000);
+
+    private static final ModConfigSpec.IntValue ADVANCED_ENCHANTING_CURSE_REMOVAL_LEVELS = BUILDER
+            .comment("Experience levels the Advanced Enchanting Table takes to remove a curse")
+            .defineInRange("advanced_enchanting_curse_removal_levels", 15, 0, 1000);
+
     private static final ModConfigSpec.BooleanValue DISABLE_SET_BONUSES = BUILDER
             .comment("Disables all armor set bonuses")
             .define("disable_set_bonuses", false);
@@ -128,6 +136,8 @@ public class Config
     public static double emeraldSetXpBonus;
     public static boolean disableAnvilInfinity3;
     public static boolean advancedEnchantingDiscovery;
+    public static int advancedEnchantingTreasureLevels;
+    public static int advancedEnchantingCurseRemovalLevels;
     /* Indexed by the effect's amplifier, so level 1 comes first */
     public static int[] radiationDamage;
     public static int[] radiationDuration;
@@ -155,6 +165,8 @@ public class Config
         emeraldSetXpBonus = EMERALD_SET_XP_BONUS.get();
         disableAnvilInfinity3 = DISABLE_ANVIL_INFINITY_3.get();
         advancedEnchantingDiscovery = ADVANCED_ENCHANTING_DISCOVERY.get();
+        advancedEnchantingTreasureLevels = ADVANCED_ENCHANTING_TREASURE_LEVELS.get();
+        advancedEnchantingCurseRemovalLevels = ADVANCED_ENCHANTING_CURSE_REMOVAL_LEVELS.get();
         radiationDamage = new int[]{RADIATION_LEVEL_1_DAMAGE.get(), RADIATION_LEVEL_2_DAMAGE.get(), RADIATION_LEVEL_3_DAMAGE.get()};
         radiationDuration = new int[]{RADIATION_LEVEL_1_DURATION.get(), RADIATION_LEVEL_2_DURATION.get(), RADIATION_LEVEL_3_DURATION.get()};
         disableSetBonuses = DISABLE_SET_BONUSES.get();
