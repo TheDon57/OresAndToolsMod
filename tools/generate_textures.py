@@ -1093,6 +1093,275 @@ def dragon_pet():
     return skin, eyes
 
 
+# The dragon armor's icon, a horned helm: o outline, d, m, l and h its shades from dark to light
+DRAGON_ARMOR_ICON = [
+    "................",
+    "..o..........o..",
+    "..oh........ho..",
+    "..olh......hlo..",
+    "...olo....olo...",
+    "...olloooollo...",
+    "...olhhhhhhlo...",
+    "..olhmmmmmmhlo..",
+    "..olmoommoomlo..",
+    "..olmoommoomlo..",
+    "...olmmhhmmlo...",
+    "...odmmhhmmdo...",
+    "....odmhhmdo....",
+    "....odmmmmdo....",
+    ".....oddddo.....",
+    "......oooo......",
+]
+
+
+# The player's steel colours are so dark that the worn armor would hardly show on the dragon's black skin
+DRAGON_STEEL = [(44, 44, 46), (68, 68, 70), (94, 94, 98), (120, 120, 124), (146, 146, 150), (180, 180, 186)]
+# The saddle cloth of vanilla's diamond and netherite horse armor, the others are the BLANKETS of the mod's
+DRAGON_CLOTHS = {**BLANKETS, "diamond": (192, 180, 12), "netherite": (204, 112, 8)}
+LEATHER = [(34, 22, 18), (62, 42, 30)]
+
+
+def steel_ramp():
+    """DRAGON_STEEL with the steps in between."""
+    result = []
+    for low, high in zip(DRAGON_STEEL, DRAGON_STEEL[1:]):
+        result += [tuple(round(a + (b - a) * k / 6) for a, b in zip(low, high)) for k in range(6)]
+    return result + [DRAGON_STEEL[-1]]
+
+
+def dragon_armor_metal(jar, material):
+    """The colours of the dragon armor's metal, as often as the sprite they come from has them."""
+    if material == "steel":
+        return steel_ramp()
+    if material in ("diamond", "netherite"):
+        # Where the diamond horse armor is metal, the netherite one is too
+        shape = jar.texture("entity/equipment/horse_body/diamond")
+        colors = jar.texture(f"entity/equipment/horse_body/{material}")
+        return [c[:3] for s, c in zip(shape.get_flattened_data(), colors.get_flattened_data())
+                if s[3] and animal_part(s) == "metal"]
+    return [p[:3] for p in mod_texture(f"entity/equipment/humanoid/{material}").get_flattened_data() if p[3] == 255]
+
+
+def dragon_armor_worn(metal_colors, cloth_color, trim=None):
+    """
+    The worn armor on the DragonPetModel's texture layout: like the horse armor many shades of metal, a saddle cloth in
+    a contrasting colour and leather straps. A box of the model with the texture offset (u, v) and the size w x h x d
+    has its top at (u+d, v), below that its right side (u, v+d), front (u+d, v+d), left side (u+d+w, v+d) and back
+    (u+2d+w, v+d). The front is at the bottom of the top face.
+    """
+    metal = sorted(metal_colors, key=luminance)
+    worn = Image.new("RGBA", (128, 128))
+
+    def shade(t):
+        return metal[round(max(0, min(1, t)) * (len(metal) - 1))]
+
+    trim = trim or shade(0.9)
+
+    def dot(x, y, color):
+        worn.putpixel((x, y), color + (255,))
+
+    def cloth(x, y, factor):
+        dot(x, y, scale(cloth_color + (255,), factor)[:3])
+
+    def side(u, v, w, d, front, row):
+        """The two side pixels of a box that are this far from its front and its top."""
+        return (u + d - 1 - front, v + d + row), (u + d + w + front, v + d + row)
+
+    def both_sides(u, v, w, d, front, row, color):
+        for x, y in side(u, v, w, d, front, row):
+            dot(x, y, color)
+
+    # Plates that overlap each other from front to back, each with a light edge and the shadow of the next one
+    lame = [0.9, 0.6, 0.2]
+
+    # Helmet: the crown with a ridge and a gem
+    for x in range(8):
+        for front in range(8):
+            t = lame[front % 3] + (0.12 if x in (3, 4) else -0.18 if x in (0, 7) else 0)
+            dot(8 + x, 7 - front, shade(t))
+    for (x, y), factor in {(11, 3): 1.6, (12, 3): 1.15, (11, 4): 1.15, (12, 4): 0.7}.items():
+        cloth(x, y, factor)
+    for x, y in [(10, 3), (10, 4), (13, 3), (13, 4), (11, 2), (12, 2), (11, 5), (12, 5)]:
+        dot(x, y, trim)
+    # The brow above the eyes and a guard between them
+    for x in range(8):
+        dot(8 + x, 8, shade(0.95 if 1 <= x <= 6 else 0.5))
+    for row in range(3):
+        dot(11, 9 + row, shade(0.8 - 0.15 * row))
+        dot(12, 9 + row, shade(0.5 - 0.15 * row))
+    # The sides leave the two columns next to the front free for the eyes
+    for front in range(8):
+        both_sides(0, 0, 8, 8, front, 0, shade(1 if front in (2, 5) else 0.6))
+    for front in range(2, 8):
+        for row, t in [(1, 0.75), (2, 0.5), (3, 0.2)]:
+            both_sides(0, 0, 8, 8, front, row, shade(t - 0.04 * (front - 2)))
+    both_sides(0, 0, 8, 8, 3, 2, shade(1))
+    for front in range(5, 8):
+        both_sides(0, 0, 8, 8, front, 4, shade(0.55))
+        both_sides(0, 0, 8, 8, front, 5, shade(0.2))
+    # The chin strap
+    for row in (4, 5, 6):
+        both_sides(0, 0, 8, 8, 3, row, LEATHER[1 if row == 4 else 0])
+    for x in range(8):
+        for row in range(4):
+            dot(24 + x, 8 + row, shade([0.85, 0.6, 0.2, 0.5][row] - (0.15 if x in (0, 7) else 0)))
+    # Down the snout with a band around the nose
+    for x in range(4):
+        for front in range(5):
+            t = 0.95 if front == 0 else [0.3, 0.75][front % 2]
+            dot(38 + x, 4 - front, shade(t + (0.12 if x in (1, 2) else -0.12)))
+    for x, y in side(32, 0, 6, 5, 0, 0):
+        dot(x, y, shade(0.85))
+    for x, y in side(32, 0, 6, 5, 0, 1):
+        dot(x, y, shade(0.45))
+    for front in range(1, 5):
+        both_sides(32, 0, 6, 5, front, 0, shade(0.6))
+    for x in range(6):
+        dot(37 + x, 5, shade(0.85 if 1 <= x <= 4 else 0.5))
+    # Rings around the horns
+    for x in (81, 82, 83, 84):
+        dot(x, 4, shade(0.9))
+        dot(x, 3, shade(0.3))
+    for front, t in [(0, 0.9), (1, 0.3)]:
+        for row in (0, 1):
+            both_sides(76, 0, 2, 5, front, row, shade(t - 0.15 * row))
+    # Metal caps on the spikes: the top, the sides, front and back
+    for x in range(99, 101):
+        for y in range(3):
+            dot(x, y, shade(1 - 0.2 * y))
+    for x in range(96, 106):
+        dot(x, 3, shade(0.75))
+        dot(x, 4, shade(0.35))
+
+    # Neck: overlapping plates that end in scallops, and a collar with a buckle
+    for front in range(8):
+        collar = front in (5, 6)
+        for x in range(5):
+            y = 16 + 7 - front
+            t = lame[front % 3] + (0.1 if x == 2 else -0.12 if x in (0, 4) else 0)
+            if collar:
+                cloth(56 + x, y, (1.25 if front == 5 else 0.85) * (0.85 if x in (0, 4) else 1))
+            else:
+                dot(56 + x, y, shade(t))
+        for row in range(4):
+            if collar:
+                for x, y in side(48, 16, 5, 8, front, row):
+                    cloth(x, y, (1.15 if front == 5 else 0.75) - 0.08 * row)
+            elif row < 3 or front % 3 != 0:
+                both_sides(48, 16, 5, 8, front, row, shade(lame[front % 3] - 0.09 * row))
+    both_sides(48, 16, 5, 8, 5, 2, trim)
+
+    # Back: plates at the shoulders and the hips, the saddle cloth between them and a ridge along the spine
+    for front in range(14):
+        y = 16 + 13 - front
+        for x in range(10):
+            ridge = x in (4, 5)
+            if 4 <= front <= 11 and not ridge:
+                if front in (4, 11) or x in (3, 6):
+                    dot(14 + x, y, trim)
+                else:
+                    cloth(14 + x, y, [0.8, 0.95, 1.15][x if x < 3 else 9 - x] * (1.08 if front == 5 else 1))
+            else:
+                t = lame[front % 3] + (0.12 if ridge else -0.15 if x in (0, 9) else 0)
+                dot(14 + x, y, shade(t))
+    # Flanks, front to back: a pauldron, the saddle cloth and a plate over the hip
+    for front in range(14):
+        for row in range(9):
+            if front <= 4:
+                if row == 8 or row == 7 and front in (0, 4):
+                    continue
+                t = 0.95 - 0.09 * row - 0.07 * front
+                if row == 7 or row == 6 and front in (0, 4):
+                    t = 0.1
+                elif front == 4 or row + front == 5:
+                    t += 0.3 if front < 4 else -0.25
+                if (front, row) in [(1, 1), (3, 1), (1, 5), (3, 5)]:
+                    t = 1
+                both_sides(0, 16, 10, 14, front, row, shade(t))
+            elif front <= 10:
+                if row < 6:
+                    factor = (1.2 if row == 1 else 1) - 0.08 * row - (0.15 if front in (5, 10) else 0)
+                    for x, y in side(0, 16, 10, 14, front, row):
+                        cloth(x, y, factor)
+                elif row == 6 or row == 7 and front % 2 == 1:
+                    both_sides(0, 16, 10, 14, front, row, trim)
+            elif row < 7:
+                t = [0.9, 0.6, 0.2][row % 3] - 0.08 * (front - 11) - 0.03 * row
+                both_sides(0, 16, 10, 14, front, row, shade(t))
+    # The girth strap of the saddle
+    for front in (7, 8):
+        for row in (7, 8):
+            both_sides(0, 16, 10, 14, front, row, LEATHER[front - 7])
+        for x in range(10):
+            dot(24 + x, 16 + front, LEATHER[front - 7])
+    # Chest: plates in the shape of a V around a gem
+    for x in range(10):
+        for row in range(9):
+            if row == 8 and x in (0, 1, 8, 9) or row == 7 and x in (0, 9):
+                continue
+            step = row + min(x, 9 - x)
+            t = [0.85, 0.55, 0.2][step % 3] - 0.03 * row
+            dot(14 + x, 30 + row, shade(t))
+    for (x, y), factor in {(18, 35): 1.6, (19, 35): 1.15, (18, 36): 1.15, (19, 36): 0.7}.items():
+        cloth(x, y, factor)
+    for x, y in [(17, 35), (17, 36), (20, 35), (20, 36), (18, 34), (19, 34), (18, 37), (19, 37)]:
+        dot(x, y, trim)
+    # Rump
+    for x in range(10):
+        for row in range(6):
+            dot(38 + x, 30 + row, shade([0.85, 0.55, 0.2][row % 3] - (0.15 if x in (0, 9) else 0)))
+
+    # Legs: greaves above the claws, the hind legs with a plate over the thigh too
+    for u, width, depth in [(0, 3, 3), (12, 4, 5)]:
+        v = 40 + depth
+        for x in range(2 * (width + depth)):
+            corner = x in (0, depth, depth + width, 2 * depth + width)
+            for row, t in [(3, 0.95), (4, 0.6), (5, 0.2)]:
+                dot(u + x, v + row, shade(t - (0.15 if corner else 0)))
+            if u == 12:
+                dot(u + x, v, shade(0.7 - (0.15 if corner else 0)))
+                dot(u + x, v + 1, shade(0.3))
+        dot(u + depth + width // 2, v + 4, shade(1))
+
+    # Tail: more overlapping plates, and a blade on its end
+    for u, width in [(74, 5), (100, 4)]:
+        for front in range(8):
+            for x in range(width):
+                t = lame[front % 3] + (0.1 if x in (width // 2, (width - 1) // 2) else -0.12)
+                dot(u + 8 + x, 16 + 7 - front, shade(t))
+            for row in range(3 if width == 5 else 2):
+                if row == 0 or front % 3 != 0:
+                    both_sides(u, 16, width, 8, front, row, shade(lame[front % 3] - 0.1 * row))
+    for front, t in [(5, 0.4), (6, 0.75), (7, 1)]:
+        for row in range(3):
+            both_sides(30, 40, 3, 8, front, row, shade(t - 0.15 * row))
+        for x in range(3):
+            dot(38 + x, 40 + 7 - front, shade(t + (0.1 if x == 1 else -0.1)))
+    for x in range(3):
+        for row in range(3):
+            dot(49 + x, 48 + row, shade(0.9 - 0.2 * row))
+
+    # Wings: a guard on the bone at the shoulder and a cap at the elbow. The back of the bone is mirrored
+    for x, t in [(0, 0.9), (1, 0.4), (6, 0.35), (7, 0.95), (8, 0.65), (9, 0.4)]:
+        for left, y, change in [(54, 40, 0), (54, 41, -0.2), (54, 42, 0), (54, 43, -0.3)]:
+            dot(left + x, y, shade(t + change))
+        dot(66 + 9 - x, 42, shade(t))
+        dot(66 + 9 - x, 43, shade(t - 0.3))
+    return worn
+
+
+def dragon_armor(chestplate, metal_colors, cloth_color, trim=None):
+    """The worn armor of the dragon pet and the item, which has the colours of a chestplate's icon."""
+    pixels = sorted((p[:3] for p in chestplate.get_flattened_data() if p[3] == 255), key=luminance)
+    shades = dict(zip("odmlh", (pixels[int(q * (len(pixels) - 1))] for q in (0, 0.25, 0.5, 0.75, 0.95))))
+    icon = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(DRAGON_ARMOR_ICON):
+        for x, code in enumerate(row):
+            if code != ".":
+                icon.putpixel((x, y), shades[code] + (255,))
+    return dragon_armor_worn(metal_colors, cloth_color, trim), icon
+
+
 def dragon_pet_spawn_egg(jar, hatchling):
     """The eggs of the two stages: vanilla's Ender Dragon spawn egg with the grown pet's eyes, and for the hatchling a
     smaller one like those of vanilla's small animals, with large eyes."""
@@ -1216,6 +1485,14 @@ def main():
         for path, texture in animal_armors(jar, material):
             (TEXTURES / path).parent.mkdir(parents=True, exist_ok=True)
             texture.save(TEXTURES / f"{path}.png")
+    (TEXTURES / "entity/dragon_pet_armor").mkdir(parents=True, exist_ok=True)
+    for material in [*SPEAR_SETS, "diamond", "netherite"]:
+        vanilla = material in ["diamond", "netherite"]
+        chestplate = jar.texture(f"item/{material}_chestplate") if vanilla else mod_texture(f"item/{material}_chestplate")
+        trim = (250, 190, 60) if material == "netherite" else None
+        worn, icon = dragon_armor(chestplate, dragon_armor_metal(jar, material), DRAGON_CLOTHS[material], trim)
+        worn.save(TEXTURES / f"entity/dragon_pet_armor/{material}.png")
+        icon.save(TEXTURES / f"item/{material}_dragon_armor.png")
     for path, texture in wolf_armor(jar):
         (TEXTURES / path).parent.mkdir(parents=True, exist_ok=True)
         texture.save(TEXTURES / f"{path}.png")
@@ -1268,7 +1545,7 @@ def main():
     for name, palette in trim_palettes(jar).items():
         palette.save(TEXTURES / f"palettes/trim/{name}.png")
 
-    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf and baby armor, the magnet, the Ender Bucket, the tomes, the arrows, the Enderite Elytra, the enchanting screen, the dragon pet with its cracking egg and the trim palettes")
+    print(f"Wrote {count + 16} block textures, 3 item textures, the radiation icon and hearts, the armor icons, the uranium gear, the spears, the animal, wolf, dragon and baby armor, the magnet, the Ender Bucket, the tomes, the arrows, the Enderite Elytra, the enchanting screen, the dragon pet with its cracking egg and the trim palettes")
 
 
 if __name__ == "__main__":

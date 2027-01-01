@@ -3,6 +3,10 @@ package de.thedon.oresandtools.entity;
 import de.thedon.oresandtools.Config;
 import de.thedon.oresandtools.item.ModDataComponents;
 import de.thedon.oresandtools.item.ModItems;
+import de.thedon.oresandtools.item.custom.ModDragonArmorItem;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.entity.EntityEvent;
 import net.neoforged.neoforge.event.EventHooks;
@@ -60,6 +64,7 @@ import org.jetbrains.annotations.Nullable;
  * fruit to speed it up. It never gets as big as an Ender Dragon, and when it dies it turns back into its egg.
  * <p>
  * Only a grown one fights, like a wolf, gives Dragon's Breath and, fed a Dragon's Apple, lays an egg once it sits.
+ * It can wear armor, which it gives back when it dies.
  */
 public class DragonPet extends TamableAnimal {
     // The grown one has the dimensions of the entity type
@@ -236,6 +241,13 @@ public class DragonPet extends TamableAnimal {
             return InteractionResult.SUCCESS;
         }
 
+        if (stack.getItem() instanceof ModDragonArmorItem && !isBaby() && !isWearingBodyArmor()
+                && isEquippableInSlot(stack, EquipmentSlot.BODY)) {
+            setItemSlot(EquipmentSlot.BODY, stack.copyWithCount(1));
+            stack.consume(1, player);
+            return InteractionResult.SUCCESS;
+        }
+
         if (stack.is(ModItems.DRAGONS_APPLE.get()) && !isBaby()) {
             if (!level().isClientSide()) {
                 giveApple(player, stack);
@@ -259,6 +271,33 @@ public class DragonPet extends TamableAnimal {
             return InteractionResult.SUCCESS.withoutItem();
         }
         return result;
+    }
+
+    // Only its owner can shear the armor off
+    @Override
+    protected boolean canShearEquipment(@NotNull Player player) {
+        return isOwnedBy(player) && super.canShearEquipment(player);
+    }
+
+    // A dispenser puts armor on a grown pet, as it does on a tamed horse
+    @Override
+    protected boolean canDispenserEquipIntoSlot(@NotNull EquipmentSlot slot) {
+        return slot == EquipmentSlot.BODY ? isTame() && !isBaby() : super.canDispenserEquipIntoSlot(slot);
+    }
+
+    // The armor is all it can wear, and dropEquipment gives that back
+    @Override
+    protected void dropCustomDeathLoot(@NotNull ServerLevel level, @NotNull DamageSource source, boolean killedByPlayer) {
+    }
+
+    // Always whole and whatever the game rules say, next to its egg
+    @Override
+    protected void dropEquipment(@NotNull ServerLevel level) {
+        ItemStack armor = getBodyArmorItem();
+        if (!armor.isEmpty() && !EnchantmentHelper.has(armor, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
+            dropAtDeath(level, armor.copy(), new Vec3(0.1, 0.2, 0), false);
+        }
+        setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
     }
 
     private void giveApple(Player player, ItemStack stack) {
@@ -299,7 +338,8 @@ public class DragonPet extends TamableAnimal {
         // Its owner chooses the place by telling it to sit
         if (ready && isInSittingPose()) {
             float yaw = yBodyRot * Mth.DEG_TO_RAD;
-            dropEgg(level, position(), new Vec3(Mth.cos(yaw) * 0.09, 0.2, Mth.sin(yaw) * 0.09));
+            dropItem(level, position(), new ItemStack(Items.DRAGON_EGG),
+                    new Vec3(Mth.cos(yaw) * 0.09, 0.2, Mth.sin(yaw) * 0.09), true);
             playSound(SoundEvents.TURTLE_LAY_EGG, 1, 0.8F);
             if (getOwner() instanceof ServerPlayer owner) {
                 owner.sendSystemMessage(Component.translatable("message.oresandtools.dragon_pet.laid_egg", getDisplayName()));
@@ -382,29 +422,31 @@ public class DragonPet extends TamableAnimal {
         super.die(source);
         // Only a pet leaves its egg behind, or summoned ones would multiply the eggs
         if (!wasDead && dead && isTame() && level() instanceof ServerLevel level) {
-            dropOwnEgg(level);
+            // The egg it came from, which it leaves behind
+            dropAtDeath(level, new ItemStack(Items.DRAGON_EGG), new Vec3(0, 0.2, 0), true);
         }
     }
 
-    // The egg it came from, which it leaves behind when it dies
-    private void dropOwnEgg(ServerLevel level) {
+    // What it leaves behind when it dies
+    private void dropAtDeath(ServerLevel level, ItemStack stack, Vec3 movement, boolean indestructible) {
         Vec3 pos = position();
         // Out of the void it goes back to its owner
         if (pos.y < level.getMinY() && getOwner() instanceof ServerPlayer owner) {
             level = owner.level();
             pos = owner.position();
         }
-        dropEgg(level, pos, new Vec3(0, 0.2, 0));
+        dropItem(level, pos, stack, movement, indestructible);
     }
 
-    private static void dropEgg(ServerLevel level, Vec3 pos, Vec3 movement) {
-        ItemEntity egg = new ItemEntity(level, pos.x, pos.y + 0.2, pos.z, new ItemStack(Items.DRAGON_EGG),
-                movement.x, movement.y, movement.z);
-        // Neither fire, explosions nor time may take it
-        egg.setPermanentlyInvulnerable(true);
-        egg.setUnlimitedLifetime();
-        egg.setDefaultPickUpDelay();
-        level.addFreshEntity(egg);
+    private static void dropItem(ServerLevel level, Vec3 pos, ItemStack stack, Vec3 movement, boolean indestructible) {
+        ItemEntity item = new ItemEntity(level, pos.x, pos.y + 0.2, pos.z, stack, movement.x, movement.y, movement.z);
+        if (indestructible) {
+            // Neither fire, explosions nor time may take it
+            item.setPermanentlyInvulnerable(true);
+            item.setUnlimitedLifetime();
+        }
+        item.setDefaultPickUpDelay();
+        level.addFreshEntity(item);
     }
 
     @Override

@@ -446,6 +446,20 @@ public class ModRecipeProvider extends RecipeProvider {
         uraniumSmithing(ModItems.STEEL_NAUTILUS_ARMOR.get(), RecipeCategory.COMBAT, ModItems.URANIUM_NAUTILUS_ARMOR.get());
         moltenSmithing(Items.DIAMOND_NAUTILUS_ARMOR, RecipeCategory.COMBAT, ModItems.MOLTEN_NAUTILUS_ARMOR.get());
         enderiteSmithing(Items.NETHERITE_NAUTILUS_ARMOR, RecipeCategory.COMBAT, ModItems.ENDERITE_NAUTILUS_ARMOR.get());
+        dragonArmorBuilder(ModItems.STEEL_DRAGON_ARMOR.get(), tag(ModTags.Items.STEEL_TOOL_MATERIALS))
+                .unlockedBy(getHasName(ModItems.STEEL_DRAGON_ARMOR.get()), has(ModTags.Items.STEEL_TOOL_MATERIALS)).save(output);
+        dragonArmorBuilder(ModItems.EMERALD_DRAGON_ARMOR.get(), tag(ModTags.Items.EMERALD_TOOL_MATERIALS))
+                .unlockedBy(getHasName(ModItems.EMERALD_DRAGON_ARMOR.get()), has(ModTags.Items.EMERALD_TOOL_MATERIALS)).save(output);
+        dragonArmorBuilder(ModItems.HARDENED_DIAMOND_DRAGON_ARMOR.get(), tag(ModTags.Items.H_DIAMOND_TOOL_MATERIALS))
+                .unlockedBy(getHasName(ModItems.HARDENED_DIAMOND_DRAGON_ARMOR.get()), has(ModTags.Items.H_DIAMOND_TOOL_MATERIALS)).save(output);
+        dragonArmorBuilder(ModItems.OBSIDIAN_DRAGON_ARMOR.get(), tag(ModTags.Items.OBSIDIAN_TOOL_MATERIALS))
+                .unlockedBy(getHasName(ModItems.OBSIDIAN_DRAGON_ARMOR.get()), has(ModTags.Items.OBSIDIAN_TOOL_MATERIALS)).save(output);
+        dragonArmorBuilder(ModItems.DIAMOND_DRAGON_ARMOR.get(), Ingredient.of(Items.DIAMOND))
+                .unlockedBy(getHasName(Items.DIAMOND), has(Items.DIAMOND)).save(output);
+        netheriteSmithing(ModItems.DIAMOND_DRAGON_ARMOR.get(), RecipeCategory.COMBAT, ModItems.NETHERITE_DRAGON_ARMOR.get());
+        uraniumSmithing(ModItems.STEEL_DRAGON_ARMOR.get(), RecipeCategory.COMBAT, ModItems.URANIUM_DRAGON_ARMOR.get());
+        moltenSmithing(ModItems.DIAMOND_DRAGON_ARMOR.get(), RecipeCategory.COMBAT, ModItems.MOLTEN_DRAGON_ARMOR.get());
+        enderiteSmithing(ModItems.NETHERITE_DRAGON_ARMOR.get(), RecipeCategory.COMBAT, ModItems.ENDERITE_DRAGON_ARMOR.get());
         steelSmithing(Items.WOLF_ARMOR, RecipeCategory.COMBAT, ModItems.STEEL_WOLF_ARMOR.get());
         Item wolfArmor = ModItems.STEEL_WOLF_ARMOR.get();
         CustomCraftingRecipeBuilder.customCrafting(RecipeCategory.MISC, (commonInfo, bookInfo) ->
@@ -644,6 +658,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("###")
                 .pattern("# #")
                 .unlockedBy(getHasName(material), has(material));
+    }
+
+    /* Around a bottle of Dragon's Breath, which the grown dragon pet gives. It still needs its criterion */
+    protected RecipeBuilder dragonArmorBuilder(ItemLike armor, Ingredient material) {
+        return shaped(RecipeCategory.COMBAT, armor)
+                .define('#', material)
+                .define('B', Items.DRAGON_BREATH)
+                .pattern("# #")
+                .pattern("#B#")
+                .pattern(" # ");
     }
 
     /* Vanilla can't craft nautilus armor, so this is our own shape */

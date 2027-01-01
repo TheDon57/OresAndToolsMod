@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:diamond",
+    "B": "minecraft:dragon_breath"
+  },
+  "pattern": [
+    "# #",
+    "#B#",
+    " # "
+  ],
+  "result": {
+    "id": "oresandtools:diamond_dragon_armor"
+  }
+}

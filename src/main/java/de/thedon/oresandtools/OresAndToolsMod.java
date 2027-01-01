@@ -158,6 +158,7 @@ public class OresAndToolsMod {
             event.registerLayerDefinition(DragonWingsModel.LAYER, DragonWingsModel::createLayer);
             event.registerLayerDefinition(DragonPetHatchlingModel.LAYER, DragonPetHatchlingModel::createLayer);
             event.registerLayerDefinition(DragonPetModel.LAYER, DragonPetModel::createLayer);
+            event.registerLayerDefinition(DragonPetModel.ARMOR_LAYER, DragonPetModel::createArmorLayer);
         }
 
         @SubscribeEvent

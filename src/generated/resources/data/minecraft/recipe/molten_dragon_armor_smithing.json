@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#oresandtools:molten_tool_materials",
+  "base": "oresandtools:diamond_dragon_armor",
+  "result": {
+    "id": "oresandtools:molten_dragon_armor"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

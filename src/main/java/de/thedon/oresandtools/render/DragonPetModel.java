@@ -5,6 +5,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -16,11 +17,14 @@ import org.jetbrains.annotations.NotNull;
 /**
  * The grown dragon pet: closer to the Ender Dragon than the hatchling, with a neck, a long tail, a smaller head for its
  * size and large wings. From the front it fits through a gap of 2x2 blocks as long as its wings are folded. The texture
- * offsets have to fit tools/generate_textures.py.
+ * offsets have to fit tools/generate_textures.py. Its armor is the same model, drawn a bit larger.
  */
 public class DragonPetModel extends EntityModel<DragonPetRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
             Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "dragon_pet"), "main");
+    public static final ModelLayerLocation ARMOR_LAYER = new ModelLayerLocation(
+            Identifier.fromNamespaceAndPath(OresAndToolsMod.MOD_ID, "dragon_pet"), "armor");
+    private static final float ARMOR_THICKNESS = 0.3F;
     private static final float NECK_LENGTH = 8;
 
     private final ModelPart head;
@@ -59,65 +63,74 @@ public class DragonPetModel extends EntityModel<DragonPetRenderState> {
     }
 
     public static LayerDefinition createLayer() {
+        return createLayer(CubeDeformation.NONE);
+    }
+
+    public static LayerDefinition createArmorLayer() {
+        return createLayer(new CubeDeformation(ARMOR_THICKNESS));
+    }
+
+    private static LayerDefinition createLayer(CubeDeformation size) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-4, -5, -7, 8, 7, 8)
-                .texOffs(32, 0).addBox(-3, -1, -12, 6, 3, 5)
+                .texOffs(0, 0).addBox(-4, -5, -7, 8, 7, 8, size)
+                .texOffs(32, 0).addBox(-3, -1, -12, 6, 3, 5, size)
                 // Nostrils
-                .texOffs(90, 0).addBox(-1.5F, -2, -12, 1, 1, 1)
-                .texOffs(90, 0).addBox(0.5F, -2, -12, 1, 1, 1), PartPose.offset(0, 7, -11));
+                .texOffs(90, 0).addBox(-1.5F, -2, -12, 1, 1, 1, size)
+                .texOffs(90, 0).addBox(0.5F, -2, -12, 1, 1, 1, size), PartPose.offset(0, 7, -11));
         // The lower jaw, hinged at the back so that it can bite
-        head.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(54, 0).addBox(-3, 0, -5, 6, 1, 5),
+        head.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(54, 0).addBox(-3, 0, -5, 6, 1, 5, size),
                 PartPose.offset(0, 2, -7));
-        head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(76, 0).addBox(-1, -1, 0, 2, 2, 5),
+        head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(76, 0).addBox(-1, -1, 0, 2, 2, 5, size),
                 PartPose.offsetAndRotation(-2.5F, -4.5F, 0, 0.4F, -0.25F, 0));
-        head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(76, 0).addBox(-1, -1, 0, 2, 2, 5),
+        head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(76, 0).addBox(-1, -1, 0, 2, 2, 5, size),
                 PartPose.offsetAndRotation(2.5F, -4.5F, 0, 0.4F, 0.25F, 0));
 
         root.addOrReplaceChild("neck", CubeListBuilder.create()
-                .texOffs(48, 16).addBox(-2.5F, -2.5F, -NECK_LENGTH, 5, 5, 8)
-                .texOffs(96, 0).addBox(-1, -4.5F, -6, 2, 2, 3), PartPose.offset(0, 12, -6));
+                .texOffs(48, 16).addBox(-2.5F, -2.5F, -NECK_LENGTH, 5, 5, 8, size)
+                .texOffs(96, 0).addBox(-1, -4.5F, -6, 2, 2, 3, size), PartPose.offset(0, 12, -6));
 
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
-                .texOffs(0, 16).addBox(-5, -4.5F, -7, 10, 9, 14)
-                .texOffs(96, 0).addBox(-1, -6.5F, -4, 2, 2, 3)
-                .texOffs(96, 0).addBox(-1, -6.5F, 1, 2, 2, 3), PartPose.offset(0, 13.5F, 0));
-        wing(body, "right_wing", -1);
-        wing(body, "left_wing", 1);
+                .texOffs(0, 16).addBox(-5, -4.5F, -7, 10, 9, 14, size)
+                .texOffs(96, 0).addBox(-1, -6.5F, -4, 2, 2, 3, size)
+                .texOffs(96, 0).addBox(-1, -6.5F, 1, 2, 2, 3, size), PartPose.offset(0, 13.5F, 0));
+        wing(body, "right_wing", -1, size);
+        wing(body, "left_wing", 1, size);
 
-        leg(root, "right_front_leg", -3.5F, -4.5F, 0, 40, 3, 3);
-        leg(root, "left_front_leg", 3.5F, -4.5F, 0, 40, 3, 3);
-        leg(root, "right_hind_leg", -4.5F, 4, 12, 40, 4, 5);
-        leg(root, "left_hind_leg", 4.5F, 4, 12, 40, 4, 5);
+        leg(root, "right_front_leg", -3.5F, -4.5F, 0, 40, 3, 3, size);
+        leg(root, "left_front_leg", 3.5F, -4.5F, 0, 40, 3, 3, size);
+        leg(root, "right_hind_leg", -4.5F, 4, 12, 40, 4, 5, size);
+        leg(root, "left_hind_leg", 4.5F, 4, 12, 40, 4, 5, size);
 
         PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create()
-                .texOffs(74, 16).addBox(-2.5F, -2.5F, 0, 5, 5, 8)
-                .texOffs(96, 0).addBox(-1, -4.5F, 2, 2, 2, 3), PartPose.offset(0, 12, 7));
+                .texOffs(74, 16).addBox(-2.5F, -2.5F, 0, 5, 5, 8, size)
+                .texOffs(96, 0).addBox(-1, -4.5F, 2, 2, 2, 3, size), PartPose.offset(0, 12, 7));
         PartDefinition middle = tail.addOrReplaceChild("middle", CubeListBuilder.create()
-                .texOffs(100, 16).addBox(-2, -2, 0, 4, 4, 8)
-                .texOffs(96, 0).addBox(-1, -4, 2, 2, 2, 3), PartPose.offset(0, 0, 8));
-        middle.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(30, 40).addBox(-1.5F, -1.5F, 0, 3, 3, 8),
+                .texOffs(100, 16).addBox(-2, -2, 0, 4, 4, 8, size)
+                .texOffs(96, 0).addBox(-1, -4, 2, 2, 2, 3, size), PartPose.offset(0, 0, 8));
+        middle.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(30, 40).addBox(-1.5F, -1.5F, 0, 3, 3, 8, size),
                 PartPose.offset(0, 0, 8));
         return LayerDefinition.create(mesh, 128, 128);
     }
 
-    private static void leg(PartDefinition root, String name, float x, float z, int u, int v, int width, int depth) {
+    private static void leg(PartDefinition root, String name, float x, float z, int u, int v, int width, int depth,
+                            CubeDeformation size) {
         root.addOrReplaceChild(name, CubeListBuilder.create().texOffs(u, v)
-                .addBox(-width / 2.0F, 0, -depth / 2.0F, width, 7, depth), PartPose.offset(x, 17, z));
+                .addBox(-width / 2.0F, 0, -depth / 2.0F, width, 7, depth, size), PartPose.offset(x, 17, z));
     }
 
     /* A wing in two halves, so that it can fold. Side is -1 for the right one and 1 for the left one */
-    private static void wing(PartDefinition body, String name, int side) {
+    private static void wing(PartDefinition body, String name, int side, CubeDeformation size) {
         float x = side < 0 ? -10 : 0;
         PartDefinition wing = body.addOrReplaceChild(name, CubeListBuilder.create().mirror(side > 0)
-                        .texOffs(52, 40).addBox(x, -1, -1, 10, 2, 2)
-                        .texOffs(0, 56).addBox(x, 0, 1, 10, 0, 11),
+                        .texOffs(52, 40).addBox(x, -1, -1, 10, 2, 2, size)
+                        .texOffs(0, 56).addBox(x, 0, 1, 10, 0, 11, size),
                 PartPose.offset(side * 5.1F, -3, -3));
         wing.addOrReplaceChild("tip", CubeListBuilder.create().mirror(side > 0)
-                        .texOffs(52, 44).addBox(x, -0.5F, -0.5F, 10, 1, 1)
-                        .texOffs(42, 56).addBox(x, 0, 0.5F, 10, 0, 9),
+                        .texOffs(52, 44).addBox(x, -0.5F, -0.5F, 10, 1, 1, size)
+                        .texOffs(42, 56).addBox(x, 0, 0.5F, 10, 0, 9, size),
                 PartPose.offset(side * 10, 0, 0));
     }
 

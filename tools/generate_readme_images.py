@@ -38,7 +38,7 @@ SETS = ["steel", "emerald", "uranium", "molten", "hardened_diamond", "obsidian",
 CRAFTED_SETS = ["steel", "emerald", "hardened_diamond", "obsidian"]
 TOOLS = ["shovel", "pickaxe", "axe", "hoe", "hammer", "sword", "spear"]
 ARMOR = ["helmet", "chestplate", "leggings", "boots"]
-ANIMAL_ARMOR = ["horse_armor", "nautilus_armor"]
+ANIMAL_ARMOR = ["horse_armor", "nautilus_armor", "dragon_armor"]
 HAMMERS = ["wooden", "stone", "copper", "iron", "golden", "diamond"]
 
 HOSTS = ["stone", "deepslate", "granite", "diorite", "andesite", "tuff", "dripstone_block", "sulfur", "cinnabar",
@@ -526,7 +526,9 @@ def draw_recipes():
     single("arrows", "obsidian_arrow", "diamond_arrow", "emerald_arrow")
 
     for shape in ["shovel", "pickaxe", "axe", "hoe", "sword", "spear", *ARMOR, *ANIMAL_ARMOR]:
-        single(f"shape_{shape}", *[f"{material}_{shape}" for material in CRAFTED_SETS])
+        # Dragon armor is also crafted from diamonds
+        materials = [*CRAFTED_SETS, "diamond"] if shape == "dragon_armor" else CRAFTED_SETS
+        single(f"shape_{shape}", *[f"{material}_{shape}" for material in materials])
     single("hammer", *[f"{material}_hammer" for material in [*HAMMERS, *CRAFTED_SETS]])
 
     save_recipe("steel_ingot", [smelting(f"{MOD}:steel_chunk", f"{MOD}:steel_ingot")])
@@ -550,7 +552,7 @@ def draw_recipes():
     save_recipe("smithing_uranium", smithing_frames((f"uranium_{piece}_smithing" for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]), MOD))
     save_recipe("smithing_steel_wolf_armor", smithing_frames(["steel_wolf_armor_smithing"], MOD))
     save_recipe("smithing_enderite_elytra", smithing_frames(["enderite_elytra_smithing"], MOD))
-    save_recipe("smithing_netherite_hammer", smithing_frames(["netherite_hammer_smithing"]))
+    save_recipe("smithing_netherite", smithing_frames(["netherite_hammer_smithing", "netherite_dragon_armor_smithing"]))
 
 
 def decorated_shield():
@@ -575,6 +577,8 @@ def draw_icons():
                  *[f"{material}_{piece}" for material in SETS for piece in [*TOOLS, *ARMOR, *ANIMAL_ARMOR]],
                  *[f"{material}_hammer" for material in [*HAMMERS, "netherite"]]]:
         save_icon(f"{MOD}:{name}")
+    for material in ["diamond", "netherite"]:
+        save_icon(f"{MOD}:{material}_dragon_armor")
     for name in [*HOSTS, *MINERAL_ICONS]:
         save_icon(f"minecraft:{name}")
 

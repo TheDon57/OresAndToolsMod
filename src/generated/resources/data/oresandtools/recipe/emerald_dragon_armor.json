@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "#oresandtools:emerald_tool_materials",
+    "B": "minecraft:dragon_breath"
+  },
+  "pattern": [
+    "# #",
+    "#B#",
+    " # "
+  ],
+  "result": {
+    "id": "oresandtools:emerald_dragon_armor"
+  }
+}

@@ -38,8 +38,10 @@ Planned features in the suggested order. "Decide" marks what is still open, with
   - Sneaking, it takes sources away without changing what it holds
   - Sneak and use on a block pours once more and leaves it empty; crafting it alone empties it without pouring
   - Lava in it is no furnace fuel; no milk
+- [x] **Dragon armor** for the grown dragon pet in all seven sets, Diamond and Netherite, crafted around a Dragon's
+  Breath or upgraded in the smithing table. Taken off with shears. No saddle
 - [ ] **Achievements**: an own tab with a tree through the mod, which shows players what there is to do (uranium and
-  radiation, Hardened Diamond, Molten, Enderite, Elytra, enchanting table, tomes, Ender Bucket, potions, dragon pet)
+  radiation, Hardened Diamond, Molten, Enderite, Elytra, enchanting table, tomes, Ender Bucket, potions, dragon pet and its armor)
 - [ ] **Fewer tooltips**: drop those which the achievements cover, as vanilla leaves things to be discovered
   - These stay: the saved experience of a tome, what can't be guessed (switching off the Magnet and auto-smelt), what
     the Dragon Wings upgrade, like a smithing template, and the joke tooltips

@@ -220,21 +220,23 @@ Molten and Enderite armor don't burn in lava.
 
 The vanilla armor bar ends at 20 points. Every point above that turns the bar diamond-colored from the left, so with a full Enderite set the first two and a half icons are diamond.
 
-### Horse and nautilus armor
+### Horse, nautilus and dragon armor
 
-Every set also has armor for horses and nautiluses. It works like vanilla's: it never wears out, can't be trimmed and is taken off with shears. The set bonuses don't apply to animals.
+Every set also has armor for horses, nautiluses and the grown [Dragon Pet](#dragon-pet), for which there is Diamond and Netherite armor too. It works like vanilla's animal armor: it never wears out, can't be trimmed and is taken off with shears. The set bonuses don't apply to animals.
 
-| Set | Horse<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nautilus<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Armor points | Toughness | Knockback resistance |
-|---|:-:|:-:|--:|--:|--:|
-| Steel | <img src="docs/images/icons/steel_horse_armor.png" width="32" alt="Steel Horse Armor" title="Steel Horse Armor"> | <img src="docs/images/icons/steel_nautilus_armor.png" width="32" alt="Steel Nautilus Armor" title="Steel Nautilus Armor"> | 7 | 0 | – |
-| Emerald | <img src="docs/images/icons/emerald_horse_armor.png" width="32" alt="Emerald Horse Armor" title="Emerald Horse Armor"> | <img src="docs/images/icons/emerald_nautilus_armor.png" width="32" alt="Emerald Nautilus Armor" title="Emerald Nautilus Armor"> | 11 | 2 | – |
-| Uranium | <img src="docs/images/icons/uranium_horse_armor.png" width="32" alt="Uranium Horse Armor" title="Uranium Horse Armor"> | <img src="docs/images/icons/uranium_nautilus_armor.png" width="32" alt="Uranium Nautilus Armor" title="Uranium Nautilus Armor"> | 9 | 1 | 10 % |
-| Molten | <img src="docs/images/icons/molten_horse_armor.png" width="32" alt="Molten Horse Armor" title="Molten Horse Armor"> | <img src="docs/images/icons/molten_nautilus_armor.png" width="32" alt="Molten Nautilus Armor" title="Molten Nautilus Armor"> | 19 | 3 | – |
-| Hardened Diamond | <img src="docs/images/icons/hardened_diamond_horse_armor.png" width="32" alt="Hardened Diamond Horse Armor" title="Hardened Diamond Horse Armor"> | <img src="docs/images/icons/hardened_diamond_nautilus_armor.png" width="32" alt="Hardened Diamond Nautilus Armor" title="Hardened Diamond Nautilus Armor"> | 15 | 2.5 | 10 % |
-| Obsidian | <img src="docs/images/icons/obsidian_horse_armor.png" width="32" alt="Obsidian Horse Armor" title="Obsidian Horse Armor"> | <img src="docs/images/icons/obsidian_nautilus_armor.png" width="32" alt="Obsidian Nautilus Armor" title="Obsidian Nautilus Armor"> | 10 | 2 | 15 % |
-| Enderite | <img src="docs/images/icons/enderite_horse_armor.png" width="32" alt="Enderite Horse Armor" title="Enderite Horse Armor"> | <img src="docs/images/icons/enderite_nautilus_armor.png" width="32" alt="Enderite Nautilus Armor" title="Enderite Nautilus Armor"> | 24 | 3 | 20 % |
+| Set | Horse<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nautilus<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Dragon<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Armor points | Toughness | Knockback resistance |
+|---|:-:|:-:|:-:|--:|--:|--:|
+| Steel | <img src="docs/images/icons/steel_horse_armor.png" width="32" alt="Steel Horse Armor" title="Steel Horse Armor"> | <img src="docs/images/icons/steel_nautilus_armor.png" width="32" alt="Steel Nautilus Armor" title="Steel Nautilus Armor"> | <img src="docs/images/icons/steel_dragon_armor.png" width="32" alt="Steel Dragon Armor" title="Steel Dragon Armor"> | 7 | 0 | – |
+| Emerald | <img src="docs/images/icons/emerald_horse_armor.png" width="32" alt="Emerald Horse Armor" title="Emerald Horse Armor"> | <img src="docs/images/icons/emerald_nautilus_armor.png" width="32" alt="Emerald Nautilus Armor" title="Emerald Nautilus Armor"> | <img src="docs/images/icons/emerald_dragon_armor.png" width="32" alt="Emerald Dragon Armor" title="Emerald Dragon Armor"> | 11 | 2 | – |
+| Uranium | <img src="docs/images/icons/uranium_horse_armor.png" width="32" alt="Uranium Horse Armor" title="Uranium Horse Armor"> | <img src="docs/images/icons/uranium_nautilus_armor.png" width="32" alt="Uranium Nautilus Armor" title="Uranium Nautilus Armor"> | <img src="docs/images/icons/uranium_dragon_armor.png" width="32" alt="Uranium Dragon Armor" title="Uranium Dragon Armor"> | 9 | 1 | 10 % |
+| Molten | <img src="docs/images/icons/molten_horse_armor.png" width="32" alt="Molten Horse Armor" title="Molten Horse Armor"> | <img src="docs/images/icons/molten_nautilus_armor.png" width="32" alt="Molten Nautilus Armor" title="Molten Nautilus Armor"> | <img src="docs/images/icons/molten_dragon_armor.png" width="32" alt="Molten Dragon Armor" title="Molten Dragon Armor"> | 19 | 3 | – |
+| Hardened Diamond | <img src="docs/images/icons/hardened_diamond_horse_armor.png" width="32" alt="Hardened Diamond Horse Armor" title="Hardened Diamond Horse Armor"> | <img src="docs/images/icons/hardened_diamond_nautilus_armor.png" width="32" alt="Hardened Diamond Nautilus Armor" title="Hardened Diamond Nautilus Armor"> | <img src="docs/images/icons/hardened_diamond_dragon_armor.png" width="32" alt="Hardened Diamond Dragon Armor" title="Hardened Diamond Dragon Armor"> | 15 | 2.5 | 10 % |
+| Obsidian | <img src="docs/images/icons/obsidian_horse_armor.png" width="32" alt="Obsidian Horse Armor" title="Obsidian Horse Armor"> | <img src="docs/images/icons/obsidian_nautilus_armor.png" width="32" alt="Obsidian Nautilus Armor" title="Obsidian Nautilus Armor"> | <img src="docs/images/icons/obsidian_dragon_armor.png" width="32" alt="Obsidian Dragon Armor" title="Obsidian Dragon Armor"> | 10 | 2 | 15 % |
+| Enderite | <img src="docs/images/icons/enderite_horse_armor.png" width="32" alt="Enderite Horse Armor" title="Enderite Horse Armor"> | <img src="docs/images/icons/enderite_nautilus_armor.png" width="32" alt="Enderite Nautilus Armor" title="Enderite Nautilus Armor"> | <img src="docs/images/icons/enderite_dragon_armor.png" width="32" alt="Enderite Dragon Armor" title="Enderite Dragon Armor"> | 24 | 3 | 20 % |
+| Diamond | vanilla's | vanilla's | <img src="docs/images/icons/diamond_dragon_armor.png" width="32" alt="Diamond Dragon Armor" title="Diamond Dragon Armor"> | 11 | 2 | – |
+| Netherite | vanilla's | vanilla's | <img src="docs/images/icons/netherite_dragon_armor.png" width="32" alt="Netherite Dragon Armor" title="Netherite Dragon Armor"> | 19 | 3 | 10 % |
 
-For comparison, vanilla's iron armor has 5 points, diamond 11 and netherite 19. Molten and Enderite armor don't burn in lava.
+For comparison, vanilla's iron armor has 5 points, diamond 11 and netherite 19. Molten, Netherite and Enderite armor don't burn in lava.
 
 ### Steel Wolf Armor
 
@@ -330,10 +332,12 @@ A small Ender Dragon of your own. **Set the Dragon Egg by hand on a Block of Mol
 | Fights | no | yes |
 | Gives Dragon's Breath | no | yes |
 | Lays eggs | no | yes |
+| Wears [armor](#horse-nautilus-and-dragon-armor) | no | yes |
 
 - It flies after you and only teleports when you get more than 24 blocks away. Both sizes fit through a gap of 2x2 blocks. Use it to make it sit or follow; like a wolf it gets up when it is hurt.
 - **Growing up** takes an hour. **Chorus fruit** heals it and takes off a tenth of the remaining time.
 - **Fighting:** like a wolf, it bites what you attack and what attacks you, for 3 hearts of damage. It stays out of it while sitting and leaves creepers, ghasts and other pets alone.
+- **Armor:** use it on your dragon, or let a dispenser put it on. Shears take it off again. A dying dragon gives it back along with the egg.
 - **Dragon's Breath:** use a Glass Bottle on it, once every 20 minutes.
 - **Eggs:** feed it a **Dragon's Apple**. Purple particles show that it carries an egg, and after an hour there are many more of them. It then **lays the egg as soon as it sits**, so you choose where.
 - **Death:** a dragon turns back into its Dragon Egg, which can't be destroyed and doesn't despawn. Hatch it again to get a new hatchling. There is no limit on the number of dragons.
@@ -435,7 +439,7 @@ If it leaves the lava before it is done, it cools down to a Netherite Ingot agai
 | **Molten tools and armor** | Netherite Upgrade, diamond tool or armor (including the Diamond Hammer and animal armor), Molten Ingot | <img src="docs/images/recipes/smithing_molten.gif" width="268" alt="Smithing recipes for Molten gear"> |
 | **Uranium tools and armor** | No template, Steel tool or armor (including the Steel Hammer and animal armor), Uranium Ingot | <img src="docs/images/recipes/smithing_uranium.gif" width="268" alt="Smithing recipes for Uranium gear"> |
 | **Steel Wolf Armor** | No template, Wolf Armor, Steel Ingot | <img src="docs/images/recipes/smithing_steel_wolf_armor.png" width="268" alt="Smithing recipe for the Steel Wolf Armor"> |
-| **Netherite Hammer** | Netherite Upgrade, Diamond Hammer, netherite ingot | <img src="docs/images/recipes/smithing_netherite_hammer.png" width="268" alt="Smithing recipe for the Netherite Hammer"> |
+| **Netherite Hammer and Dragon Armor** | Netherite Upgrade, Diamond Hammer or Diamond Dragon Armor, netherite ingot | <img src="docs/images/recipes/smithing_netherite.gif" width="268" alt="Smithing recipes for Netherite gear"> |
 | **Enderite tools and armor** | Enderite Upgrade, netherite tool or armor (including the Netherite Hammer and animal armor), Enderite Ingot | <img src="docs/images/recipes/smithing_enderite.gif" width="268" alt="Smithing recipes for Enderite gear"> |
 | **Enderite Elytra** | Enderite Upgrade, Elytra, Dragon Wings | <img src="docs/images/recipes/smithing_enderite_elytra.png" width="268" alt="Smithing recipe for the Enderite Elytra"> |
 
@@ -459,11 +463,11 @@ Steel, Emerald, Hardened Diamond and Obsidian gear is crafted in the vanilla sha
 |:-:|:-:|
 | <img src="docs/images/recipes/shape_leggings.gif" width="228" alt="Recipe: leggings"> | <img src="docs/images/recipes/shape_boots.gif" width="228" alt="Recipe: boots"> |
 
-| Horse armor<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nautilus armor<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|:-:|:-:|
-| <img src="docs/images/recipes/shape_horse_armor.gif" width="228" alt="Recipe: horse armor"> | <img src="docs/images/recipes/shape_nautilus_armor.gif" width="228" alt="Recipe: nautilus armor"> |
+| Horse armor<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nautilus armor<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Dragon armor<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|:-:|:-:|:-:|
+| <img src="docs/images/recipes/shape_horse_armor.gif" width="228" alt="Recipe: horse armor"> | <img src="docs/images/recipes/shape_nautilus_armor.gif" width="228" alt="Recipe: nautilus armor"> | <img src="docs/images/recipes/shape_dragon_armor.gif" width="228" alt="Recipe: dragon armor"> |
 
-Horse armor uses the shape of vanilla's leather horse armor, nautilus armor is crafted around a Nautilus Shell. Vanilla's diamond and netherite animal armor, which some upgrades start from, is found as loot.
+Horse armor uses the shape of vanilla's leather horse armor, nautilus armor is crafted around a Nautilus Shell and dragon armor around a bottle of Dragon's Breath. Vanilla's diamond and netherite animal armor, which some upgrades start from, is found as loot.
 
 ### Hammers
 

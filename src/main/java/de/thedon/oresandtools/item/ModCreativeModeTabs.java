@@ -213,6 +213,15 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.HARDENED_DIAMOND_HORSE_ARMOR);
                 output.accept(ModItems.OBSIDIAN_HORSE_ARMOR);
                 output.accept(ModItems.ENDERITE_HORSE_ARMOR);
+                output.accept(ModItems.STEEL_DRAGON_ARMOR);
+                output.accept(ModItems.EMERALD_DRAGON_ARMOR);
+                output.accept(ModItems.URANIUM_DRAGON_ARMOR);
+                output.accept(ModItems.DIAMOND_DRAGON_ARMOR);
+                output.accept(ModItems.MOLTEN_DRAGON_ARMOR);
+                output.accept(ModItems.HARDENED_DIAMOND_DRAGON_ARMOR);
+                output.accept(ModItems.OBSIDIAN_DRAGON_ARMOR);
+                output.accept(ModItems.NETHERITE_DRAGON_ARMOR);
+                output.accept(ModItems.ENDERITE_DRAGON_ARMOR);
                 output.accept(ModItems.STEEL_NAUTILUS_ARMOR);
                 output.accept(ModItems.EMERALD_NAUTILUS_ARMOR);
                 output.accept(ModItems.URANIUM_NAUTILUS_ARMOR);

@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -52,6 +53,17 @@ public class ModItems {
     public static final DeferredItem<Item> ENDER_BUCKET = ITEMS.registerItem("ender_bucket", properties -> new EnderBucketItem(Fluids.EMPTY, properties.stacksTo(1).fireResistant()));
     public static final DeferredItem<Item> ENDER_WATER_BUCKET = ITEMS.registerItem("ender_water_bucket", properties -> new EnderBucketItem(Fluids.WATER, properties.stacksTo(1).fireResistant()));
     public static final DeferredItem<Item> ENDER_LAVA_BUCKET = ITEMS.registerItem("ender_lava_bucket", properties -> new EnderBucketItem(Fluids.LAVA, properties.stacksTo(1).fireResistant()));
+
+    /* DRAGON ARMOR, also in diamond and netherite as vanilla has none for the upgrades to start from */
+    public static final DeferredItem<Item> STEEL_DRAGON_ARMOR = ITEMS.registerItem("steel_dragon_armor", properties -> new ModDragonArmorItem(ModArmorMaterials.STEEL, "steel", properties));
+    public static final DeferredItem<Item> EMERALD_DRAGON_ARMOR = ITEMS.registerItem("emerald_dragon_armor", properties -> new ModDragonArmorItem(ModArmorMaterials.EMERALD, "emerald", properties));
+    public static final DeferredItem<Item> URANIUM_DRAGON_ARMOR = ITEMS.registerItem("uranium_dragon_armor", properties -> new ModDragonArmorItem(ModArmorMaterials.URANIUM, "uranium", properties));
+    public static final DeferredItem<Item> DIAMOND_DRAGON_ARMOR = ITEMS.registerItem("diamond_dragon_armor", properties -> new ModDragonArmorItem(ArmorMaterials.DIAMOND, "diamond", properties));
+    public static final DeferredItem<Item> MOLTEN_DRAGON_ARMOR = ITEMS.registerItem("molten_dragon_armor", properties -> new ModDragonArmorItem(ModArmorMaterials.MOLTEN, "molten", properties.fireResistant()));
+    public static final DeferredItem<Item> HARDENED_DIAMOND_DRAGON_ARMOR = ITEMS.registerItem("hardened_diamond_dragon_armor", properties -> new ModDragonArmorItem(ModArmorMaterials.H_DIAMOND, "hardened_diamond", properties));
+    public static final DeferredItem<Item> OBSIDIAN_DRAGON_ARMOR = ITEMS.registerItem("obsidian_dragon_armor", properties -> new ModDragonArmorItem(ModArmorMaterials.OBSIDIAN, "obsidian", properties));
+    public static final DeferredItem<Item> NETHERITE_DRAGON_ARMOR = ITEMS.registerItem("netherite_dragon_armor", properties -> new ModDragonArmorItem(ArmorMaterials.NETHERITE, "netherite", properties.fireResistant()));
+    public static final DeferredItem<Item> ENDERITE_DRAGON_ARMOR = ITEMS.registerItem("enderite_dragon_armor", properties -> new ModDragonArmorItem(ModArmorMaterials.ENDERITE, "enderite", properties.fireResistant()));
 
     /* TOMES */
     public static final DeferredItem<Item> TOME = ITEMS.registerItem("tome", TomeItem::new);
