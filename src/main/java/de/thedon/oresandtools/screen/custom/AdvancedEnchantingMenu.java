@@ -8,6 +8,7 @@ import de.thedon.oresandtools.screen.ModMenuTypes;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.IdMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
@@ -26,20 +27,29 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-/** The menu of the Advanced Enchanting Table: a slot for the item and one for lapis or Enderite Dust. */
+/**
+ * The menu of the Advanced Enchanting Table: a slot for the item and one for the material, which is lapis or Enderite
+ * Dust to enchant and Amethyst Shards to remove an enchantment.
+ */
 public class AdvancedEnchantingMenu extends AbstractContainerMenu {
     public static final int ITEM_SLOT = 0;
     public static final int MATERIAL_SLOT = 1;
     private static final int INVENTORY_START = 2;
     private static final int INVENTORY_END = INVENTORY_START + 36;
-    /* A button stands for an enchantment and a level: the enchantment's id in this unit plus the level */
-    private static final int LEVELS = 256;
+    /*
+     * A button stands for an enchantment and a level: the enchantment's id in this unit plus the level. Removing has
+     * buttons of its own, or a second click meant to enchant could take the enchantment off again
+     */
+    private static final int UNIT = 512;
+    private static final int REMOVE = 256;
 
     private final Container container = new SimpleContainer(2) {
         @Override
@@ -81,7 +91,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
     }
 
     private static boolean isMaterial(ItemStack stack) {
-        return stack.is(Items.LAPIS_LAZULI) || stack.is(ModItems.ENDERITE_DUST.get());
+        return stack.is(Items.LAPIS_LAZULI) || stack.is(ModItems.ENDERITE_DUST.get()) || stack.is(Items.AMETHYST_SHARD);
     }
 
     private void countShelves() {
@@ -107,8 +117,9 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         return container.getItem(MATERIAL_SLOT);
     }
 
-    public static int buttonId(IdMap<Holder<Enchantment>> enchantments, Holder<Enchantment> enchantment, int level) {
-        return enchantments.getId(enchantment) * LEVELS + level;
+    public static int buttonId(IdMap<Holder<Enchantment>> enchantments, Holder<Enchantment> enchantment, int level,
+                               boolean remove) {
+        return enchantments.getId(enchantment) * UNIT + level + (remove ? REMOVE : 0);
     }
 
     /** Whether the player has the levels and the material for it, which in creative nobody needs. */
@@ -122,10 +133,17 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
         if (buttonId < 0) {
             return false;
         }
-        int level = buttonId % LEVELS;
+        int level = buttonId % REMOVE;
+        boolean remove = buttonId % UNIT >= REMOVE;
         Holder<Enchantment> enchantment = player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
-                .asHolderIdMap().byId(buttonId / LEVELS);
-        if (enchantment == null || !AdvancedEnchanting.isOffered(item(), enchantment, level, shelves())) {
+                .asHolderIdMap().byId(buttonId / UNIT);
+        if (enchantment == null) {
+            return false;
+        }
+        if (remove) {
+            return remove(player, enchantment, level);
+        }
+        if (!AdvancedEnchanting.isOffered(item(), enchantment, level, shelves())) {
             return false;
         }
         AdvancedEnchanting.Price price = AdvancedEnchanting.price(enchantment, level);
@@ -137,12 +155,7 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
             ItemStack item = item();
             ItemStack result = item.is(Items.BOOK) ? item.transmuteCopy(Items.ENCHANTED_BOOK) : item.copy();
             result.enchant(enchantment, level);
-            // Takes the levels, like vanilla's table does in creative as well
-            player.onEnchantmentPerformed(result, price.levels());
-            material().consume(price.amount(), player);
-            if (material().isEmpty()) {
-                container.setItem(MATERIAL_SLOT, ItemStack.EMPTY);
-            }
+            pay(player, result, price);
             container.setItem(ITEM_SLOT, result);
             CommonHooks.onPlayerEnchantItem(player, result, List.of(new EnchantmentInstance(enchantment, level)));
 
@@ -155,6 +168,44 @@ public class AdvancedEnchantingMenu extends AbstractContainerMenu {
             broadcastChanges();
         });
         return true;
+    }
+
+    private boolean remove(Player player, Holder<Enchantment> enchantment, int level) {
+        if (!AdvancedEnchanting.isRemovable(item(), enchantment, level, shelves())) {
+            return false;
+        }
+        AdvancedEnchanting.Price price = AdvancedEnchanting.removalPrice(enchantment, level);
+        if (!canPay(player, price)) {
+            return false;
+        }
+
+        access.execute((world, pos) -> {
+            ItemStack result = item().copy();
+            ItemEnchantments left = EnchantmentHelper.updateEnchantments(result,
+                    enchantments -> enchantments.removeIf(enchantment::equals));
+            // As at the grindstone, a book with nothing left is an ordinary one again
+            if (result.is(Items.ENCHANTED_BOOK) && left.isEmpty()) {
+                result = result.transmuteCopy(Items.BOOK);
+                result.set(DataComponents.REPAIR_COST, 0);
+            }
+            pay(player, result, price);
+            container.setItem(ITEM_SLOT, result);
+            world.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1.0F,
+                    world.getRandom().nextFloat() * 0.1F + 0.9F);
+            broadcastChanges();
+        });
+        return true;
+    }
+
+    private void pay(Player player, ItemStack result, AdvancedEnchanting.Price price) {
+        // Takes the levels, like vanilla's table does in creative as well
+        if (price.levels() > 0) {
+            player.onEnchantmentPerformed(result, price.levels());
+        }
+        material().consume(price.amount(), player);
+        if (material().isEmpty()) {
+            container.setItem(MATERIAL_SLOT, ItemStack.EMPTY);
+        }
     }
 
     @Override

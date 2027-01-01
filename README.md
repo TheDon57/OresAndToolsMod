@@ -397,6 +397,16 @@ The last thing to build: it takes the Dragon Egg, which now floats above it. Ins
 
 The levels are spent, so Sharpness V costs 13, Mending 30 and Soul Speed III 40. Besides them it takes **1 Lapis Lazuli** per enchantment level, or for treasure **4 Enderite Dust** per level.
 
+#### Removing enchantments
+
+The table also takes a single enchantment off an item or an enchanted book: pick it in the list (those on the item are highlighted) and click **Remove** on the level it has. Unlike the [grindstone](https://minecraft.wiki/w/Grindstone) it leaves all the others, and it gives nothing back. It costs **Amethyst Shards** and doesn't need any shelves:
+
+| Removed | Amethyst Shards per level | Levels |
+|---|--:|--:|
+| Common / uncommon / rare / very rare | 1 / 2 / 3 / 4 | none |
+| Treasure / rarest treasure | 6 / 8 | none |
+| Curses, which vanilla can't remove at all (needs all 15 shelves) | 32 | 15 |
+
 The table drops whatever breaks it, explosions, the Wither and the Ender Dragon don't destroy it, and the item survives lava and explosions. Craft it on its own to **get the Dragon Egg back**; everything else in it is lost. A [Dragon Pet](#dragon-pet) can lay new eggs.
 
 ## Recipes

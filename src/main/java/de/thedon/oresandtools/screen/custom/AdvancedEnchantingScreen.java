@@ -29,7 +29,8 @@ import java.util.Optional;
 
 /**
  * The Advanced Enchanting Table: the item and the material on the left, the enchantments it could take in a list and
- * next to it the levels of the selected one. A click on a level enchants right away.
+ * next to it the levels of the selected one. A click on a level enchants right away, on the level the item already has
+ * it removes the enchantment.
  */
 public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEnchantingMenu> {
     private static final Identifier TEXTURE =
@@ -56,6 +57,8 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
     private static final int TEXT_CONFLICT = 0xFF9C4A5C;
     private static final int TEXT_CURSE = 0xFFE0707A;
     private static final int TEXT_HINT = 0xFFA995B8;
+    private static final int TEXT_ON_ITEM = 0xFF8FE0C0;
+    private static final int TEXT_REMOVE = 0xFFFF8A8A;
 
     private @Nullable Holder<Enchantment> selected;
     private int scroll;
@@ -99,6 +102,16 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         return list;
     }
 
+    /* Whether the button of this level takes the enchantment off instead of putting it on */
+    private boolean removes(Holder<Enchantment> enchantment, int level) {
+        return level == AdvancedEnchanting.levelOn(menu.item(), enchantment);
+    }
+
+    private AdvancedEnchanting.Price price(Holder<Enchantment> enchantment, int level) {
+        return removes(enchantment, level) ? AdvancedEnchanting.removalPrice(enchantment, level)
+                : AdvancedEnchanting.price(enchantment, level);
+    }
+
     private static int maxScroll(List<?> list) {
         return Math.max(0, list.size() - ROWS);
     }
@@ -119,14 +132,23 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
 
     /* The levels on the buttons. All of them as long as there are no more than buttons */
     private int firstLevel(Holder<Enchantment> enchantment) {
-        return Math.max(1, Math.min(nextLevel(enchantment),
-                AdvancedEnchanting.maxLevel(enchantment) - LEVEL_BUTTONS + 1));
+        return Math.max(1, Math.min(AdvancedEnchanting.levelOn(menu.item(), enchantment),
+                topLevel(enchantment) - LEVEL_BUTTONS + 1));
+    }
+
+    // Commands can put more on an item than the table offers, which has to be removable too
+    private int topLevel(Holder<Enchantment> enchantment) {
+        return Math.max(AdvancedEnchanting.maxLevel(enchantment),
+                AdvancedEnchanting.levelOn(menu.item(), enchantment));
+    }
+
+    private int lastLevel(Holder<Enchantment> enchantment) {
+        return Math.min(topLevel(enchantment), firstLevel(enchantment) + LEVEL_BUTTONS - 1);
     }
 
     private int levelAt(double mouseX, double mouseY) {
         if (selected != null) {
-            int last = Math.min(AdvancedEnchanting.maxLevel(selected), firstLevel(selected) + LEVEL_BUTTONS - 1);
-            for (int level = firstLevel(selected); level <= last; level++) {
+            for (int level = firstLevel(selected); level <= lastLevel(selected); level++) {
                 if (isOver(mouseX, mouseY, LEVEL_X, levelY(level - firstLevel(selected)), LEVEL_WIDTH, LEVEL_HEIGHT)) {
                     return level;
                 }
@@ -140,8 +162,10 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
     }
 
     private boolean isAvailable(Holder<Enchantment> enchantment, int level) {
-        return problem(enchantment, level).isEmpty()
-                && menu.canPay(minecraft.player, AdvancedEnchanting.price(enchantment, level));
+        boolean possible = removes(enchantment, level)
+                ? AdvancedEnchanting.isRemovable(menu.item(), enchantment, level, menu.shelves())
+                : problem(enchantment, level).isEmpty();
+        return possible && menu.canPay(minecraft.player, price(enchantment, level));
     }
 
     @Override
@@ -185,7 +209,7 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
             return;
         }
         int first = firstLevel(selected);
-        for (int level = first; level <= AdvancedEnchanting.maxLevel(selected) && level < first + LEVEL_BUTTONS; level++) {
+        for (int level = first; level <= lastLevel(selected); level++) {
             levelButton(graphics, selected, level, levelY(level - first), mouseX, mouseY);
         }
     }
@@ -201,11 +225,13 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
 
     private void row(GuiGraphicsExtractor graphics, Holder<Enchantment> enchantment, int y, int mouseX, int mouseY) {
         int level = nextLevel(enchantment);
-        boolean maxed = level <= AdvancedEnchanting.levelOn(menu.item(), enchantment);
         int color;
         if (AdvancedEnchanting.conflict(menu.item(), enchantment).isPresent()) {
             color = TEXT_CONFLICT;
-        } else if (maxed || problem(enchantment, level).isPresent()) {
+        } else if (AdvancedEnchanting.levelOn(menu.item(), enchantment) > 0) {
+            // What is on the item stands out, as it can be removed
+            color = enchantment.is(EnchantmentTags.CURSE) ? TEXT_CURSE : TEXT_ON_ITEM;
+        } else if (problem(enchantment, level).isPresent()) {
             color = TEXT_DIM;
         } else {
             color = enchantment.is(EnchantmentTags.CURSE) ? TEXT_CURSE : TEXT;
@@ -227,8 +253,11 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
 
     private void levelButton(GuiGraphicsExtractor graphics, Holder<Enchantment> enchantment, int level, int y,
                              int mouseX, int mouseY) {
-        AdvancedEnchanting.Price price = AdvancedEnchanting.price(enchantment, level);
-        boolean offered = problem(enchantment, level).isEmpty();
+        AdvancedEnchanting.Price price = price(enchantment, level);
+        boolean remove = removes(enchantment, level);
+        boolean offered = remove
+                ? AdvancedEnchanting.isRemovable(menu.item(), enchantment, level, menu.shelves())
+                : problem(enchantment, level).isEmpty();
         boolean available = isAvailable(enchantment, level);
         int left = leftPos + LEVEL_X;
         int top = topPos + y;
@@ -236,15 +265,21 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         graphics.fill(left, top, left + LEVEL_WIDTH, top + LEVEL_HEIGHT,
                 hovered ? 0xFF7A4C8C : available ? 0xFF4A3458 : 0xFF2A2034);
         graphics.outline(left, top, LEVEL_WIDTH, LEVEL_HEIGHT, hovered ? 0xFFE9DDF2 : available ? 0xFFA266AC : 0xFF453753);
-        graphics.text(font, Component.translatable("enchantment.level." + level), left + 5, top + 6,
+        graphics.text(font, Component.translatable("enchantment.level." + level), left + 5, top + (remove ? 2 : 6),
                 offered ? TEXT : TEXT_DIM, false);
+        if (remove) {
+            graphics.text(font, Component.translatable(KEY + "remove"), left + 5, top + 11,
+                    offered ? TEXT_REMOVE : TEXT_DIM, false);
+        }
 
         // The levels in the green of the experience bar, red if the player has too few
         String levels = String.valueOf(price.levels());
         int levelColor = !offered ? TEXT_DIM
                 : minecraft.player.hasInfiniteMaterials() || minecraft.player.experienceLevel >= price.levels()
                 ? 0xFF80FF20 : 0xFFFF6060;
-        graphics.text(font, levels, left + 42 - font.width(levels), top + 6, levelColor, offered);
+        if (price.levels() > 0) {
+            graphics.text(font, levels, left + 42 - font.width(levels), top + (remove ? 2 : 6), levelColor, offered);
+        }
 
         ItemStack material = new ItemStack(price.material());
         graphics.fakeItem(material, left + 49, top + 2);
@@ -271,17 +306,25 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         }
         int level = levelAt(mouseX, mouseY);
         if (level > 0) {
-            AdvancedEnchanting.Price price = AdvancedEnchanting.price(selected, level);
+            AdvancedEnchanting.Price price = price(selected, level);
             lines.add(Enchantment.getFullname(selected, level));
             Optional<Component> problem = problem(selected, level);
+            if (removes(selected, level)) {
+                lines.add(Component.translatable(KEY + "removes").withStyle(ChatFormatting.GRAY));
+                problem = AdvancedEnchanting.isRemovable(menu.item(), selected, level, menu.shelves())
+                        ? Optional.empty()
+                        : Optional.of(Component.translatable(KEY + "needs_shelves", AdvancedEnchanting.MAX_SHELVES));
+            }
             if (problem.isPresent()) {
                 lines.add(problem.get().copy().withStyle(ChatFormatting.RED));
                 return lines;
             }
             boolean creative = minecraft.player.hasInfiniteMaterials();
-            lines.add(Component.translatable(KEY + "levels", price.levels()).withStyle(
-                    creative || minecraft.player.experienceLevel >= price.levels()
-                            ? ChatFormatting.GRAY : ChatFormatting.RED));
+            if (price.levels() > 0) {
+                lines.add(Component.translatable(KEY + "levels", price.levels()).withStyle(
+                        creative || minecraft.player.experienceLevel >= price.levels()
+                                ? ChatFormatting.GRAY : ChatFormatting.RED));
+            }
             ItemStack material = menu.material();
             lines.add(Component.translatable(KEY + "material", price.amount(),
                     new ItemStack(price.material()).getHoverName()).withStyle(
@@ -293,7 +336,15 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         rowAt(enchantments(), mouseX, mouseY).ifPresent(enchantment -> {
             Optional<Component> problem = problem(enchantment, nextLevel(enchantment));
             Component name = enchantment.value().description();
-            if (problem.isPresent() || font.width(name) > LIST_WIDTH - 4) {
+            int present = AdvancedEnchanting.levelOn(menu.item(), enchantment);
+            if (present > 0) {
+                lines.add(Enchantment.getFullname(enchantment, present));
+                lines.add(Component.translatable(KEY + "on_item").withStyle(ChatFormatting.GRAY));
+                // Being at the highest level is nothing to warn about
+                if (present < AdvancedEnchanting.maxLevel(enchantment)) {
+                    problem.ifPresent(reason -> lines.add(reason.copy().withStyle(ChatFormatting.RED)));
+                }
+            } else if (problem.isPresent() || font.width(name) > LIST_WIDTH - 4) {
                 lines.add(name);
                 problem.ifPresent(reason -> lines.add(reason.copy().withStyle(ChatFormatting.RED)));
             }
@@ -312,10 +363,12 @@ public class AdvancedEnchantingScreen extends AbstractContainerScreen<AdvancedEn
         }
         int level = levelAt(event.x(), event.y());
         if (level > 0) {
-            if (isAvailable(selected, level)) {
+            boolean remove = removes(selected, level);
+            // Enchanting turns a button into the one for removing, a double click must not do both
+            if (isAvailable(selected, level) && !(remove && doubleClick)) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, AdvancedEnchantingMenu.buttonId(
                         minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).asHolderIdMap(),
-                        selected, level));
+                        selected, level, remove));
             }
             return true;
         }

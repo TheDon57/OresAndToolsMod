@@ -23,23 +23,30 @@ public final class AdvancedEnchanting {
     /** More Ender Bookshelves than this add nothing, like vanilla's bookshelves. */
     public static final int MAX_SHELVES = 15;
     private static final int INFINITY_MAX = 3;
+    /* Breaking a curse, which vanilla can't do at all, also costs experience */
+    private static final int CURSE_REMOVAL_LEVELS = 15;
 
-    /** How hard an enchantment is to get: the shelves it needs and what its levels cost. */
+    /**
+     * How hard an enchantment is to get: the shelves it needs, what its levels cost and how many Amethyst Shards it
+     * takes per level to remove it.
+     */
     public enum Tier {
-        COMMON(0, 3),
-        UNCOMMON(4, 6),
-        RARE(8, 10),
-        VERY_RARE(12, 16),
-        CURSE(15, 3),
-        TREASURE(15, 28),
-        RAREST_TREASURE(15, 34);
+        COMMON(0, 3, 1),
+        UNCOMMON(4, 6, 2),
+        RARE(8, 10, 3),
+        VERY_RARE(12, 16, 4),
+        CURSE(15, 3, 32),
+        TREASURE(15, 28, 6),
+        RAREST_TREASURE(15, 34, 8);
 
         private final int shelves;
         private final int baseLevels;
+        private final int shards;
 
-        Tier(int shelves, int baseLevels) {
+        Tier(int shelves, int baseLevels, int shards) {
             this.shelves = shelves;
             this.baseLevels = baseLevels;
+            this.shards = shards;
         }
 
         public int shelves() {
@@ -82,6 +89,20 @@ public final class AdvancedEnchanting {
                 : new Price(levels, Items.LAPIS_LAZULI, level);
     }
 
+    /** What removing an enchantment costs. Only a curse needs experience as well. */
+    public static Price removalPrice(Holder<Enchantment> enchantment, int level) {
+        Tier tier = tier(enchantment, level);
+        // No more than fit into the slot
+        int shards = Math.min(tier.shards * level, new ItemStack(Items.AMETHYST_SHARD).getMaxStackSize());
+        return new Price(tier == Tier.CURSE ? CURSE_REMOVAL_LEVELS : 0, Items.AMETHYST_SHARD, shards);
+    }
+
+    /** Only the level which is on the item can be removed. A curse gives in to nothing less than all the shelves. */
+    public static boolean isRemovable(ItemStack stack, Holder<Enchantment> enchantment, int level, int shelves) {
+        return level > 0 && level == levelOn(stack, enchantment)
+                && (!enchantment.is(EnchantmentTags.CURSE) || shelves >= Tier.CURSE.shelves());
+    }
+
     /** The table goes up to III for Infinity, whatever the anvil is allowed to do. */
     public static int maxLevel(Holder<Enchantment> enchantment) {
         return enchantment.is(Enchantments.INFINITY) ? INFINITY_MAX : enchantment.value().getMaxLevel();
@@ -91,14 +112,14 @@ public final class AdvancedEnchanting {
         return stack.is(Items.BOOK) || stack.is(Items.ENCHANTED_BOOK);
     }
 
-    /** Every enchantment the item can carry at all, the easiest to get first. A book can carry any. */
+    /** Every enchantment the item can carry at all or has already got. A book can carry any. */
     public static List<Holder<Enchantment>> enchantmentsFor(ItemStack stack, RegistryAccess registries) {
         if (stack.isEmpty()) {
             return List.of();
         }
         return registries.lookupOrThrow(Registries.ENCHANTMENT).listElements()
                 .<Holder<Enchantment>>map(holder -> holder)
-                .filter(holder -> isBook(stack) || stack.supportsEnchantment(holder))
+                .filter(holder -> isBook(stack) || stack.supportsEnchantment(holder) || levelOn(stack, holder) > 0)
                 .toList();
     }
 
